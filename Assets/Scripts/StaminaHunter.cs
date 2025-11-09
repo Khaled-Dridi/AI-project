@@ -1,17 +1,15 @@
 using UnityEngine;
+
 public class StaminaHunter : StaminaBase
 {
-    public float regenDelay = 2f;
-
+    [Range(0f, 1f)]
+    public float regenPercentage = 0.3f;
     public override void RegenerateStamina()
     {
         if (currentStamina < maxStamina)
         {
-
-        }
-        else
-        {
-
+            currentStamina += regenPercentage * maxStamina;
+            currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
         }
     }
     void Update()

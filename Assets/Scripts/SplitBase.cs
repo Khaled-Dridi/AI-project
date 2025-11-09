@@ -3,7 +3,7 @@ using UnityEngine;
 public abstract class SplitBase : MonoBehaviour
 {
     public int maxSplits = 2;
-    public int currentSplits;
+    public float currentSplits;
     public bool CanSplit()
     {
         return currentSplits < maxSplits;
