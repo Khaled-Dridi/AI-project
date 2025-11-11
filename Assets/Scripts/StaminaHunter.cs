@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[System.Serializable]
 public class StaminaHunter : StaminaBase
 {
     [Range(0f, 1f)]

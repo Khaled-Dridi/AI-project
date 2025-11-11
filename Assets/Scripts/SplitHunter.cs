@@ -1,4 +1,5 @@
 using UnityEngine;
+[System.Serializable]
 public class SplitHunter : SplitBase
 {
     public int splitAdder = 1;

@@ -1,6 +1,10 @@
 using UnityEngine;
 
-public abstract class SplitBase : MonoBehaviour
+/// <summary>
+/// 
+/// </summary>
+[System.Serializable]
+public abstract class SplitBase
 {
     public int maxSplits = 2;
     public float currentSplits;
@@ -8,6 +12,9 @@ public abstract class SplitBase : MonoBehaviour
     {
         return currentSplits < maxSplits;
     }
+    /// <summary>
+    /// Method to perform the split action.
+    /// </summary>
     public abstract void PerformSplit();
     public void ResetSplits()
     {
