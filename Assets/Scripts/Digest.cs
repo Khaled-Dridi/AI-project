@@ -6,7 +6,7 @@ public class Digest
     public float digestionRate = 1f;
     public float currentDigestion = 0f;
     public bool isDigesting = false;
-    void Start()
+    public void InitializeDigestion()
     {
         currentDigestion = 0;
     }
@@ -29,6 +29,10 @@ public class Digest
         {
             currentDigestion -= digestionRate * Time.deltaTime;
             currentDigestion = Mathf.Clamp(currentDigestion, 0, maxDigestion);
+            if (currentDigestion <= 0)
+            {
+                StopDigestion();
+            }
         }
     }
 }

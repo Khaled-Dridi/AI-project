@@ -1,0 +1,23 @@
+using UnityEngine;
+[System.Serializable]
+public class CellRotation 
+{
+    public float rotaionSpeed = 100f;
+    public void Rotate(Transform transform)
+    {
+        if (Input.GetKey(KeyCode.E))
+        {
+            //rotate right
+            Quaternion rotation = Quaternion.Euler(0f, 0f, -rotaionSpeed * Time.deltaTime);
+            //apply rotation
+            transform.rotation *= rotation;
+        }
+         if(Input.GetKey(KeyCode.Q))
+        {
+            //rotate left
+            Quaternion rotation = Quaternion.Euler(0f, 0f, rotaionSpeed * Time.deltaTime);
+            //apply rotation
+            transform.rotation *= rotation;
+        }
+    }
+}

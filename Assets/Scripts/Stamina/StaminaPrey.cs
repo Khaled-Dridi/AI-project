@@ -9,13 +9,4 @@ public class StaminaPrey : StaminaBase
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
         }
     }
-    void Update()
-    {
-        //      //if its moving
-        //     DepleteStamina();
-        //    else
-        //     {
-        //         RegenerateStamina();
-        //     }
-    }
 }

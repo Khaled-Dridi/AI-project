@@ -6,10 +6,15 @@ public class SplitHunter : SplitBase
     public override void IncreaseSplit()
     {
         currentSplits += splitAdder;
+        if (CanSplit())
+        {
+            PerformSplit();
+        }
     }
 
     public override void PerformSplit()
     {
+        Debug.Log("Performing split! hunter cell.");
         throw new System.NotImplementedException();
     }
 }

@@ -860,9 +860,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1878b5e3340e83a46855f7519215fe28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fovAngle: 90
   rayCount: 1
   rayLength: 5
-  fovType: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 16
@@ -881,6 +881,8 @@ MonoBehaviour:
   name: 
   cellMovement:
     speed: 5
+  cellRotation:
+    rotaionSpeed: 100
   Stamina:
     maxStamina: 100
     currentStamina: 0
@@ -891,6 +893,12 @@ MonoBehaviour:
     maxSplits: 2
     currentSplits: 0
     splitAdder: 1
+  OnCellAttack:
+    m_PersistentCalls:
+      m_Calls: []
+  OnCellDeath:
+    m_PersistentCalls:
+      m_Calls: []
   digestion:
     maxDigestion: 100
     digestionRate: 1

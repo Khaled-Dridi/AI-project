@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.Events;
+
 [System.Serializable]
-public abstract class HealthBase
+public class HealthBase
 {
     public float maxHealth;
     public float currentHealth;
-    protected UnityEvent onDeathEvent = new UnityEvent();
+    [SerializeField] protected UnityEvent onDeathEvent = new UnityEvent();
     public void InitializeHealth(UnityEvent onDeathEvent)
     {
         currentHealth = maxHealth;

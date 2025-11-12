@@ -13,8 +13,4 @@ public class StaminaHunter : StaminaBase
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
         }
     }
-    void Update()
-    {
-        DepleteStamina();
-    }
 }

@@ -8,7 +8,7 @@ public abstract class StaminaBase
     public float staminaRegenRate = 5f;
     public float staminaDepletionRate = 10f;
 
-    public void Start()
+    public void InitializeStamina()
     {
         currentStamina = maxStamina;
     }
