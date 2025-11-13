@@ -6,19 +6,19 @@ using UnityEngine;
 [System.Serializable]
 public abstract class SplitBase
 {
-    public int maxSplits = 2;
-    public float currentSplits;
+    public int maxSplit = 100;
+    public float currentSplit;
     public void InitializeSplit()
     {
-        currentSplits = 0;
+        currentSplit = 0;
     }
     public bool CanSplit()
     {
-        return currentSplits < maxSplits;
+        return currentSplit >= maxSplit;
     }
-    public void ResetSplits()
+    public void ResetSplit()
     {
-        currentSplits = 0;
+        currentSplit = 0;
     }
     /// <summary>
     /// Method to perform the split action.

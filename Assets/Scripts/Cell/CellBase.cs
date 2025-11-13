@@ -1,21 +1,25 @@
 using UnityEngine;
 using UnityEngine.Events;
 [RequireComponent(typeof(Rigidbody2D))]
-public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour where StaminaT : StaminaBase where SplitT : SplitBase
+public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour, ICell where StaminaT : StaminaBase where SplitT : SplitBase
 {
     [Header("Cell Info")]
     // public string name;
+    public int cellDamage = 1;
+    public int CellDamage => cellDamage;
 
     [Header("Cell Components")]
     public CellMovement cellMovement;
     public CellRotation cellRotation;
+    public CellRayCast cellRayCast;
     public StaminaT Stamina;
     public SplitT Split;
-    public HealthBase Health;
+    [SerializeField] private HealthBase health;
+    public HealthBase Health => health;
 
     [Header("Cell Events")]
-    [SerializeField] private UnityEvent OnCellAttack = new UnityEvent();
-    [SerializeField] private UnityEvent OnCellDeath = new UnityEvent();
+    private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
+    private UnityEvent OnCellDeath = new UnityEvent();
 
     void Awake()
     {
@@ -26,11 +30,12 @@ public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour where StaminaT 
     {
         cellMovement.SetRigidbody(GetComponent<Rigidbody2D>());
         Health.InitializeHealth(OnCellDeath);
+        cellRayCast.InitializeRayCast(OnCellAttack);
         Stamina.InitializeStamina();
         Split.InitializeSplit();
     }
 
-    public virtual void OnAttack()
+    public virtual void OnAttack(GameObject attackedCell)
     {
 
     }
@@ -38,7 +43,8 @@ public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour where StaminaT 
     public virtual void OnDeath()
     {
         Debug.Log($"{name} has died! cell base");
-
+        CellsManager.Instance.RemoveCell(this);
+        Destroy(gameObject);
     }
 
     protected virtual void FixedUpdate()
@@ -50,6 +56,5 @@ public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour where StaminaT 
         }
         cellMovement.Move(cellMovement.GetMovementInput(), transform);
         cellRotation.Rotate(transform);
-
     }
 }

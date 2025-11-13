@@ -15,15 +15,22 @@ public class CellHunter : CellBase<StaminaHunter, SplitHunter>
         /// </summary>
         if (!digestion.IsDigesting())
         {
+            digestion.StartDigestion();
             Stamina.RegenerateStamina();
-            Split.IncreaseSplit();
+            //Split.IncreaseSplit();
         }
-        digestion.StartDigestion();
+       
     }
-    public override void OnAttack()
+    public override void OnAttack(GameObject attackedCell)
     {
-        base.OnAttack();
+        base.OnAttack(attackedCell);
+         attackedCell.GetComponent<ICell>().Health.TakeDamage(
+                attackedCell.gameObject.GetComponent<ICell>().CellDamage);
         //if the cell that i attacked died eat it 
+        if(attackedCell.GetComponent<ICell>().Health.currentHealth  <=0)
+        {
+            Eat();
+        }
     }
     void Update()
     {

@@ -6,14 +6,14 @@ public class HealthBase
 {
     public float maxHealth;
     public float currentHealth;
-    [SerializeField] protected UnityEvent onDeathEvent = new UnityEvent();
+    protected UnityEvent onDeathEvent = new UnityEvent();
     public void InitializeHealth(UnityEvent onDeathEvent)
     {
         currentHealth = maxHealth;
         this.onDeathEvent = onDeathEvent;
        
     }
-    public virtual void TakeDamage(float amount)
+    public virtual void TakeDamage(int amount)
     {
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
@@ -25,7 +25,6 @@ public class HealthBase
     public virtual void Die()
     {
         // Default die behavior
-        Debug.Log("Entity has died.");
         onDeathEvent.Invoke();
     }
 }

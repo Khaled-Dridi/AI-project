@@ -1,16 +1,39 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
-public class CellRayCastBase : MonoBehaviour
+public class CellRayCast : MonoBehaviour
 {
     [Header("Ray Settings")]
     [Range(1, 360)] public float fovAngle = 90f;     // total cone angle
     public int rayCount = 10;                        // number of rays within the cone
     public float rayLength = 5f;                     // how far rays go
     public LayerMask enemyLayer;
-
+    private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
+    Dictionary<Collider2D, int> hitCounts = new Dictionary<Collider2D, int>();
+    public void InitializeRayCast(UnityEvent<GameObject> OnCellAttackEvent)
+    {
+        OnCellAttack = OnCellAttackEvent;
+    }
     void Update()
     {
         DrawFovRays();
+    }
+    public Dictionary<Collider2D, int> GetHitCounts()
+    {
+        return hitCounts;
+    }
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (((1 << collision.gameObject.layer) & enemyLayer.value) != 0)
+        {
+            OnCellAttack.Invoke(collision.gameObject);
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+      DrawFovRays();  
     }
 
     void DrawFovRays()
@@ -31,6 +54,14 @@ public class CellRayCastBase : MonoBehaviour
             if (hit.collider != null)
             {
                 Debug.DrawLine(transform.position, hit.point, Color.red);
+                if (hitCounts.ContainsKey(hit.collider))
+                {
+                    hitCounts[hit.collider]++;
+                }
+                else
+                {
+                    hitCounts[hit.collider] = 1;
+                }
                 // Optionally log or trigger AI
                 // Debug.Log($"{name} detected {hit.collider.name}");
             }

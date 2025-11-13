@@ -4,8 +4,7 @@ using UnityEngine;
 public abstract class StaminaBase
 {
     public float maxStamina = 100f;
-    public float currentStamina;
-    public float staminaRegenRate = 5f;
+    public float currentStamina = 100f;
     public float staminaDepletionRate = 10f;
 
     public void InitializeStamina()

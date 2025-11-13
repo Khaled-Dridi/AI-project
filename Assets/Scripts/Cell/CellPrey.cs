@@ -2,10 +2,11 @@ using UnityEngine;
 
 public class CellPrey : CellBase<StaminaPrey, SplitPrey>
 {
-    public override void OnAttack()
+    public override void OnAttack(GameObject attackedCell)
     {
-        base.OnAttack();
+        base.OnAttack(attackedCell);
         // Implement prey-specific attack behavior
+        Debug.Log("cant attack because prey");
     }
 
     public override void OnDeath()
@@ -21,6 +22,9 @@ public class CellPrey : CellBase<StaminaPrey, SplitPrey>
         if (!cellMovement.IsMoving())
         {
             Stamina.RegenerateStamina();
+        }else
+        {
+            Stamina.DepleteStamina();
         }
         /// <summary>
         /// Check if the cell can split

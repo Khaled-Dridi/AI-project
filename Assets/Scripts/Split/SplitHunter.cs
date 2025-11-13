@@ -2,10 +2,11 @@ using UnityEngine;
 [System.Serializable]
 public class SplitHunter : SplitBase
 {
-    public int splitAdder = 1;
+    [Range(0f, 1f)]
+    public float splitAdderPercentage = 0.5f;
     public override void IncreaseSplit()
     {
-        currentSplits += splitAdder;
+        currentSplit+=maxSplit*splitAdderPercentage;
         if (CanSplit())
         {
             PerformSplit();
@@ -15,6 +16,5 @@ public class SplitHunter : SplitBase
     public override void PerformSplit()
     {
         Debug.Log("Performing split! hunter cell.");
-        throw new System.NotImplementedException();
     }
 }
