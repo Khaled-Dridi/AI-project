@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "AI-project.sln"
+    "dotnet.defaultSolution": "Darwin.sln"
 }
