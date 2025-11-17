@@ -24,12 +24,17 @@ public class SplitHunter : SplitBase
 
     public override void PerformSplit()
     {
-        Debug.Log("Performing split! hunter cell.");
+        Debug.Log("Hunter cell is splitting!");
         
-        // Spawn offspring with mutated AI
-        if (parentCell != null && parentCell.cellBrain != null)
+        // Attempt reproduction through the evolution manager
+        var cellsManager = CellsManager.Instance;
+        if (cellsManager != null && parentCell != null)
         {
-            SpawnOffspring();
+            GameObject offspring = cellsManager.AttemptReproduction(parentCell.gameObject, true); // true = hunter
+            if (offspring != null)
+            {
+                Debug.Log($"Hunter successfully created offspring! Generation: {cellsManager.GetCellGeneration(offspring)}");
+            }
         }
         
         ResetSplit();

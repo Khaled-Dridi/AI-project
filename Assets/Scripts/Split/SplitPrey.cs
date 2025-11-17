@@ -23,10 +23,15 @@ public class SplitPrey : SplitBase
     {
         Debug.Log("Prey cell is splitting!");
         
-        // Spawn offspring with mutated AI
-        if (parentCell != null && parentCell.cellBrain != null)
+        // Attempt reproduction through the evolution manager
+        var cellsManager = CellsManager.Instance;
+        if (cellsManager != null && parentCell != null)
         {
-            SpawnOffspring();
+            GameObject offspring = cellsManager.AttemptReproduction(parentCell.gameObject, false); // false = prey
+            if (offspring != null)
+            {
+                Debug.Log($"Prey successfully created offspring! Generation: {cellsManager.GetCellGeneration(offspring)}");
+            }
         }
         
         ResetSplit();
