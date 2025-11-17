@@ -79,10 +79,8 @@ public class EvolutionSaver : MonoBehaviour
     
     void Start()
     {
-        LoadBestGenomes();
-        
-        // After loading saved genomes, spawn the remaining population
-        CellsManager.Instance.SpawnInitialPopulation();
+        // Temporarily disabled to test basic spawning
+        // LoadBestGenomes();
     }
     
     void LoadBestGenomes()
@@ -99,10 +97,16 @@ public class EvolutionSaver : MonoBehaviour
                 ApplyLoadedGenomes(collection.genomes);
                 Debug.Log($"Loaded {collection.genomes.Count} saved genomes");
             }
+            else
+            {
+                Debug.Log("No valid genomes in save file - spawning random population");
+                CellsManager.Instance.SpawnInitialPopulation();
+            }
         }
         else
         {
             Debug.Log("No saved genomes found - starting with random population");
+            CellsManager.Instance.SpawnInitialPopulation();
         }
     }
     
@@ -145,6 +149,33 @@ public class EvolutionSaver : MonoBehaviour
         }
         
         Debug.Log($"Spawned {huntersToSpawn} elite hunters and {preysToSpawn} elite prey from saved genomes");
+        
+        // Spawn remaining random cells to fill population
+        SpawnRemainingRandomCells(huntersToSpawn, preysToSpawn);
+    }
+    
+    void SpawnRemainingRandomCells(int eliteHunters, int elitePrey)
+    {
+        int remainingHunters = CellsManager.Instance.initialHunterCells - eliteHunters;
+        int remainingPrey = CellsManager.Instance.initialPreyCells - elitePrey;
+        
+        // Spawn remaining hunters with random brains
+        for (int i = 0; i < remainingHunters; i++)
+        {
+            Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
+            GameObject hunter = Object.Instantiate(CellsManager.Instance.cellHunterPrefab.gameObject, spawnPos, Quaternion.identity);
+            CellsManager.Instance.AddCell(hunter.GetComponent<CellHunter>());
+        }
+        
+        // Spawn remaining prey with random brains
+        for (int i = 0; i < remainingPrey; i++)
+        {
+            Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
+            GameObject prey = Object.Instantiate(CellsManager.Instance.cellPreyPrefab.gameObject, spawnPos, Quaternion.identity);
+            CellsManager.Instance.AddCell(prey.GetComponent<CellPrey>());
+        }
+        
+        Debug.Log($"Spawned {remainingHunters} random hunters and {remainingPrey} random prey to complete population");
     }
 }
 

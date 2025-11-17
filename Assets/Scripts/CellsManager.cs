@@ -16,8 +16,8 @@ public class CellsManager : MonoBehaviour
     }
     void Start()
     {
-        // Let EvolutionSaver handle initial spawning with saved genomes
-        // This will be called by EvolutionSaver after loading
+        // Always spawn initial population - EvolutionSaver will replace some with saved genomes if available
+        SpawnInitialPopulation();
     }
     
     public void SpawnInitialPopulation()
