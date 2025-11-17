@@ -8,6 +8,7 @@ public abstract class SplitBase
 {
     public int maxSplit = 100;
     public float currentSplit;
+    
     public void InitializeSplit()
     {
         currentSplit = 0;
@@ -28,4 +29,9 @@ public abstract class SplitBase
     /// method to increase the split count and check for splitting.
     /// </summary>
     public abstract void IncreaseSplit();
+    
+    /// <summary>
+    /// Set parent cell reference for AI inheritance
+    /// </summary>
+    public abstract void SetParentCell(MonoBehaviour parent);
 }
