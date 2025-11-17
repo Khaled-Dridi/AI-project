@@ -18,18 +18,33 @@ public class CellsManager : MonoBehaviour
     {
         for (int i = 0; i < initialHunterCells; i++)
         {
-            Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
+            Vector2 spawnPos = GetRandomSpawnPosition();
             GameObject newHunterCell = Instantiate(cellHunterPrefab.gameObject, spawnPos, Quaternion.identity);
             hunterCells.Add(newHunterCell);
         }
         for (int i = 0; i < initialPreyCells; i++)
         {
-            Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
+            Vector2 spawnPos = GetRandomSpawnPosition();
             GameObject newPreyCell = Instantiate(cellPreyPrefab.gameObject, spawnPos, Quaternion.identity);
             preyCells.Add(newPreyCell);
         }
     }
-    public void RemoveCell( ICell cell)
+
+    public GameObject mapBounds;
+    public Vector2 GetRandomSpawnPosition()
+    {
+        if (mapBounds != null)
+        {
+            Bounds bounds = mapBounds.GetComponent<Collider2D>().bounds;
+            float x = Random.Range(bounds.min.x, bounds.max.x);
+            float y = Random.Range(bounds.min.y, bounds.max.y);
+            return new Vector2(x, y);
+        }
+        
+        // Fallback if mapBounds is not set
+        return new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
+    }
+    public void RemoveCell(ICell cell)
     {
         if (cell is CellHunter)
         {
