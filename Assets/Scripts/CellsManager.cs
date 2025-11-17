@@ -16,6 +16,12 @@ public class CellsManager : MonoBehaviour
     }
     void Start()
     {
+        // Let EvolutionSaver handle initial spawning with saved genomes
+        // This will be called by EvolutionSaver after loading
+    }
+    
+    public void SpawnInitialPopulation()
+    {
         for (int i = 0; i < initialHunterCells; i++)
         {
             Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));

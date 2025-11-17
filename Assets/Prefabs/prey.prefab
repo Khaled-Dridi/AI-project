@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7367862122940182920}
   - component: {fileID: 7408670224106690336}
   - component: {fileID: 8970870751385582237}
+  - component: {fileID: 7983296467432635994}
   m_Layer: 7
   m_Name: prey
   m_TagString: Untagged
@@ -55,11 +56,12 @@ MonoBehaviour:
   cellRotation:
     rotaionSpeed: 100
   cellRayCast: {fileID: 7727121724227251812}
+  cellBrain: {fileID: 7983296467432635994}
   Stamina:
     maxStamina: 100
     currentStamina: 100
-    staminaDepletionRate: 10
-    staminaRegenRate: 5
+    staminaDepletionRate: 20
+    staminaRegenRate: 3
   Split:
     maxSplit: 100
     currentSplit: 0
@@ -126,6 +128,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -147,6 +151,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -224,3 +229,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.55858135
+--- !u!114 &7983296467432635994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d73f41a057639a438fc2186a5d48d05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellBrain
+  hiddenLayerSize: 8
+  mutationRate: 0.1
+  mutationStrength: 0.3

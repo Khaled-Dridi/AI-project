@@ -17,7 +17,7 @@ public class CellHunter : CellBase<StaminaHunter, SplitHunter>
         {
             digestion.StartDigestion();
             Stamina.RegenerateStamina();
-            //Split.IncreaseSplit();
+            Split.IncreaseSplit(); // This was commented out - now hunters can split!
         }
        
     }
