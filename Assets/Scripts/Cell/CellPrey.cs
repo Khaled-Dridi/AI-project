@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CellPrey : CellBase<StaminaPrey, SplitPrey>
+public class CellPrey : CellBase
 {
     public override void OnAttack(GameObject attackedCell)
     {
@@ -21,21 +21,21 @@ public class CellPrey : CellBase<StaminaPrey, SplitPrey>
         /// </summary>
         if (!cellMovement.IsMoving())
         {
-            Stamina.RegenerateStamina();
+            stamina.RegenerateStamina();
         }else
         {
-            Stamina.DepleteStamina();
+            stamina.DepleteStamina();
         }
         /// <summary>
         /// Check if the cell can split
         /// </summary>
-        if (Split.CanSplit())
+        if (split.CanSplit())
         {
-            Split.PerformSplit();
+            split.PerformSplit();
         }
         else
         {
-            Split.IncreaseSplit();
+            split.IncreaseSplit();
         }
     }
 }

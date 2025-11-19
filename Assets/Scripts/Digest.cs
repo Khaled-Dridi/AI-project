@@ -1,8 +1,7 @@
 using UnityEngine;
-[System.Serializable]
-public class Digest
+public class Digest : MonoBehaviour
 {
-    public float maxDigestion = 100f;
+    public int maxDigestion = 100;
     public float digestionRate = 1f;
     public float currentDigestion = 0f;
     public bool isDigesting = false;

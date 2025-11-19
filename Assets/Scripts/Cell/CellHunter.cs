@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CellHunter : CellBase<StaminaHunter, SplitHunter>
+public class CellHunter : CellBase
 {
     public Digest digestion;
     public override void Start()
@@ -16,7 +16,7 @@ public class CellHunter : CellBase<StaminaHunter, SplitHunter>
         if (!digestion.IsDigesting())
         {
             digestion.StartDigestion();
-            Stamina.RegenerateStamina();
+            stamina.RegenerateStamina();
             //Split.IncreaseSplit();
         }
        
@@ -24,24 +24,24 @@ public class CellHunter : CellBase<StaminaHunter, SplitHunter>
     public override void OnAttack(GameObject attackedCell)
     {
         base.OnAttack(attackedCell);
-         attackedCell.GetComponent<ICell>().Health.TakeDamage(
-                attackedCell.gameObject.GetComponent<ICell>().CellDamage);
+         attackedCell.GetComponent<CellBase>().health.TakeDamage(
+                attackedCell.gameObject.GetComponent<CellBase>().cellDamage);
         //if the cell that i attacked died eat it 
-        if(attackedCell.GetComponent<ICell>().Health.currentHealth  <=0)
+        if(attackedCell.GetComponent<CellBase>().health.currentHealth  <=0)
         {
             Eat();
         }
     }
     void Update()
     {
-        if(Stamina.IsStaminaDepleted())
+        if(stamina.IsStaminaDepleted())
         {
-           Health.Die();
+           health.Die();
         }
         if (digestion.IsDigesting())
         {
             digestion.DepleteDigestion();
         }
-        Stamina.DepleteStamina();
+        stamina.DepleteStamina();
     }
 }

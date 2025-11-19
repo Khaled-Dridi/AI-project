@@ -9,6 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8756902032831528672}
+  - component: {fileID: 6204038614535631655}
+  - component: {fileID: 3768599650766686603}
+  - component: {fileID: 4130555869480205677}
+  - component: {fileID: 7873085746868972553}
+  - component: {fileID: 6661105828501404901}
+  - component: {fileID: 8140365693923968031}
   - component: {fileID: 535471382192958031}
   - component: {fileID: 6707789302959069480}
   - component: {fileID: -7569831184051760571}
@@ -37,6 +43,93 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6204038614535631655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393712297177034398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff5cfe93cbda6c4fb47b6ec87ab4ee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellMovement
+  speed: 5
+--- !u!114 &3768599650766686603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393712297177034398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bfc9587ff4efd24d82dfca37e806a8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellRotation
+  rotaionSpeed: 100
+--- !u!114 &4130555869480205677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393712297177034398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15b359d90743e7945b13f10378140a10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SplitHunter
+  maxSplit: 100
+  currentSplit: 0
+  splitAdderPercentage: 0.5
+--- !u!114 &7873085746868972553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393712297177034398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a856e0eed1da65042abe65e4181037c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaminaHunter
+  maxStamina: 100
+  currentStamina: 100
+  staminaDepletionRate: 10
+  regenPercentage: 0.3
+--- !u!114 &6661105828501404901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393712297177034398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86f53e4fe8dc4c9448f48909b9c76e88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBase
+  maxHealth: 0
+  currentHealth: 0
+--- !u!114 &8140365693923968031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393712297177034398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 066ca6199e2731d40bcc643bbc5ccc33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Digest
+  maxDigestion: 100
+  digestionRate: 1
+  currentDigestion: 0
+  isDigesting: 0
 --- !u!114 &535471382192958031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50,28 +143,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cellDamage: 1
-  cellMovement:
-    speed: 5
-  cellRotation:
-    rotaionSpeed: 100
+  cellMovement: {fileID: 6204038614535631655}
+  cellRotation: {fileID: 3768599650766686603}
   cellRayCast: {fileID: 6707789302959069480}
-  Stamina:
-    maxStamina: 100
-    currentStamina: 100
-    staminaDepletionRate: 5
-    regenPercentage: 0.3
-  Split:
-    maxSplit: 100
-    currentSplit: 0
-    splitAdderPercentage: 0.5
-  health:
-    maxHealth: 1
-    currentHealth: 1
-  digestion:
-    maxDigestion: 100
-    digestionRate: 15
-    currentDigestion: 0
-    isDigesting: 0
+  stamina: {fileID: 7873085746868972553}
+  split: {fileID: 4130555869480205677}
+  health: {fileID: 6661105828501404901}
+  digestion: {fileID: 8140365693923968031}
 --- !u!114 &6707789302959069480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131,6 +209,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -152,9 +232,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0

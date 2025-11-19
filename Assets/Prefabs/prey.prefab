@@ -10,6 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 245179466103725123}
   - component: {fileID: 1809149937071106900}
+  - component: {fileID: 2828228494426422998}
+  - component: {fileID: 8861188588602273406}
+  - component: {fileID: 7960714612182205401}
+  - component: {fileID: 5874849265312473210}
+  - component: {fileID: 4266490827196880392}
   - component: {fileID: 7727121724227251812}
   - component: {fileID: 8151958285605028310}
   - component: {fileID: 7367862122940182920}
@@ -50,23 +55,83 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cellDamage: 1
-  cellMovement:
-    speed: 5
-  cellRotation:
-    rotaionSpeed: 100
+  cellMovement: {fileID: 2828228494426422998}
+  cellRotation: {fileID: 8861188588602273406}
   cellRayCast: {fileID: 7727121724227251812}
-  Stamina:
-    maxStamina: 100
-    currentStamina: 100
-    staminaDepletionRate: 10
-    staminaRegenRate: 5
-  Split:
-    maxSplit: 100
-    currentSplit: 0
-    splitIncreaseRate: 0.2
-  health:
-    maxHealth: 1
-    currentHealth: 1
+  stamina: {fileID: 7960714612182205401}
+  split: {fileID: 5874849265312473210}
+  health: {fileID: 4266490827196880392}
+--- !u!114 &2828228494426422998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff5cfe93cbda6c4fb47b6ec87ab4ee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellMovement
+  speed: 5
+--- !u!114 &8861188588602273406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bfc9587ff4efd24d82dfca37e806a8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellRotation
+  rotaionSpeed: 100
+--- !u!114 &7960714612182205401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6800d7ab50477104a843365517743d6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaminaPrey
+  maxStamina: 100
+  currentStamina: 100
+  staminaDepletionRate: 10
+  staminaRegenRate: 5
+--- !u!114 &5874849265312473210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45ee7061b1a596748ac9fd431676ef52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SplitPrey
+  maxSplit: 100
+  currentSplit: 0
+  splitIncreaseRate: 0.2
+--- !u!114 &4266490827196880392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86f53e4fe8dc4c9448f48909b9c76e88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBase
+  maxHealth: 0
+  currentHealth: 0
 --- !u!114 &7727121724227251812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,6 +191,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -147,9 +214,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0, g: 1, b: 0, a: 1}
   m_FlipX: 0

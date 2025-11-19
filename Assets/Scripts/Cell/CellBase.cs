@@ -1,22 +1,19 @@
 using UnityEngine;
 using UnityEngine.Events;
 [RequireComponent(typeof(Rigidbody2D))]
-public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour, ICell where StaminaT : StaminaBase where SplitT : SplitBase
+public abstract class CellBase : MonoBehaviour
 {
     [Header("Cell Info")]
     // public string name;
     public int cellDamage = 1;
-    public int CellDamage => cellDamage;
 
     [Header("Cell Components")]
     public CellMovement cellMovement;
     public CellRotation cellRotation;
     public CellRayCast cellRayCast;
-    public StaminaT Stamina;
-    public SplitT Split;
-    [SerializeField] private HealthBase health;
-    public HealthBase Health => health;
-
+    public StaminaBase stamina;
+    public SplitBase split;
+    public HealthBase health;
     [Header("Cell Events")]
     private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
     private UnityEvent OnCellDeath = new UnityEvent();
@@ -29,10 +26,10 @@ public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour, ICell where St
     public virtual void Start()
     {
         cellMovement.SetRigidbody(GetComponent<Rigidbody2D>());
-        Health.InitializeHealth(OnCellDeath);
+        health.InitializeHealth(OnCellDeath);
         cellRayCast.InitializeRayCast(OnCellAttack);
-        Stamina.InitializeStamina();
-        Split.InitializeSplit();
+        stamina.InitializeStamina();
+        split.InitializeSplit();
     }
 
     public virtual void OnAttack(GameObject attackedCell)
@@ -49,7 +46,7 @@ public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour, ICell where St
 
     protected virtual void FixedUpdate()
     {
-        if (Stamina.IsStaminaDepleted())
+        if (stamina.IsStaminaDepleted())
         {
             cellMovement.Stop();
             return;

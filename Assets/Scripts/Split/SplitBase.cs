@@ -3,8 +3,7 @@ using UnityEngine;
 /// <summary>
 /// 
 /// </summary>
-[System.Serializable]
-public abstract class SplitBase
+public abstract class SplitBase : MonoBehaviour
 {
     public int maxSplit = 100;
     public float currentSplit;

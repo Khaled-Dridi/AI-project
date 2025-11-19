@@ -1,6 +1,5 @@
 using UnityEngine;
-[System.Serializable]
-public class CellRotation 
+public class CellRotation : MonoBehaviour
 {
     public float rotaionSpeed = 100f;
     public void Rotate(Transform transform)

@@ -1,17 +1,14 @@
 using UnityEngine;
 using UnityEngine.Events;
-
-[System.Serializable]
-public class HealthBase
+public class HealthBase : MonoBehaviour
 {
-    public float maxHealth;
+    public int maxHealth;
     public float currentHealth;
     protected UnityEvent onDeathEvent = new UnityEvent();
     public void InitializeHealth(UnityEvent onDeathEvent)
     {
         currentHealth = maxHealth;
         this.onDeathEvent = onDeathEvent;
-       
     }
     public virtual void TakeDamage(int amount)
     {

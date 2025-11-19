@@ -1,8 +1,7 @@
 using System;
 using UnityEngine;
 
-[System.Serializable]
-public class CellMovement
+public class CellMovement : MonoBehaviour
 {
     private Rigidbody2D rb;
     public float speed = 5f;

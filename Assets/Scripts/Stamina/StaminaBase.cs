@@ -1,15 +1,14 @@
 using UnityEngine;
 
-[System.Serializable]
-public abstract class StaminaBase
+public abstract class StaminaBase : MonoBehaviour
 {
-    public float maxStamina = 100f;
+    public int maxStamina = 100;
     public float currentStamina = 100f;
     public float staminaDepletionRate = 10f;
-
     public void InitializeStamina()
     {
         currentStamina = maxStamina;
+     
     }
     public virtual void DepleteStamina()
     {

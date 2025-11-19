@@ -44,7 +44,7 @@ public class CellsManager : MonoBehaviour
         // Fallback if mapBounds is not set
         return new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
     }
-    public void RemoveCell(ICell cell)
+    public void RemoveCell(CellBase cell)
     {
         if (cell is CellHunter)
         {
@@ -55,7 +55,7 @@ public class CellsManager : MonoBehaviour
             preyCells.Remove(cell.gameObject);
         }
     }
-    public void AddCell(ICell cell)
+    public void AddCell(CellBase cell)
     {
         if (cell is CellHunter)
         {
