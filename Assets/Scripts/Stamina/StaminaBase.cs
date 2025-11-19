@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class StaminaBase : MonoBehaviour
+public abstract class StaminaBase : CellStat
 {
     public int maxStamina = 100;
     public float currentStamina = 100f;
@@ -8,7 +8,8 @@ public abstract class StaminaBase : MonoBehaviour
     public void InitializeStamina()
     {
         currentStamina = maxStamina;
-     
+        Cap = maxStamina;
+        Value = currentStamina;
     }
     public virtual void DepleteStamina()
     {

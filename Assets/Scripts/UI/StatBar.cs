@@ -8,19 +8,16 @@ public class StatBar : MonoBehaviour
     public Image statUiImage;
     public TextMeshProUGUI statUiText;
     public Image statFillImage;
-
-    public float maxStat = 100f;
-    public float currentStat = 100f;
-    public String statName = "";
-    public void Initialize(int max,float current)
+    public string statName = "";
+    private CellStat cellStat;
+    public void Initialize(CellStat stat)
     {
-        maxStat=max;
-        currentStat=current;
+        cellStat=stat;
     }
     void Update()
     {
-        float fillAmount = currentStat / maxStat;
+        float fillAmount = cellStat.Value / cellStat.Cap;
         statFillImage.fillAmount = fillAmount;
-        statUiText.text = $"{statName}: {currentStat} / {maxStat}";
+        statUiText.text = $"{statName}: {cellStat.Value} / {cellStat.Cap}";
     }
 }

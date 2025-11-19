@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
-public class HealthBase : MonoBehaviour
+public class HealthBase : CellStat
 {
     public int maxHealth;
     public float currentHealth;
@@ -9,6 +9,8 @@ public class HealthBase : MonoBehaviour
     {
         currentHealth = maxHealth;
         this.onDeathEvent = onDeathEvent;
+        Cap = maxHealth;
+        Value = currentHealth;
     }
     public virtual void TakeDamage(int amount)
     {

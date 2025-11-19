@@ -1,5 +1,5 @@
 using UnityEngine;
-public class Digest : MonoBehaviour
+public class Digest : CellStat
 {
     public int maxDigestion = 100;
     public float digestionRate = 1f;
@@ -8,6 +8,8 @@ public class Digest : MonoBehaviour
     public void InitializeDigestion()
     {
         currentDigestion = 0;
+         Cap = maxDigestion;
+        Value = currentDigestion;
     }
     public void StartDigestion()
     {

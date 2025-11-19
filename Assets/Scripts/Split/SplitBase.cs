@@ -3,13 +3,15 @@ using UnityEngine;
 /// <summary>
 /// 
 /// </summary>
-public abstract class SplitBase : MonoBehaviour
+public abstract class SplitBase : CellStat
 {
     public int maxSplit = 100;
     public float currentSplit;
     public void InitializeSplit()
     {
         currentSplit = 0;
+         Cap = maxSplit;
+        Value = currentSplit;
     }
     public bool CanSplit()
     {

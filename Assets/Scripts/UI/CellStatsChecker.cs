@@ -49,12 +49,12 @@ public class CellStatsChecker : MonoBehaviour
     private void DebugCellStats(CellBase cell)
     {
         // Update Stat Bars
-        healthBar.Initialize(cell.health.maxHealth,cell.health.currentHealth);
-        staminaBar.Initialize(cell.stamina.maxStamina,cell.stamina.currentStamina);
-        splitBar.Initialize(cell.split.maxSplit,cell.split.currentSplit);
+        healthBar.Initialize(cell.health);
+        staminaBar.Initialize(cell.stamina);
+        splitBar.Initialize(cell.split);
         if (cell is CellHunter hunter)
         {
-            digestionBar.Initialize(hunter.digestion.maxDigestion, hunter.digestion.currentDigestion);
+            digestionBar.Initialize(hunter.digestion);
         }
     }
 }
