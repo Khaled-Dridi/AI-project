@@ -39,17 +39,16 @@ public class SplitHunter : SplitBase
     {
         // Spawn new hunter cell near parent
         Vector2 spawnPos = (Vector2)parentCell.transform.position + Random.insideUnitCircle * 2f;
-        GameObject offspring = Object.Instantiate(CellsManager.Instance.cellHunterPrefab.gameObject, spawnPos, Quaternion.identity);
+        CellHunter offspring = Object.Instantiate(CellsManager.Instance.cellHunterPrefab, spawnPos, Quaternion.identity);
         
         // Pass parent's AI genome to offspring (with mutation)
-        CellHunter offspringCell = offspring.GetComponent<CellHunter>();
-        if (offspringCell != null && offspringCell.cellBrain != null)
+        if (offspring != null && offspring.cellBrain != null)
         {
             Genome parentGenome = parentCell.cellBrain.GetGenome();
-            offspringCell.cellBrain.Initialize(offspringCell.cellRayCast, offspringCell.cellMovement, offspringCell.cellRotation, parentGenome);
+            offspring.cellBrain.Initialize(offspring.cellRayCast, offspring.cellMovement, offspring.cellRotation, parentGenome);
         }
         
         // Add to CellsManager
-        CellsManager.Instance.AddCell(offspringCell);
+        CellsManager.Instance.AddCell(offspring);
     }
 }

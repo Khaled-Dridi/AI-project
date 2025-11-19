@@ -15,7 +15,7 @@ public class SplitPrey : SplitBase
     
     public override void IncreaseSplit()
     {
-        currentSplit += (splitIncreaseRate*maxSplit) * Time.deltaTime;
+        currentSplit += (splitIncreaseRate*maxSplit) * Time.fixedDeltaTime;
         currentSplit = Mathf.Clamp(currentSplit, 0, maxSplit);
     }
 
@@ -36,28 +36,16 @@ public class SplitPrey : SplitBase
     {
         // Spawn new prey cell near parent
         Vector2 spawnPos = (Vector2)parentCell.transform.position + Random.insideUnitCircle * 2f;
-        GameObject offspring = Object.Instantiate(CellsManager.Instance.cellPreyPrefab.gameObject, spawnPos, Quaternion.identity);
+        CellPrey offspring = Object.Instantiate(CellsManager.Instance.cellPreyPrefab, spawnPos, Quaternion.identity);
         
         // Pass parent's AI genome to offspring (with mutation)
-        CellPrey offspringCell = offspring.GetComponent<CellPrey>();
-        if (offspringCell != null && offspringCell.cellBrain != null)
+        if (offspring != null && offspring.cellBrain != null)
         {
             Genome parentGenome = parentCell.cellBrain.GetGenome();
-            offspringCell.cellBrain.Initialize(offspringCell.cellRayCast, offspringCell.cellMovement, offspringCell.cellRotation, parentGenome);
+            offspring.cellBrain.Initialize(offspring.cellRayCast, offspring.cellMovement, offspring.cellRotation, parentGenome);
         }
         
         // Add to CellsManager
-        CellsManager.Instance.AddCell(offspringCell);
-    }
-    void Update()
-    {
-        if (!CanSplit())
-        {
-            IncreaseSplit();
-        }
-        else
-        {
-            // Logic to perform split can be added here
-        }
+        CellsManager.Instance.AddCell(offspring);
     }
 }

@@ -21,7 +21,7 @@ public class Genome
         fitness = 0f;
         generation = parentGeneration + 1;
     }
-
+ 
     public Genome CreateOffspring(float mutationRate = 0.1f, float mutationStrength = 0.3f)
     {
         NeuralNetwork childNetwork = network.CreateMutatedCopy(mutationRate, mutationStrength);

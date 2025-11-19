@@ -24,10 +24,15 @@ public class CellHunter : CellBase<StaminaHunter, SplitHunter>
     public override void OnAttack(GameObject attackedCell)
     {
         base.OnAttack(attackedCell);
-         attackedCell.GetComponent<ICell>().Health.TakeDamage(
-                attackedCell.gameObject.GetComponent<ICell>().CellDamage);
-        //if the cell that i attacked died eat it 
-        if(attackedCell.GetComponent<ICell>().Health.currentHealth  <=0)
+        
+        // Cache GetComponent result (avoid 3 calls)
+        ICell targetCell = attackedCell.GetComponent<ICell>();
+        if (targetCell == null) return;
+        
+        targetCell.Health.TakeDamage(targetCell.CellDamage);
+        
+        // If the cell that i attacked died, eat it
+        if (targetCell.Health.currentHealth <= 0)
         {
             Eat();
         }

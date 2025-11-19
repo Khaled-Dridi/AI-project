@@ -94,7 +94,7 @@ public class NeuralNetwork
 
     public NeuralNetwork CreateMutatedCopy(float mutationRate, float mutationStrength)
     {
-        NeuralNetwork copy = new NeuralNetwork(layerSizes);
+        NeuralNetwork copy = new (layerSizes);
 
         // Copy and mutate weights
         for (int i = 0; i < weights.Length; i++)
@@ -121,5 +121,33 @@ public class NeuralNetwork
         }
 
         return copy;
+    }
+    
+    public float GetWeightSum()
+    {
+    float sum = 0f;
+    
+    // Sum all weights
+    for (int i = 0; i < weights.Length; i++)
+    {
+        for (int j = 0; j < weights[i].Length; j++)
+        {
+            for (int k = 0; k < weights[i][j].Length; k++)
+            {
+                sum += weights[i][j][k];
+            }
+        }
+    }
+    
+    // Optionally include biases
+    for (int i = 0; i < biases.Length; i++)
+    {
+        for (int j = 0; j < biases[i].Length; j++)
+        {
+            sum += biases[i][j];
+        }
+    }
+    
+    return sum;
     }
 }

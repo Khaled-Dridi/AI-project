@@ -7,7 +7,7 @@ public class StaminaPrey : StaminaBase
     {
         if (currentStamina < maxStamina)
         {
-            currentStamina += staminaRegenRate * Time.deltaTime;
+            currentStamina += staminaRegenRate * Time.fixedDeltaTime;
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
         }
     }

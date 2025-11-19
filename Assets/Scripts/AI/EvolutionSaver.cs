@@ -45,28 +45,20 @@ public class EvolutionSaver : MonoBehaviour
         List<Genome> allGenomes = new List<Genome>();
         
         // Get all hunter genomes
-        foreach (GameObject hunter in CellsManager.Instance.hunterCells)
+        foreach (CellHunter hunterCell in CellsManager.Instance.hunterCells)
         {
-            if (hunter != null)
+            if (hunterCell != null && hunterCell.cellBrain?.GetGenome() != null)
             {
-                CellHunter hunterCell = hunter.GetComponent<CellHunter>();
-                if (hunterCell?.cellBrain?.GetGenome() != null)
-                {
-                    allGenomes.Add(hunterCell.cellBrain.GetGenome());
-                }
+                allGenomes.Add(hunterCell.cellBrain.GetGenome());
             }
         }
         
         // Get all prey genomes
-        foreach (GameObject prey in CellsManager.Instance.preyCells)
+        foreach (CellPrey preyCell in CellsManager.Instance.preyCells)
         {
-            if (prey != null)
+            if (preyCell != null && preyCell.cellBrain?.GetGenome() != null)
             {
-                CellPrey preyCell = prey.GetComponent<CellPrey>();
-                if (preyCell?.cellBrain?.GetGenome() != null)
-                {
-                    allGenomes.Add(preyCell.cellBrain.GetGenome());
-                }
+                allGenomes.Add(preyCell.cellBrain.GetGenome());
             }
         }
         
@@ -122,9 +114,8 @@ public class EvolutionSaver : MonoBehaviour
         for (int i = 0; i < huntersToSpawn; i++)
         {
             Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
-            GameObject hunter = Object.Instantiate(CellsManager.Instance.cellHunterPrefab.gameObject, spawnPos, Quaternion.identity);
+            CellHunter hunterCell = Object.Instantiate(CellsManager.Instance.cellHunterPrefab, spawnPos, Quaternion.identity);
             
-            CellHunter hunterCell = hunter.GetComponent<CellHunter>();
             if (hunterCell?.cellBrain != null)
             {
                 hunterCell.cellBrain.InitializeWithGenome(loadedGenomes[i]);
@@ -137,9 +128,8 @@ public class EvolutionSaver : MonoBehaviour
         for (int i = 0; i < preysToSpawn; i++)
         {
             Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
-            GameObject prey = Object.Instantiate(CellsManager.Instance.cellPreyPrefab.gameObject, spawnPos, Quaternion.identity);
+            CellPrey preyCell = Object.Instantiate(CellsManager.Instance.cellPreyPrefab, spawnPos, Quaternion.identity);
             
-            CellPrey preyCell = prey.GetComponent<CellPrey>();
             if (preyCell?.cellBrain != null)
             {
                 preyCell.cellBrain.InitializeWithGenome(loadedGenomes[huntersToSpawn + i]);
@@ -163,16 +153,16 @@ public class EvolutionSaver : MonoBehaviour
         for (int i = 0; i < remainingHunters; i++)
         {
             Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
-            GameObject hunter = Object.Instantiate(CellsManager.Instance.cellHunterPrefab.gameObject, spawnPos, Quaternion.identity);
-            CellsManager.Instance.AddCell(hunter.GetComponent<CellHunter>());
+            CellHunter hunter = Object.Instantiate(CellsManager.Instance.cellHunterPrefab, spawnPos, Quaternion.identity);
+            CellsManager.Instance.AddCell(hunter);
         }
         
         // Spawn remaining prey with random brains
         for (int i = 0; i < remainingPrey; i++)
         {
             Vector2 spawnPos = new Vector2(Random.Range(-20f, 20f), Random.Range(-20f, 20f));
-            GameObject prey = Object.Instantiate(CellsManager.Instance.cellPreyPrefab.gameObject, spawnPos, Quaternion.identity);
-            CellsManager.Instance.AddCell(prey.GetComponent<CellPrey>());
+            CellPrey prey = Object.Instantiate(CellsManager.Instance.cellPreyPrefab, spawnPos, Quaternion.identity);
+            CellsManager.Instance.AddCell(prey);
         }
         
         Debug.Log($"Spawned {remainingHunters} random hunters and {remainingPrey} random prey to complete population");

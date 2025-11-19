@@ -53,6 +53,8 @@ MonoBehaviour:
   cellDamage: 1
   cellMovement:
     speed: 5
+    worldWidth: 100
+    worldHeight: 100
   cellRotation:
     rotaionSpeed: 100
   cellRayCast: {fileID: 7727121724227251812}

@@ -27,7 +27,7 @@ public class Digest
     {
         if (isDigesting)
         {
-            currentDigestion -= digestionRate * Time.deltaTime;
+            currentDigestion -= digestionRate * Time.fixedDeltaTime;
             currentDigestion = Mathf.Clamp(currentDigestion, 0, maxDigestion);
             if (currentDigestion <= 0)
             {

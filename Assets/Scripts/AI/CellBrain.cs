@@ -12,13 +12,21 @@ public class CellBrain : MonoBehaviour
     private CellRayCast cellRayCast;
     private CellMovement cellMovement;
     private CellRotation cellRotation;
+
     
     // Survival tracking
     private float survivalTime = 0f;
+    private float aiUpdateInterval = 0.05f; // Update AI every 0.05 seconds instead of every frame
+    private float lastAIUpdate = 0f;
     
     // Current AI outputs (discrete values)
     private int currentMovementInput;
     private int currentRotationInput;
+
+    void Start()
+    {
+        CellsManager.Instance.OnAIUpdate += AIUpdate;
+    }
 
     public void Initialize(CellRayCast rayCast, CellMovement movement, CellRotation rotation)
     {
@@ -54,6 +62,10 @@ public class CellBrain : MonoBehaviour
     {
         if (genome == null || genome.network == null) return;
 
+        // Throttle AI updates to 20 Hz (every 0.05 seconds)
+        if (Time.time - lastAIUpdate < aiUpdateInterval) return;
+        lastAIUpdate = Time.time;
+
         // Get raycast inputs
         float[] inputs = GetRaycastInputs();
         
@@ -78,31 +90,19 @@ public class CellBrain : MonoBehaviour
         int inputSize = cellRayCast.rayCount + 1;
         float[] inputs = new float[inputSize];
         
-        // Get ray distances (we need to modify CellRayCast to return distances)
-        float[] rayDistances = GetRayDistances();
+        // Get binary ray hits (0 = hit, 1 = clear)
+        float[] rayHits = cellRayCast.GetRayHits();
         
         // Copy ray inputs
         for (int i = 0; i < cellRayCast.rayCount; i++)
         {
-            inputs[i] = rayDistances[i];
+            inputs[i] = rayHits[i];
         }
         
         // Add bias input
         inputs[inputSize - 1] = 1.0f;
         
         return inputs;
-    }
-
-    private float[] GetRayDistances()
-    {
-        // We'll need to modify CellRayCast to return distances instead of just hit counts
-        // For now, return dummy data
-        float[] distances = new float[cellRayCast.rayCount];
-        for (int i = 0; i < distances.Length; i++)
-        {
-            distances[i] = Random.Range(0f, 1f); // Placeholder
-        }
-        return distances;
     }
 
     // Wrapper functions for CellBase integration
@@ -143,15 +143,18 @@ public class CellBrain : MonoBehaviour
         return genome;
     }
 
-    void Update()
+    protected void AIUpdate()
     {
-        ProcessAIDecision();
-        
-        // Track survival time for fitness
-        survivalTime += Time.deltaTime;
+        // Track survival time for fitness (called every FixedUpdate via event)
+        survivalTime += Time.fixedDeltaTime;
         if (genome != null)
         {
             genome.UpdateFitness(survivalTime);
         }
+    }
+
+    void OnDestroy()
+    {
+        CellsManager.Instance.OnAIUpdate -= AIUpdate;
     }
 }

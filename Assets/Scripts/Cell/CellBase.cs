@@ -12,7 +12,9 @@ public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour, ICell where St
     public CellMovement cellMovement;
     public CellRotation cellRotation;
     public CellRayCast cellRayCast;
-    public CellBrain cellBrain; // Add AI brain component
+    public CellBrain cellBrain;
+    public CellVisuals cellVisuals; 
+
     public StaminaT Stamina;
     public SplitT Split;
     [SerializeField] private HealthBase health;
@@ -34,13 +36,14 @@ public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour, ICell where St
         cellRayCast.InitializeRayCast(OnCellAttack);
         Stamina.InitializeStamina();
         Split.InitializeSplit();
-        
+
         // Initialize AI brain
         if (cellBrain != null)
         {
             cellBrain.Initialize(cellRayCast, cellMovement, cellRotation);
+
         }
-        
+
         // Link Split to this cell for AI inheritance
         if (Split != null)
         {
@@ -60,14 +63,14 @@ public abstract class CellBase<StaminaT, SplitT> : MonoBehaviour, ICell where St
         Destroy(gameObject);
     }
 
-    protected virtual void FixedUpdate()
+    public virtual void FixedUpdate()
     {
         if (Stamina.IsStaminaDepleted())
         {
             cellMovement.Stop();
             return;
         }
-        
+
         // AI controls movement now
         if (cellBrain != null)
         {
