@@ -2,24 +2,20 @@ using UnityEngine;
 
 public abstract class StaminaBase : CellStat
 {
-    public int maxStamina = 100;
-    public float currentStamina = 100f;
     public float staminaDepletionRate = 10f;
     public void InitializeStamina()
     {
-        currentStamina = maxStamina;
-        Cap = maxStamina;
-        Value = currentStamina;
+        Value = Cap;
     }
     public virtual void DepleteStamina()
     {
-        currentStamina -= staminaDepletionRate * Time.deltaTime;
-        currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
+        Value -= staminaDepletionRate * Time.deltaTime;
+        Value = Mathf.Clamp(Value, 0, Cap);
     }
     public abstract void RegenerateStamina();
     public bool IsStaminaDepleted()
     {
-        return currentStamina <= 0;
+        return Value <= 0;
     }
 
 }

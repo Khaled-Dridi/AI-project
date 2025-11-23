@@ -5,10 +5,10 @@ public class StaminaPrey : StaminaBase
     public float staminaRegenRate = 5f;
     public override void RegenerateStamina()
     {
-        if (currentStamina < maxStamina)
+        if (Value < Cap)
         {
-            currentStamina += staminaRegenRate * Time.deltaTime;
-            currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
+            Value += staminaRegenRate * Time.deltaTime;
+            Value = Mathf.Clamp(Value, 0, Cap);
         }
     }
 }

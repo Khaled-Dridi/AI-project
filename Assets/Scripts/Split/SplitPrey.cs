@@ -6,8 +6,8 @@ public class SplitPrey : SplitBase
     public float splitIncreaseRate = 0.2f;
     public override void IncreaseSplit()
     {
-        currentSplit += (splitIncreaseRate*maxSplit) * Time.deltaTime;
-        currentSplit = Mathf.Clamp(currentSplit, 0, maxSplit);
+        Value += (splitIncreaseRate*Cap) * Time.deltaTime;
+        Value = Mathf.Clamp(Value, 0, Cap);
     }
 
     public override void PerformSplit()

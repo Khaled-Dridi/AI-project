@@ -7,10 +7,10 @@ public class StaminaHunter : StaminaBase
     public float regenPercentage = 0.3f;
     public override void RegenerateStamina()
     {
-        if (currentStamina < maxStamina)
+        if (Value < Cap)
         {
-            currentStamina += regenPercentage * maxStamina;
-            currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
+            Value += regenPercentage * Cap;
+            Value = Mathf.Clamp(Value, 0, Cap);
         }
     }
 }

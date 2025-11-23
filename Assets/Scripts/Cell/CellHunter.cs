@@ -19,24 +19,23 @@ public class CellHunter : CellBase
             stamina.RegenerateStamina();
             //Split.IncreaseSplit();
         }
-       
+
     }
     public override void OnAttack(GameObject attackedCell)
     {
         base.OnAttack(attackedCell);
-         attackedCell.GetComponent<CellBase>().health.TakeDamage(
-                attackedCell.gameObject.GetComponent<CellBase>().cellDamage);
+        attackedCell.GetComponent<CellBase>().health.TakeDamage(cellDamage);
         //if the cell that i attacked died eat it 
-        if(attackedCell.GetComponent<CellBase>().health.currentHealth  <=0)
+        if (attackedCell.GetComponent<CellBase>().health.Value <= 0)
         {
             Eat();
         }
     }
     void Update()
     {
-        if(stamina.IsStaminaDepleted())
+        if (stamina.IsStaminaDepleted())
         {
-           health.Die();
+            health.Die();
         }
         if (digestion.IsDigesting())
         {

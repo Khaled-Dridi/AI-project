@@ -63,9 +63,8 @@ MonoBehaviour:
   statUiImage: {fileID: 3707443084410995555}
   statUiText: {fileID: 3900220673549828326}
   statFillImage: {fileID: 321568148533479968}
-  maxStat: 100
-  currentStat: 100
   statName: 
+  cellStat: {fileID: 0}
 --- !u!114 &3707443084410995555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,8 +85,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -5376145547440175334, guid: 31d387998829bba4a8e79392d8531960, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -297,11 +296,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -5376145547440175334, guid: 31d387998829bba4a8e79392d8531960, type: 3}
+  m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
-  m_FillMethod: 4
+  m_FillMethod: 0
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0

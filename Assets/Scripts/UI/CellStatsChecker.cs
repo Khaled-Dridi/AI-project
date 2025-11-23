@@ -54,7 +54,11 @@ public class CellStatsChecker : MonoBehaviour
         splitBar.Initialize(cell.split);
         if (cell is CellHunter hunter)
         {
+            digestionBar.gameObject.SetActive(true);  
             digestionBar.Initialize(hunter.digestion);
+        }else
+        {
+            digestionBar.gameObject.SetActive(false);
         }
     }
 }

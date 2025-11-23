@@ -2,21 +2,17 @@ using UnityEngine;
 using UnityEngine.Events;
 public class HealthBase : CellStat
 {
-    public int maxHealth;
-    public float currentHealth;
     protected UnityEvent onDeathEvent = new UnityEvent();
     public void InitializeHealth(UnityEvent onDeathEvent)
     {
-        currentHealth = maxHealth;
+        Value = Cap;
         this.onDeathEvent = onDeathEvent;
-        Cap = maxHealth;
-        Value = currentHealth;
     }
     public virtual void TakeDamage(int amount)
     {
-        currentHealth -= amount;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-        if (currentHealth <= 0)
+        Value -= amount;
+        Value = Mathf.Clamp(Value, 0, Cap);
+        if (Value <= 0)
         {
             Die();
         }

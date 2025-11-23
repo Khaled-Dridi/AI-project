@@ -5,21 +5,17 @@ using UnityEngine;
 /// </summary>
 public abstract class SplitBase : CellStat
 {
-    public int maxSplit = 100;
-    public float currentSplit;
     public void InitializeSplit()
     {
-        currentSplit = 0;
-         Cap = maxSplit;
-        Value = currentSplit;
+       Value = 0;
     }
     public bool CanSplit()
     {
-        return currentSplit >= maxSplit;
+        return Value >= Cap;
     }
     public void ResetSplit()
     {
-        currentSplit = 0;
+        Value = 0;
     }
     /// <summary>
     /// Method to perform the split action.

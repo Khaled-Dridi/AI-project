@@ -10,6 +10,9 @@ public class CellsManager : MonoBehaviour
 
     public int initialHunterCells = 5;
     public int initialPreyCells = 10;
+
+    public string PreyTag = "Prey";
+    public string HunterTag = "Hunter";
     private void Awake()
     {
         Instance = this;

@@ -1,20 +1,16 @@
 using UnityEngine;
 public class Digest : CellStat
 {
-    public int maxDigestion = 100;
     public float digestionRate = 1f;
-    public float currentDigestion = 0f;
     public bool isDigesting = false;
     public void InitializeDigestion()
     {
-        currentDigestion = 0;
-         Cap = maxDigestion;
-        Value = currentDigestion;
+        Value = 0;
     }
     public void StartDigestion()
     {
         isDigesting = true;
-        currentDigestion = maxDigestion;
+        Value = Cap;
     }
     public void StopDigestion()
     {
@@ -28,9 +24,9 @@ public class Digest : CellStat
     {
         if (isDigesting)
         {
-            currentDigestion -= digestionRate * Time.deltaTime;
-            currentDigestion = Mathf.Clamp(currentDigestion, 0, maxDigestion);
-            if (currentDigestion <= 0)
+            Value -= digestionRate * Time.deltaTime;
+            Value = Mathf.Clamp(Value, 0, Cap);
+            if (Value <= 0)
             {
                 StopDigestion();
             }

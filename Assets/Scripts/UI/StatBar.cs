@@ -9,15 +9,17 @@ public class StatBar : MonoBehaviour
     public TextMeshProUGUI statUiText;
     public Image statFillImage;
     public string statName = "";
-    private CellStat cellStat;
+    public CellStat cellStat;
     public void Initialize(CellStat stat)
     {
         cellStat=stat;
     }
     void Update()
     {
+        if(cellStat==null) return;
         float fillAmount = cellStat.Value / cellStat.Cap;
         statFillImage.fillAmount = fillAmount;
-        statUiText.text = $"{statName}: {cellStat.Value} / {cellStat.Cap}";
+        statUiText.text = $"{statName}: {cellStat.Value:F0} / {cellStat.Cap}";
+        
     }
 }

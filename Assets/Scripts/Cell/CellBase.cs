@@ -6,7 +6,7 @@ public abstract class CellBase : MonoBehaviour
     [Header("Cell Info")]
     // public string name;
     public int cellDamage = 1;
-
+    
     [Header("Cell Components")]
     public CellMovement cellMovement;
     public CellRotation cellRotation;

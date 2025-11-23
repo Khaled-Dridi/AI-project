@@ -11,6 +11,7 @@ public class CellRayCast : MonoBehaviour
     public LayerMask enemyLayer;
     private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
     Dictionary<Collider2D, int> hitCounts = new Dictionary<Collider2D, int>();
+
     public void InitializeRayCast(UnityEvent<GameObject> OnCellAttackEvent)
     {
         OnCellAttack = OnCellAttackEvent;

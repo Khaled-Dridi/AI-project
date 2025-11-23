@@ -6,7 +6,7 @@ public class SplitHunter : SplitBase
     public float splitAdderPercentage = 0.5f;
     public override void IncreaseSplit()
     {
-        currentSplit+=maxSplit*splitAdderPercentage;
+        Value+=Cap*splitAdderPercentage;
         if (CanSplit())
         {
             PerformSplit();
