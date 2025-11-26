@@ -99,8 +99,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6800d7ab50477104a843365517743d6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaminaPrey
-  maxStamina: 100
-  currentStamina: 100
+  Cap: 100
+  Value: 0
   staminaDepletionRate: 10
   staminaRegenRate: 5
 --- !u!114 &5874849265312473210
@@ -115,8 +115,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45ee7061b1a596748ac9fd431676ef52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SplitPrey
-  maxSplit: 100
-  currentSplit: 0
+  Cap: 100
+  Value: 0
   splitIncreaseRate: 0.2
 --- !u!114 &4266490827196880392
 MonoBehaviour:
@@ -130,8 +130,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86f53e4fe8dc4c9448f48909b9c76e88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBase
-  maxHealth: 0
-  currentHealth: 0
+  Cap: 100
+  Value: 0
 --- !u!114 &7727121724227251812
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -22,7 +22,8 @@ public class CellPrey : CellBase
         if (!cellMovement.IsMoving())
         {
             stamina.RegenerateStamina();
-        }else
+        }
+        else
         {
             stamina.DepleteStamina();
         }

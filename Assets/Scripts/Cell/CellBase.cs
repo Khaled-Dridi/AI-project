@@ -6,7 +6,7 @@ public abstract class CellBase : MonoBehaviour
     [Header("Cell Info")]
     // public string name;
     public int cellDamage = 1;
-    
+
     [Header("Cell Components")]
     public CellMovement cellMovement;
     public CellRotation cellRotation;
@@ -33,6 +33,10 @@ public abstract class CellBase : MonoBehaviour
     }
 
     public virtual void OnAttack(GameObject attackedCell)
+    {
+
+    }
+    public virtual void Eat()
     {
 
     }

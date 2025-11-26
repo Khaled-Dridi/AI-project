@@ -11,19 +11,24 @@ public class CellRayCast : MonoBehaviour
     public LayerMask enemyLayer;
     private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
     Dictionary<Collider2D, int> hitCounts = new Dictionary<Collider2D, int>();
+    private Vector2[] rayDirections;
+    private bool directionsCached = false;
 
     public void InitializeRayCast(UnityEvent<GameObject> OnCellAttackEvent)
     {
         OnCellAttack = OnCellAttackEvent;
     }
+
     void Update()
     {
         DrawFovRays();
     }
+
     public Dictionary<Collider2D, int> GetHitCounts()
     {
         return hitCounts;
     }
+
     public void OnTriggerEnter2D(Collider2D collision)
     {
         if (((1 << collision.gameObject.layer) & enemyLayer.value) != 0)
@@ -34,12 +39,30 @@ public class CellRayCast : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
-      DrawFovRays();  
+        DrawFovRaysForEditor();
     }
 
-    void DrawFovRays()
+    void CacheRayDirections()
     {
         if (rayCount < 2) rayCount = 2;
+
+        rayDirections = new Vector2[rayCount];
+        float halfFov = fovAngle / 2f;
+        float angleStep = fovAngle / (rayCount - 1);
+        float startAngle = -halfFov;
+
+        for (int i = 0; i < rayCount; i++)
+        {
+            float angle = startAngle + (angleStep * i);
+            rayDirections[i] = (Quaternion.Euler(0, 0, angle) * Vector2.up).normalized;
+        }
+        directionsCached = true;
+    }
+
+    // Separate method for editor visualization that doesn't use caching
+    void DrawFovRaysForEditor()
+    {
+        if (rayCount < 2) return;
 
         float halfFov = fovAngle / 2f;
         float angleStep = fovAngle / (rayCount - 1);
@@ -48,9 +71,27 @@ public class CellRayCast : MonoBehaviour
         for (int i = 0; i < rayCount; i++)
         {
             float angle = startAngle + (angleStep * i);
-            Vector2 rayDirection = (Quaternion.Euler(0, 0, angle) * transform.up).normalized;
+            Vector2 direction = (Quaternion.Euler(0, 0, angle) * Vector2.up).normalized;
+            Vector2 worldDirection = transform.TransformDirection(direction);
 
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, rayDirection, rayLength, enemyLayer);
+            // In editor, just draw the rays without raycasting
+            Gizmos.color = Color.green;
+            Gizmos.DrawRay(transform.position, worldDirection * rayLength);
+        }
+    }
+
+    void DrawFovRays()
+    {
+        if (!directionsCached)
+            CacheRayDirections();
+
+        // Clear previous frame's hit counts
+        hitCounts.Clear();
+
+        for (int i = 0; i < rayCount; i++)
+        {
+            Vector2 worldDirection = transform.TransformDirection(rayDirections[i]);
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, worldDirection, rayLength, enemyLayer);
 
             if (hit.collider != null)
             {
@@ -63,12 +104,10 @@ public class CellRayCast : MonoBehaviour
                 {
                     hitCounts[hit.collider] = 1;
                 }
-                // Optionally log or trigger AI
-                // Debug.Log($"{name} detected {hit.collider.name}");
             }
             else
             {
-                Debug.DrawRay(transform.position, rayDirection * rayLength, Color.green);
+                Debug.DrawRay(transform.position, worldDirection * rayLength, Color.green);
             }
         }
     }

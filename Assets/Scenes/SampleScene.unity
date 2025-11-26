@@ -168,8 +168,10 @@ MonoBehaviour:
   cellPreyPrefab: {fileID: 1809149937071106900, guid: 1cf88741c5e3c384ba654ac7b2dc544f, type: 3}
   hunterCells: []
   preyCells: []
-  initialHunterCells: 5
-  initialPreyCells: 10
+  initialHunterCells: 1
+  initialPreyCells: 1
+  PreyTag: Prey
+  HunterTag: Hunter
   mapBounds: {fileID: 905343912}
 --- !u!114 &124293678
 MonoBehaviour:

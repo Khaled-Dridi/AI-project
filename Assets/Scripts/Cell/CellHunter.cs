@@ -8,7 +8,7 @@ public class CellHunter : CellBase
         base.Start();
         digestion.InitializeDigestion();
     }
-    public void Eat()
+    public override void Eat()
     {
         /// <summary>
         /// Regenerate stamina and increase split if not digesting else just increase digestion
@@ -19,7 +19,6 @@ public class CellHunter : CellBase
             stamina.RegenerateStamina();
             //Split.IncreaseSplit();
         }
-
     }
     public override void OnAttack(GameObject attackedCell)
     {
