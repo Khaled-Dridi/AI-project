@@ -34,10 +34,10 @@ public class CellMovement : MonoBehaviour
         }
         return false;
     }
-    public Vector2 GetMovementInput()
+    public Vector2 GetMovementInput(int input)
     {
-        movement.x = Input.GetAxisRaw("Horizontal");
-        movement.y = Input.GetAxisRaw("Vertical");
+        movement.x = 0;
+        movement.y = input;
         return movement;
     }
 

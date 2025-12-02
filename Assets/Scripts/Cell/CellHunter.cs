@@ -16,8 +16,13 @@ public class CellHunter : CellBase
         if (!digestion.IsDigesting())
         {
             digestion.StartDigestion();
+<<<<<<< HEAD
             stamina.RegenerateStamina();
             //Split.IncreaseSplit();
+=======
+            Stamina.RegenerateStamina();
+            Split.IncreaseSplit(); // This was commented out - now hunters can split!
+>>>>>>> 4aaa251a9a143e35840221652bc8391d79f9535c
         }
     }
     public override void OnAttack(GameObject attackedCell)
