@@ -8,8 +8,10 @@ public class CellsManager : MonoBehaviour
     public List<GameObject> hunterCells = new List<GameObject>();
     public List<GameObject> preyCells = new List<GameObject>();
 
-    public int initialHunterCells = 5;
-    public int initialPreyCells = 10;
+    [Header("Population Settings")]
+    public int initialHunterCells = 1; // Start with 1 agent for testing
+    public int initialPreyCells = 0;   // No prey for simple testing
+    public int maxPopulation = 10;     // Allow evolution up to 10 agents
     private void Awake()
     {
         Instance = this;
@@ -64,6 +66,24 @@ public class CellsManager : MonoBehaviour
         else if (cell is CellPrey)
         {
             preyCells.Add(cell.gameObject);
+        }
+    }
+    
+    // Simple reproduction method for testing
+    public void SpawnOffspring(CellBase parentCell)
+    {
+        int totalPopulation = hunterCells.Count + preyCells.Count;
+        if (totalPopulation >= maxPopulation) return;
+        
+        // Spawn near parent
+        Vector2 spawnOffset = Random.insideUnitCircle * 3f;
+        Vector3 offspringPosition = parentCell.transform.position + (Vector3)spawnOffset;
+        
+        if (parentCell is CellHunter)
+        {
+            GameObject offspring = Instantiate(cellHunterPrefab.gameObject, offspringPosition, Quaternion.identity);
+            hunterCells.Add(offspring);
+            Debug.Log($"Hunter reproduced! Population: {hunterCells.Count}");
         }
     }
 }

@@ -40,5 +40,14 @@ public class CellMovement : MonoBehaviour
         movement.y = Input.GetAxisRaw("Vertical");
         return movement;
     }
+    
+    public Vector2 GetAIMovementInput(float[] aiOutputs)
+    {
+        if (aiOutputs.Length >= 2)
+        {
+            return new Vector2(aiOutputs[0], aiOutputs[1]);
+        }
+        return Vector2.zero;
+    }
 
 }

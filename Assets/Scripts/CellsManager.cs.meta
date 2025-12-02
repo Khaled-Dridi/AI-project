@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: 2b550224c9e1f3845bf8215fea7db66c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - cellHunterPrefab: {fileID: 535471382192958031, guid: 0dd2ce7b3393cc84cb6c775c9f5cd3ba, type: 3}
+  - cellPreyPrefab: {fileID: 1809149937071106900, guid: 1cf88741c5e3c384ba654ac7b2dc544f, type: 3}
+  - mapBounds: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

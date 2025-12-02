@@ -14,6 +14,7 @@ public abstract class CellBase : MonoBehaviour
     public StaminaBase stamina;
     public SplitBase split;
     public HealthBase health;
+    public MiniNEATBrain brain;
     [Header("Cell Events")]
     private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
     private UnityEvent OnCellDeath = new UnityEvent();
@@ -30,6 +31,12 @@ public abstract class CellBase : MonoBehaviour
         cellRayCast.InitializeRayCast(OnCellAttack);
         stamina.InitializeStamina();
         split.InitializeSplit();
+        
+        // Initialize neural network brain
+        if (brain == null)
+            brain = GetComponent<MiniNEATBrain>();
+        if (brain != null)
+            brain.InitializeBrain();
     }
 
     public virtual void OnAttack(GameObject attackedCell)
@@ -51,7 +58,27 @@ public abstract class CellBase : MonoBehaviour
             cellMovement.Stop();
             return;
         }
-        cellMovement.Move(cellMovement.GetMovementInput(), transform);
+        
+        // Get AI movement decision
+        Vector2 aiMovement = Vector2.zero;
+        if (brain != null)
+        {
+            aiMovement = brain.GetMovementDecision();
+            brain.UpdateFitness(Time.fixedDeltaTime);
+        }
+        else
+        {
+            // Fallback to manual input if no AI brain
+            aiMovement = cellMovement.GetMovementInput();
+        }
+        
+        cellMovement.Move(aiMovement, transform);
+        
+        // Set AI rotation target and apply rotation
+        if (aiMovement.magnitude > 0.1f)
+        {
+            cellRotation.SetTargetDirection(aiMovement);
+        }
         cellRotation.Rotate(transform);
     }
 }

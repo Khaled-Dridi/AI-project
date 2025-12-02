@@ -20,6 +20,10 @@ GameObject:
   - component: {fileID: 7367862122940182920}
   - component: {fileID: 7408670224106690336}
   - component: {fileID: 8970870751385582237}
+  - component: {fileID: 3397664837412919092}
+  - component: {fileID: -5811029714728601365}
+  - component: {fileID: 6550248133845717296}
+  - component: {fileID: -7877381987122563393}
   m_Layer: 7
   m_Name: prey
   m_TagString: Untagged
@@ -61,6 +65,7 @@ MonoBehaviour:
   stamina: {fileID: 7960714612182205401}
   split: {fileID: 5874849265312473210}
   health: {fileID: 4266490827196880392}
+  brain: {fileID: 0}
 --- !u!114 &2828228494426422998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99,6 +104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6800d7ab50477104a843365517743d6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaminaPrey
+  Cap: 0
+  Value: 0
   maxStamina: 100
   currentStamina: 100
   staminaDepletionRate: 10
@@ -115,6 +122,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45ee7061b1a596748ac9fd431676ef52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SplitPrey
+  Cap: 0
+  Value: 0
   maxSplit: 100
   currentSplit: 0
   splitIncreaseRate: 0.2
@@ -130,6 +139,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86f53e4fe8dc4c9448f48909b9c76e88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBase
+  Cap: 0
+  Value: 0
   maxHealth: 0
   currentHealth: 0
 --- !u!114 &7727121724227251812
@@ -292,3 +303,86 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.55858135
+--- !u!114 &3397664837412919092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 511b5562fe491404c8951211e8266bc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniNEATBrain
+  genome:
+    genomeId: 0
+    nodes: []
+    connections: []
+    fitness: 0
+    species: 0
+    inputCount: 0
+    outputCount: 0
+    generation: 0
+    survivalTime: 0
+    reproductions: 0
+  inputCount: 12
+  outputCount: 2
+  movementAmplifier: 3
+  minimumMovementThreshold: 0.1
+  useAdaptiveScaling: 1
+  showDebugInfo: 1
+  lastInputs: []
+  lastOutputs: []
+--- !u!114 &-5811029714728601365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1878b5e3340e83a46855f7519215fe28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellRayCast
+  fovAngle: 90
+  rayCount: 10
+  rayLength: 5
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 0
+--- !u!114 &6550248133845717296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86f53e4fe8dc4c9448f48909b9c76e88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBase
+  Cap: 0
+  Value: 0
+  maxHealth: 0
+  currentHealth: 0
+--- !u!114 &-7877381987122563393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6800d7ab50477104a843365517743d6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaminaPrey
+  Cap: 0
+  Value: 0
+  maxStamina: 100
+  currentStamina: 100
+  staminaDepletionRate: 10
+  staminaRegenRate: 5

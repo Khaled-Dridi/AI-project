@@ -15,6 +15,8 @@ public class SplitHunter : SplitBase
 
     public override void PerformSplit()
     {
-        Debug.Log("Performing split! hunter cell.");
+        Debug.Log("Hunter cell reproducing with evolved neural network!");
+        TriggerEvolution();
+        ResetSplit();
     }
 }

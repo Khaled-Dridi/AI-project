@@ -12,7 +12,8 @@ public class SplitPrey : SplitBase
 
     public override void PerformSplit()
     {
-        Debug.Log("Prey cell is splitting!");
+        Debug.Log("Prey cell reproducing with evolved neural network!");
+        TriggerEvolution();
         ResetSplit();
     }
     void Update()

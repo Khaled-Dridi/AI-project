@@ -29,4 +29,16 @@ public abstract class SplitBase : CellStat
     /// method to increase the split count and check for splitting.
     /// </summary>
     public abstract void IncreaseSplit();
+    
+    /// <summary>
+    /// Triggers evolutionary reproduction through CellsManager
+    /// </summary>
+    protected void TriggerEvolution()
+    {
+        CellBase parentCell = GetComponent<CellBase>();
+        if (parentCell != null && CellsManager.Instance != null)
+        {
+            CellsManager.Instance.SpawnOffspring(parentCell);
+        }
+    }
 }

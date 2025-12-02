@@ -1,5 +1,5 @@
 using UnityEngine;
-[System.Serializable]
+
 public class StaminaPrey : StaminaBase
 {
     public float staminaRegenRate = 5f;
