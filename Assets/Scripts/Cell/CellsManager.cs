@@ -5,6 +5,7 @@ public class CellsManager : MonoBehaviour
     public static CellsManager Instance;
     public CellHunter cellHunterPrefab;
     public CellPrey cellPreyPrefab;
+     public GameObject mapBounds;
     public List<GameObject> hunterCells = new List<GameObject>();
     public List<GameObject> preyCells = new List<GameObject>();
 
@@ -32,8 +33,6 @@ public class CellsManager : MonoBehaviour
             preyCells.Add(newPreyCell);
         }
     }
-
-    public GameObject mapBounds;
     public Vector2 GetRandomSpawnPosition()
     {
         if (mapBounds != null)
