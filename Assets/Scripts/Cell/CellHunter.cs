@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CellHunter : CellBase
+public class CellHunter : CellBase, IEntity
 {
     public Digest digestion;
     public override void Start()
@@ -30,7 +30,7 @@ public class CellHunter : CellBase
             Eat();
         }
     }
-    void Update()
+    public void OnUpdate()
     {
         if (stamina.IsStaminaDepleted())
         {

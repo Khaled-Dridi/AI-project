@@ -8,6 +8,7 @@ public class CellVisuals : MonoBehaviour
     public LayerMask preyLayer;
     void Start()
     {
+
         if (((1 << gameObject.layer) & hunterLayer.value) != 0)
         {
             SetColor(hunterColor);

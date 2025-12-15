@@ -24,7 +24,7 @@ public class Digest : CellStat
     {
         if (isDigesting)
         {
-            Value -= digestionRate * Time.deltaTime;
+            Value -= digestionRate * GameManager.DeltaTime;
             Value = Mathf.Clamp(Value, 0, Cap);
             if (Value <= 0)
             {

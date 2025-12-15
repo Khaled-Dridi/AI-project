@@ -10,7 +10,7 @@ public class SplitPrey : SplitBase
 
     public override void IncreaseSplit()
     {
-        Value += (splitIncreaseRate * Cap) * Time.deltaTime;
+        Value += (splitIncreaseRate * Cap) * GameManager.DeltaTime;
         Value = Mathf.Clamp(Value, 0, Cap);
     }
 

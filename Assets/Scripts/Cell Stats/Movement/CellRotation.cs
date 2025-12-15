@@ -50,7 +50,7 @@ public class CellRotation : MonoBehaviour
         {
             // Negative rotation input = turn left (positive Z rotation)
             // Positive rotation input = turn right (negative Z rotation)
-            float rotationAmount = -aiRotationInput * rotaionSpeed * Time.deltaTime;
+            float rotationAmount = -aiRotationInput * rotaionSpeed * GameManager.DeltaTime;
             transform.Rotate(0f, 0f, rotationAmount);
         }
     }
@@ -63,13 +63,13 @@ public class CellRotation : MonoBehaviour
         if (Input.GetKey(KeyCode.E))
         {
             // Rotate right
-            Quaternion rotation = Quaternion.Euler(0f, 0f, -rotaionSpeed * Time.deltaTime);
+            Quaternion rotation = Quaternion.Euler(0f, 0f, -rotaionSpeed * GameManager.DeltaTime);
             transform.rotation *= rotation;
         }
         if (Input.GetKey(KeyCode.Q))
         {
             // Rotate left
-            Quaternion rotation = Quaternion.Euler(0f, 0f, rotaionSpeed * Time.deltaTime);
+            Quaternion rotation = Quaternion.Euler(0f, 0f, rotaionSpeed * GameManager.DeltaTime);
             transform.rotation *= rotation;
         }
     }

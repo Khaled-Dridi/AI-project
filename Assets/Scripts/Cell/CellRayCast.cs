@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class CellRayCast : MonoBehaviour
+public class CellRayCast : MonoBehaviour, IEntity
 {
     [Header("Ray Settings")]
     [Range(1, 360)] public float fovAngle = 90f;     // total cone angle
@@ -22,7 +22,7 @@ public class CellRayCast : MonoBehaviour
         OnCellAttack = OnCellAttackEvent;
     }
 
-    void Update()
+    public void OnUpdate()
     {
         DrawFovRays();
     }

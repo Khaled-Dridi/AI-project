@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class CellMovement : MonoBehaviour
+public class CellMovement : MonoBehaviour, IEntity
 {
     private Rigidbody2D rb;
     public float speed = 5f;
@@ -17,6 +17,8 @@ public class CellMovement : MonoBehaviour
     
     private void Start()
     {
+        IEntity.InitEntity(this);
+
         // Cache the map bounds from CellsManager
         if (CellsManager.Instance != null && CellsManager.Instance.mapBounds != null)
         {
@@ -28,7 +30,12 @@ public class CellMovement : MonoBehaviour
             }
         }
     }
-    
+
+    void OnDestroy()
+    {
+        IEntity.CleanUp(this);
+    }
+
     public void SetRigidbody(Rigidbody2D rigidbody)
     {
         rb = rigidbody;
@@ -143,8 +150,9 @@ public class CellMovement : MonoBehaviour
         WrapPosition();
     }
     
-    private void FixedUpdate()
+    public void FixedUpdate()
     {
+        Debug.Log("fixed!!!");
         // Always check bounds in FixedUpdate to catch any position changes
         if (hasBounds)
         {

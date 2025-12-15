@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class StatBar : MonoBehaviour
+public class StatBar : MonoBehaviour, IEntity
 {
     public Image statUiImage;
     public TextMeshProUGUI statUiText;
@@ -14,7 +14,7 @@ public class StatBar : MonoBehaviour
     {
         cellStat=stat;
     }
-    void Update()
+    public void OnUpdate()
     {
         if(cellStat==null) return;
         float fillAmount = cellStat.Value / cellStat.Cap;

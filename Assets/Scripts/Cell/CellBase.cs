@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public abstract class CellBase : MonoBehaviour
+public abstract class CellBase : MonoBehaviour, IEntity
 {
     [Header("Cell Info")]
     // public string name;
@@ -36,6 +36,7 @@ public abstract class CellBase : MonoBehaviour
     }
     public virtual void Start()
     {
+        IEntity.InitEntity(this);
         cellMovement.SetRigidbody(GetComponent<Rigidbody2D>());
         health.InitializeHealth(OnCellDeath);
         cellRayCast.InitializeRayCast(OnCellAttack);
@@ -47,6 +48,12 @@ public abstract class CellBase : MonoBehaviour
         {
             cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation);
         }
+    }
+
+    void OnDestroy()
+    {
+        IEntity.CleanUp(this);
+        Debug.Log("CellBase destroyed, unsubscribing from GameManager events.");
     }
 
     /// <summary>
@@ -67,9 +74,9 @@ public abstract class CellBase : MonoBehaviour
         if (cellBrain != null && parentCell.cellBrain != null)
         {
             cellBrain.InitializeBrainFromParent(
-                parentCell.cellBrain, 
-                cellRayCast, 
-                cellMovement, 
+                parentCell.cellBrain,
+                cellRayCast,
+                cellMovement,
                 cellRotation
             );
         }
@@ -96,8 +103,9 @@ public abstract class CellBase : MonoBehaviour
         Destroy(gameObject);
     }
 
-    protected virtual void FixedUpdate()
+    public void FixedUpdate()
     {
+        Debug.Log("FixedUpdate");
         // Let the brain think (sense → process → decide)
         if (cellBrain != null && cellBrain.IsInitialized())
         {

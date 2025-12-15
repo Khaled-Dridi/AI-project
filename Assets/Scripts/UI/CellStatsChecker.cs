@@ -1,13 +1,13 @@
 using UnityEngine;
 
-public class CellStatsChecker : MonoBehaviour
+public class CellStatsChecker : MonoBehaviour, IEntity
 {
     [SerializeField] private LayerMask cellLayer; // Set this in inspector to only detect cell layers
     public StatBar healthBar;
     public StatBar staminaBar;
     public StatBar splitBar;
     public StatBar digestionBar;
-    private void Update()
+    public void OnUpdate()
     {
         if (Input.GetMouseButtonDown(0)) // Left mouse button
         {
