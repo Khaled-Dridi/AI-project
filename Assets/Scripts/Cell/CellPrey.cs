@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CellPrey : CellBase
+public class CellPrey : CellBase, IEntity
 {
     public override void OnAttack(GameObject attackedCell)
     {
@@ -14,7 +14,7 @@ public class CellPrey : CellBase
         base.OnDeath();
         // Implement prey-specific death behavior
     }
-    void Update()
+    public void OnUpdate()
     {
         /// <summary>
         /// Regenerate stamina when not moving

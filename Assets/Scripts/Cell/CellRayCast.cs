@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class CellRayCast : MonoBehaviour
+public class CellRayCast : MonoBehaviour, IEntity
 {
     [Header("Ray Settings")]
     [Range(1, 360)] public float fovAngle = 90f;     // total cone angle
@@ -14,12 +14,15 @@ public class CellRayCast : MonoBehaviour
     private Vector2[] rayDirections;
     private bool directionsCached = false;
 
+    // Cache for neural network inputs (avoids allocation each frame)
+    private float[] neuralInputs;
+
     public void InitializeRayCast(UnityEvent<GameObject> OnCellAttackEvent)
     {
         OnCellAttack = OnCellAttackEvent;
     }
 
-    void Update()
+    public void OnUpdate()
     {
         DrawFovRays();
     }
@@ -85,6 +88,12 @@ public class CellRayCast : MonoBehaviour
         if (!directionsCached)
             CacheRayDirections();
 
+        // Initialize neural inputs array if needed
+        if (neuralInputs == null || neuralInputs.Length != rayCount)
+        {
+            neuralInputs = new float[rayCount];
+        }
+
         // Clear previous frame's hit counts
         hitCounts.Clear();
 
@@ -96,6 +105,10 @@ public class CellRayCast : MonoBehaviour
             if (hit.collider != null)
             {
                 Debug.DrawLine(transform.position, hit.point, Color.red);
+                
+                // Neural input: 1.0 = enemy detected
+                neuralInputs[i] = 1f;
+                
                 if (hitCounts.ContainsKey(hit.collider))
                 {
                     hitCounts[hit.collider]++;
@@ -108,7 +121,51 @@ public class CellRayCast : MonoBehaviour
             else
             {
                 Debug.DrawRay(transform.position, worldDirection * rayLength, Color.green);
+                
+                // Neural input: 0.0 = nothing detected
+                neuralInputs[i] = 0f;
             }
         }
+    }
+
+    /// <summary>
+    /// Get ray detection data formatted for neural network input.
+    /// Returns an array of floats where:
+    /// - 1.0 = enemy detected in this ray direction
+    /// - 0.0 = nothing detected
+    /// Array is ordered from leftmost ray (index 0) to rightmost ray (index rayCount-1)
+    /// </summary>
+    /// <returns>Array of binary detection values (length = rayCount)</returns>
+    public float[] GetNeuralInputs()
+    {
+        if (neuralInputs == null)
+        {
+            neuralInputs = new float[rayCount];
+        }
+        return neuralInputs;
+    }
+
+    /// <summary>
+    /// Get the number of rays currently detecting an enemy.
+    /// Useful for debugging and understanding threat level.
+    /// </summary>
+    public int GetActiveRayCount()
+    {
+        if (neuralInputs == null) return 0;
+        
+        int count = 0;
+        for (int i = 0; i < neuralInputs.Length; i++)
+        {
+            if (neuralInputs[i] > 0.5f) count++;
+        }
+        return count;
+    }
+
+    /// <summary>
+    /// Get the number of rays this cell uses.
+    /// </summary>
+    public int GetRayCount()
+    {
+        return rayCount;
     }
 }

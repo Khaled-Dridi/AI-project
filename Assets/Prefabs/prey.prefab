@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 7367862122940182920}
   - component: {fileID: 7408670224106690336}
   - component: {fileID: 8970870751385582237}
+  - component: {fileID: -4351083656195978277}
   m_Layer: 7
   m_Name: prey
   m_TagString: Untagged
@@ -61,6 +62,7 @@ MonoBehaviour:
   stamina: {fileID: 7960714612182205401}
   split: {fileID: 5874849265312473210}
   health: {fileID: 4266490827196880392}
+  cellBrain: {fileID: -4351083656195978277}
 --- !u!114 &2828228494426422998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bfc9587ff4efd24d82dfca37e806a8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellRotation
-  rotaionSpeed: 100
+  rotaionSpeed: 500
 --- !u!114 &7960714612182205401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,6 +119,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplitPrey
   Cap: 100
   Value: 0
+  cellPrefab: {fileID: 8453674546652038570}
+  spawnOffset: 1.5
   splitIncreaseRate: 0.2
 --- !u!114 &4266490827196880392
 MonoBehaviour:
@@ -130,7 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86f53e4fe8dc4c9448f48909b9c76e88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBase
-  Cap: 100
+  Cap: 1
   Value: 0
 --- !u!114 &7727121724227251812
 MonoBehaviour:
@@ -292,3 +296,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.55858135
+--- !u!114 &-4351083656195978277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8453674546652038570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72a7967fdfde6f940b095472180ab799, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CellBrain
+  settings: {fileID: 11400000, guid: 56649b1fcd3d5b24fbe70f8adadb5a48, type: 2}
+  currentRotation: 0
+  currentSpeed: 0
+  activeRays: 0

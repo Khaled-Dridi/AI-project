@@ -9,7 +9,7 @@ public abstract class StaminaBase : CellStat
     }
     public virtual void DepleteStamina()
     {
-        Value -= staminaDepletionRate * Time.deltaTime;
+        Value -= staminaDepletionRate * GameManager.DeltaTime;
         Value = Mathf.Clamp(Value, 0, Cap);
     }
     public abstract void RegenerateStamina();

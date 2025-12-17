@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CellHunter : CellBase
+public class CellHunter : CellBase, IEntity
 {
     public Digest digestion;
     public override void Start()
@@ -11,13 +11,13 @@ public class CellHunter : CellBase
     public override void Eat()
     {
         /// <summary>
-        /// Regenerate stamina and increase split if not digesting else just increase digestion
+        /// Regenerate stamina and increase split if not digesting
         /// </summary>
         if (!digestion.IsDigesting())
         {
             digestion.StartDigestion();
             stamina.RegenerateStamina();
-            //Split.IncreaseSplit();
+            split.IncreaseSplit(); // This triggers reproduction when full!
         }
     }
     public override void OnAttack(GameObject attackedCell)
@@ -30,7 +30,7 @@ public class CellHunter : CellBase
             Eat();
         }
     }
-    void Update()
+    public void OnUpdate()
     {
         if (stamina.IsStaminaDepleted())
         {
@@ -41,5 +41,11 @@ public class CellHunter : CellBase
             digestion.DepleteDigestion();
         }
         stamina.DepleteStamina();
+        
+        // Check if the cell can split (reproduce)
+        if (split.CanSplit())
+        {
+            split.PerformSplit();
+        }
     }
 }

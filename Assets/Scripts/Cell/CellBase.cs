@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.Events;
+
 [RequireComponent(typeof(Rigidbody2D))]
-public abstract class CellBase : MonoBehaviour
+public abstract class CellBase : MonoBehaviour, IEntity
 {
     [Header("Cell Info")]
     // public string name;
@@ -14,6 +15,10 @@ public abstract class CellBase : MonoBehaviour
     public StaminaBase stamina;
     public SplitBase split;
     public HealthBase health;
+
+    [Header("AI Components")]
+    public CellBrain cellBrain;
+
     [Header("Cell Events")]
     private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
     private UnityEvent OnCellDeath = new UnityEvent();
@@ -22,14 +27,64 @@ public abstract class CellBase : MonoBehaviour
     {
         OnCellAttack.AddListener(OnAttack);
         OnCellDeath.AddListener(OnDeath);
+
+        // Auto-find CellBrain if not assigned in Inspector
+        if (cellBrain == null)
+        {
+            cellBrain = GetComponent<CellBrain>();
+        }
     }
     public virtual void Start()
     {
+        IEntity.InitEntity(this);
         cellMovement.SetRigidbody(GetComponent<Rigidbody2D>());
         health.InitializeHealth(OnCellDeath);
         cellRayCast.InitializeRayCast(OnCellAttack);
         stamina.InitializeStamina();
         split.InitializeSplit();
+
+        // Initialize AI brain if present
+        if (cellBrain != null)
+        {
+            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation);
+        }
+    }
+
+    void OnDestroy()
+    {
+        IEntity.CleanUp(this);
+        Debug.Log("CellBase destroyed, unsubscribing from GameManager events.");
+    }
+
+    /// <summary>
+    /// Initialize this cell as offspring of a parent cell.
+    /// Clones the parent's neural network and applies mutations.
+    /// </summary>
+    /// <param name="parentCell">The parent cell to inherit from</param>
+    public virtual void InitializeAsOffspring(CellBase parentCell)
+    {
+        // First do normal initialization
+        cellMovement.SetRigidbody(GetComponent<Rigidbody2D>());
+        health.InitializeHealth(OnCellDeath);
+        cellRayCast.InitializeRayCast(OnCellAttack);
+        stamina.InitializeStamina();
+        split.InitializeSplit();
+
+        // Initialize brain from parent (clone + mutate)
+        if (cellBrain != null && parentCell.cellBrain != null)
+        {
+            cellBrain.InitializeBrainFromParent(
+                parentCell.cellBrain,
+                cellRayCast,
+                cellMovement,
+                cellRotation
+            );
+        }
+        else if (cellBrain != null)
+        {
+            // Fallback: if parent has no brain, create random
+            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation);
+        }
     }
 
     public virtual void OnAttack(GameObject attackedCell)
@@ -48,13 +103,23 @@ public abstract class CellBase : MonoBehaviour
         Destroy(gameObject);
     }
 
-    protected virtual void FixedUpdate()
+    public void FixedUpdate()
     {
+        Debug.Log("FixedUpdate");
+        // Let the brain think (sense → process → decide)
+        if (cellBrain != null && cellBrain.IsInitialized())
+        {
+            cellBrain.Think();
+        }
+
         if (stamina.IsStaminaDepleted())
         {
             cellMovement.Stop();
             return;
         }
+
+        // Movement is now controlled by the brain through SetAISpeed/SetAIRotation
+        // The movement and rotation components read from those values
         cellMovement.Move(cellMovement.GetMovementInput(), transform);
         cellRotation.Rotate(transform);
     }

@@ -7,7 +7,7 @@ public class StaminaPrey : StaminaBase
     {
         if (Value < Cap)
         {
-            Value += staminaRegenRate * Time.deltaTime;
+            Value += staminaRegenRate * GameManager.DeltaTime;
             Value = Mathf.Clamp(Value, 0, Cap);
         }
     }
