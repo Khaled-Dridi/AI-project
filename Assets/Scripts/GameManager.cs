@@ -26,6 +26,9 @@ public class GameManager : MonoBehaviour
         while (true)
         {
             OnUpdate?.Invoke();
+            // After all entities updated, record frames for replay and stats (if enabled)
+            ReplayRecorder.Instance?.RecordFrame();
+            SimulationStatsRecorder.Instance?.RecordFrame();
             _fixedUpdateCounter = (_fixedUpdateCounter + 1) % fixedUpdateRate;
             if (_fixedUpdateCounter == 0)
             {

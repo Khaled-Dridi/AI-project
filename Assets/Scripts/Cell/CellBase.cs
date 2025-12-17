@@ -43,6 +43,12 @@ public abstract class CellBase : MonoBehaviour, IEntity
         stamina.InitializeStamina();
         split.InitializeSplit();
 
+        // Register this cell with the replay recorder (if present)
+        ReplayRecorder.Instance?.RegisterCell(this);
+
+        // Register this cell with the simulation stats recorder (if present)
+        SimulationStatsRecorder.Instance?.RegisterCell(this);
+
         // Initialize AI brain if present
         if (cellBrain != null)
         {
@@ -52,6 +58,9 @@ public abstract class CellBase : MonoBehaviour, IEntity
 
     void OnDestroy()
     {
+        // Unregister from recorders before cleaning up
+        ReplayRecorder.Instance?.UnregisterCell(this);
+        SimulationStatsRecorder.Instance?.UnregisterCell(this);
         IEntity.CleanUp(this);
         Debug.Log("CellBase destroyed, unsubscribing from GameManager events.");
     }
