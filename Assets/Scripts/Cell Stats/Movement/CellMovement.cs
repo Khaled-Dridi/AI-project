@@ -69,7 +69,7 @@ public class CellMovement : MonoBehaviour, IEntity
         rb.linearVelocity = worldDirection * speed;
         
         // Check and wrap position if out of bounds
-        WrapPosition();
+        //WrapPosition();
     }
 
     /// <summary>
