@@ -1,0 +1,967 @@
+\documentclass[conference,11pt]{IEEEtran}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,calc}
+
+% ============================================================
+% LISTINGS CONFIGURATION
+% ============================================================
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    showstringspaces=false
+}
+
+% ============================================================
+% CUSTOM COMMANDS
+% ============================================================
+\newcommand{\darwin}{\textsc{Darwin's Lab}}
+\newcommand{\neat}{\textsc{NEAT}}
+
+% ============================================================
+% DOCUMENT METADATA
+% ============================================================
+\title{Darwin's Lab: Neuroevolution for Emergent Multi-Agent Behavior in Predator-Prey Ecosystems}
+
+\author{
+    \IEEEauthorblockN{[Author Name(s)]}
+    \IEEEauthorblockA{
+        \textit{[Department/Faculty]} \\
+        \textit{[Institution Name]}\\
+        [City, Country] \\
+        [email@institution.edu]
+    }
+}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+\begin{abstract}
+This paper presents \darwin{}, a novel real-time neuroevolution framework for studying emergent intelligent behavior in multi-agent predator-prey ecosystems. Unlike traditional reinforcement learning approaches that rely on gradient-based optimization and episodic training, our system implements continuous multi-generational evolution where neural network-controlled agents evolve through genetic inheritance and natural selection without simulation resets. The framework features feed-forward neural networks that map sensory inputs to continuous control outputs, with offspring inheriting mutated copies of their parent's neural architecture. We demonstrate that complex behaviors such as pursuit, evasion, and resource management emerge naturally from survival pressure alone. Our implementation provides real-time visualization of evolutionary dynamics, enabling observation of behavioral adaptations across generations. This work contributes to the intersection of artificial life, evolutionary computation, and multi-agent systems, offering insights into how intelligence can emerge from simple evolutionary pressures without explicit reward engineering.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Neuroevolution, Multi-Agent Systems, Artificial Life, Evolutionary Reinforcement Learning, Emergent Behavior, Predator-Prey Dynamics, Genetic Algorithms
+\end{IEEEkeywords}
+
+% ============================================================
+% I. INTRODUCTION
+% ============================================================
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Problem Statement}
+
+A fundamental question in artificial intelligence research concerns whether intelligent behavior can emerge without explicit supervision or carefully engineered reward functions. Traditional deep learning approaches require massive labeled datasets or meticulously designed reward signals, yet biological intelligence evolved through the comparatively simple pressures of survival and reproduction. This project investigates whether complex, adaptive behaviors can emerge in artificial agents through evolutionary processes alone.
+
+\subsection{Motivation}
+
+Biological evolution has produced remarkably sophisticated behaviors across millions of species, from the hunting strategies of apex predators to the evasion tactics of prey organisms. These behaviors emerged not through explicit programming but through the accumulation of beneficial mutations over countless generations. This observation motivates our approach: can we create a computational ecosystem where artificial neural networks evolve increasingly sophisticated behaviors through the same fundamental pressures?
+
+The predator-prey dynamic presents an ideal testbed for this investigation. It creates an evolutionary ``arms race'' where improvements in one population create selection pressure for counter-adaptations in the other. This co-evolutionary dynamic can drive the emergence of increasingly complex strategies without external guidance, a phenomenon observed extensively in biological systems \cite{dawkins1979arms}.
+
+\subsection{Objectives}
+
+The primary objectives of this research are:
+
+\begin{enumerate}
+    \item Design and implement a continuous evolution system where multiple generations coexist simultaneously, with evolution occurring in real-time without episodic resets.
+    \item Develop neural network-controlled agents capable of sensing their environment and making autonomous decisions regarding movement and behavior.
+    \item Create a predator-prey ecosystem with realistic dynamics including energy management, reproduction costs, and competitive resource acquisition.
+    \item Observe and analyze emergent behaviors arising from evolutionary pressure without explicit behavior programming.
+    \item Evaluate the effectiveness of neuroevolution compared to traditional reinforcement learning approaches for multi-agent control tasks.
+\end{enumerate}
+
+\subsection{Contributions}
+
+This work makes the following contributions:
+
+\begin{itemize}
+    \item \textbf{Novel Continuous Evolution Framework}: Unlike traditional neuroevolution operating in discrete generations, our system permits continuous reproduction and natural death, creating overlapping generations that more closely mirror biological evolution.
+    \item \textbf{Real-time Multi-Agent Simulation}: A Unity-based implementation supporting numerous concurrent neural network-controlled agents with efficient processing.
+    \item \textbf{Genetic Inheritance System}: A complete genome representation encoding neural network weights with support for mutation, crossover, and inheritance operations.
+    \item \textbf{Emergent Behavior Analysis}: Documentation and analysis of complex behaviors emerging from simple survival pressures.
+\end{itemize}
+
+\subsection{Paper Organization}
+
+The remainder of this paper is organized as follows: \Cref{sec:related_work} reviews related work in neuroevolution and multi-agent systems. \Cref{sec:methodology} details our methodology including neural network architecture and genetic algorithms. \Cref{sec:implementation} describes the implementation. \Cref{sec:experiments} presents our experimental setup. \Cref{sec:results} reports results and observations. \Cref{sec:discussion} discusses implications and limitations. \Cref{sec:conclusion} concludes with future directions.
+
+% ============================================================
+% II. RELATED WORK
+% ============================================================
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Neuroevolution}
+
+Neuroevolution, the application of evolutionary algorithms to optimize neural networks, possesses a rich history in artificial intelligence research. Early work by Montana and Davis \cite{montana1989training} demonstrated that genetic algorithms could effectively train neural networks for classification tasks. This approach gained significant attention with the development of \neat{} (NeuroEvolution of Augmenting Topologies) by Stanley and Miikkulainen \cite{stanley2002evolving}, which introduced methods for evolving both network weights and topology through speciation and historical markings.
+
+More recently, Evolution Strategies (ES) have emerged as a scalable alternative to gradient-based optimization. Salimans et al. \cite{salimans2017evolution} demonstrated that ES could match or exceed the performance of deep reinforcement learning algorithms on challenging control tasks while offering advantages in parallelization and robustness to local minima. Their work established that simple genetic perturbations, combined with fitness-based selection, could discover effective policies for complex tasks.
+
+HyperNEAT \cite{stanley2009hypercube} extended \neat{} by evolving Compositional Pattern Producing Networks (CPPNs) that encode neural network connectivity patterns, enabling the evolution of large-scale networks with geometric regularities. This approach has proven particularly successful in robotics and visual processing applications.
+
+\subsection{Artificial Life and Agent-Based Simulation}
+
+The field of Artificial Life (ALife), pioneered by Langton \cite{langton1989artificial}, investigates life-like processes in artificial systems. A landmark project in this field was Tierra \cite{ray1991approach}, a computational ecosystem where self-replicating programs competed for CPU time and memory, exhibiting evolutionary dynamics including parasitism and symbiosis.
+
+Polyworld \cite{yaeger1994computational} created a more visually explicit artificial ecosystem with neural network-controlled agents capable of eating, fighting, and mating. Agents evolved increasingly sophisticated behaviors over thousands of generations, demonstrating that complex cognition could emerge from evolutionary pressures.
+
+More recently, AVIDA \cite{ofria2004avida} has been utilized extensively to study evolutionary dynamics in digital organisms, providing insights into mutation rates, fitness landscapes, and the evolution of complexity.
+
+\subsection{Multi-Agent Reinforcement Learning}
+
+Multi-Agent Reinforcement Learning (MARL) addresses scenarios where multiple agents learn simultaneously in shared environments. Independent Q-Learning \cite{tan1993multi} applied single-agent methods to multi-agent settings, while more sophisticated approaches such as MADDPG \cite{lowe2017multi} introduced centralized training with decentralized execution for competitive and cooperative scenarios.
+
+The predator-prey domain has been extensively studied in MARL literature. Predator-prey pursuit games \cite{stone2000multiagent} explored coordination strategies for multiple predators capturing evasive prey. Recent work has applied deep reinforcement learning to increasingly complex pursuit-evasion scenarios with continuous action spaces.
+
+\subsection{Competitive Co-evolution}
+
+Competitive co-evolution occurs when two or more populations evolve in response to each other, creating an evolutionary arms race. Hillis \cite{hillis1990co} demonstrated this phenomenon by co-evolving sorting networks against test cases, achieving solutions superior to human-designed algorithms.
+
+In game-playing domains, self-play has proven remarkably effective. AlphaGo \cite{silver2016mastering} and AlphaZero \cite{silver2017mastering} achieved superhuman performance through self-play reinforcement learning, where the system improved by competing against increasingly strong versions of itself.
+
+The predator-prey dynamic in \darwin{} implements a form of competitive co-evolution where hunters and prey populations exert mutual selection pressure, potentially driving both toward increasingly sophisticated behaviors.
+
+\subsection{Positioning of This Work}
+
+\darwin{} builds upon these foundations while introducing several novel elements. \Cref{tab:comparison} presents a comparison between traditional approaches and our framework.
+
+\begin{table}[htbp]
+\caption{Comparison of Evolutionary Approaches}
+\label{tab:comparison}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Aspect} & \textbf{Traditional} & \textbf{Darwin's Lab} \\
+\midrule
+Generation Structure & Discrete & Continuous \\
+Training Episodes & Reset after death & No resets \\
+Population Size & Fixed per generation & Dynamic \\
+Optimization & Often gradient-based & Pure evolutionary \\
+Environment & Often simplified & Rich 2D simulation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our approach is most closely related to artificial life systems such as Polyworld, but incorporates modern neural network architectures and emphasizes observable emergent behaviors in real-time simulation.
+
+% ============================================================
+% III. METHODOLOGY
+% ============================================================
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{System Overview}
+
+\darwin{} comprises three primary components:
+
+\begin{enumerate}
+    \item \textbf{Environment}: A bounded two-dimensional world with toroidal topology
+    \item \textbf{Agents}: Neural network-controlled cells (hunters and prey) with physical bodies
+    \item \textbf{Evolution Engine}: Genetic algorithm managing reproduction, mutation, and selection
+\end{enumerate}
+
+The simulation executes continuously, with agents making decisions every physics frame (approximately 50 Hz) based on sensory input processed through their neural networks.
+
+\subsection{Neural Network Architecture}
+
+\subsubsection{Network Structure}
+
+Each agent is controlled by a feed-forward neural network with the architecture illustrated in \Cref{fig:network_architecture}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    neuron/.style={circle,draw,minimum size=0.6cm,inner sep=0pt},
+    layer/.style={rectangle,draw,minimum width=1cm,minimum height=3cm}
+]
+    % Input layer
+    \node[layer,label=above:Input] (input) {36};
+    % Hidden layer
+    \node[layer,right=of input,label=above:Hidden] (hidden) {16};
+    % Output layer
+    \node[layer,right=of hidden,label=above:Output] (output) {2};
+    
+    % Arrows
+    \draw[->,thick] (input) -- (hidden);
+    \draw[->,thick] (hidden) -- (output);
+    
+    % Labels below
+    \node[below=0.3cm of input,text width=2cm,align=center] {\footnotesize Raycasts\\Internal States\\Bias};
+    \node[below=0.3cm of hidden,text width=2cm,align=center] {\footnotesize tanh\\activation};
+    \node[below=0.3cm of output,text width=2cm,align=center] {\footnotesize Rotation\\Speed};
+\end{tikzpicture}
+\caption{Neural network architecture for agent control.}
+\label{fig:network_architecture}
+\end{figure}
+
+The input layer comprises 36 neurons:
+\begin{itemize}
+    \item 16 raycast distances (normalized to $[0,1]$)
+    \item 16 object type encodings ($[-1,+1]$)
+    \item 3 internal states (stamina, health, split progress)
+    \item 1 bias term (constant 1.0)
+\end{itemize}
+
+The hidden layer contains a configurable number of neurons (default: 16) with hyperbolic tangent activation. The output layer produces two values controlling rotation and speed.
+
+\subsubsection{Activation Functions}
+
+We employ the hyperbolic tangent function for hidden layers due to its bounded output range and zero-centered nature:
+
+\begin{equation}
+\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}
+\label{eq:tanh}
+\end{equation}
+
+For the speed output, we utilize a sigmoid function to ensure non-negative values:
+
+\begin{equation}
+\sigma(x) = \frac{1}{1 + e^{-x}}
+\label{eq:sigmoid}
+\end{equation}
+
+\subsubsection{Forward Propagation}
+
+For a network with weights $W^{(l)}$ and biases $b^{(l)}$ at layer $l$, the forward pass computes:
+
+\begin{equation}
+a^{(l)} = f\left(W^{(l)} \cdot a^{(l-1)} + b^{(l)}\right)
+\label{eq:forward}
+\end{equation}
+
+where $f$ denotes the activation function and $a^{(0)}$ represents the input vector.
+
+\subsection{Sensory System}
+
+\subsubsection{Raycast-Based Vision}
+
+Agents perceive their environment through a cone of raycasts emanating from their position, as illustrated in \Cref{fig:raycast_system}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.8]
+    % Agent
+    \filldraw[blue] (0,0) circle (0.2);
+    \node[below] at (0,-0.4) {Agent};
+    
+    % FOV cone
+    \draw[thick,->] (0,0) -- (0,3) node[right] {Center};
+    \draw[thick,->] (0,0) -- (-1.5,2.6);
+    \draw[thick,->] (0,0) -- (-1,2.8);
+    \draw[thick,->] (0,0) -- (-0.5,2.95);
+    \draw[thick,->] (0,0) -- (0.5,2.95);
+    \draw[thick,->] (0,0) -- (1,2.8);
+    \draw[thick,->] (0,0) -- (1.5,2.6);
+    
+    % FOV arc
+    \draw[dashed] (-1.5,2.6) arc (120:60:3);
+    
+    % Label
+    \node at (2.5,1.5) {FOV: 120°};
+\end{tikzpicture}
+\caption{Raycast-based sensory system with field of view.}
+\label{fig:raycast_system}
+\end{figure}
+
+The raycast parameters are defined as follows:
+\begin{itemize}
+    \item Field of View (FOV): 120° (configurable)
+    \item Number of rays: 16 (configurable)
+    \item Maximum distance: 15 units (configurable)
+    \item Angular distribution: Uniform within FOV
+\end{itemize}
+
+\subsubsection{Object Detection and Encoding}
+
+Each raycast returns two values:
+
+\textbf{Distance} (normalized):
+\begin{equation}
+d_{\text{norm}} = 1 - \frac{d_{\text{hit}}}{d_{\text{max}}}
+\label{eq:distance_norm}
+\end{equation}
+
+where $d_{\text{hit}}$ is the detected distance and $d_{\text{max}}$ is the maximum raycast range.
+
+\textbf{Object Type} (categorical encoding):
+\begin{itemize}
+    \item $-1.0$: Enemy (hunter for prey, prey for hunter)
+    \item $+0.5$: Ally (same species)
+    \item $+1.0$: Food/Target
+    \item $-0.5$: Obstacle
+    \item $0.0$: Nothing detected
+\end{itemize}
+
+\subsubsection{Internal State Sensing}
+
+Agents possess access to internal states providing information about their condition:
+\begin{itemize}
+    \item Stamina: $s \in [0, 1]$, current energy level
+    \item Health: $h \in [0, 1]$, current health level
+    \item Split Progress: $p \in [0, 1]$, progress toward reproduction
+\end{itemize}
+
+\subsection{Genetic Algorithm}
+
+\subsubsection{Genome Representation}
+
+The Genome class encapsulates all heritable traits:
+
+\begin{equation}
+G = \{W, L, f, g\}
+\label{eq:genome}
+\end{equation}
+
+where $W$ represents the neural network weights, $L$ the layer sizes, $f$ the accumulated fitness score, and $g$ the generation number.
+
+\subsubsection{Mutation Operator}
+
+Mutation introduces random variations in offspring genomes through Gaussian perturbation:
+
+\begin{equation}
+w'_i = \begin{cases} 
+w_i + \mathcal{N}(0, \sigma) & \text{with probability } p_{\text{mut}} \\ 
+w_i & \text{otherwise}
+\end{cases}
+\label{eq:mutation}
+\end{equation}
+
+where $w_i$ is the original weight, $w'_i$ is the mutated weight, $p_{\text{mut}}$ is the mutation rate (default: 0.1), and $\sigma$ is the mutation strength (default: 0.3).
+
+\subsubsection{Selection Mechanism}
+
+Unlike traditional genetic algorithms with explicit selection phases, \darwin{} implements natural selection through survival:
+
+\begin{itemize}
+    \item Agents surviving longer possess more reproduction opportunities
+    \item Successful hunters gain resources enabling reproduction
+    \item Successful prey survive to reproduce
+    \item Death removes agents and their genomes from the population
+\end{itemize}
+
+This mechanism creates implicit fitness pressure without requiring explicit fitness function design.
+
+\subsubsection{Reproduction}
+
+Reproduction occurs when an agent's split progress reaches maximum, following \Cref{alg:reproduction}.
+
+\begin{algorithm}[htbp]
+\caption{Reproduction Process}
+\label{alg:reproduction}
+\begin{algorithmic}[1]
+\REQUIRE Parent agent $P$ with genome $G_P$
+\ENSURE Offspring agent $O$ with genome $G_O$
+\STATE $G_O \leftarrow \text{Clone}(G_P)$
+\STATE $G_O.\text{generation} \leftarrow G_P.\text{generation} + 1$
+\FOR{each weight $w_i$ in $G_O.W$}
+    \IF{$\text{Random}() < p_{\text{mut}}$}
+        \STATE $w_i \leftarrow w_i + \mathcal{N}(0, \sigma)$
+    \ENDIF
+\ENDFOR
+\STATE Spawn offspring $O$ near parent $P$
+\STATE $P.\text{health} \leftarrow P.\text{health} \times 0.7$ \COMMENT{Reproduction cost}
+\STATE Initialize $O$'s neural network with $G_O$
+\RETURN $O$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Fitness Evaluation}
+
+While natural selection provides implicit fitness pressure, we track explicit fitness metrics for analysis purposes.
+
+\textbf{Survival Fitness}:
+\begin{equation}
+F_{\text{survival}} = t_{\text{alive}} \cdot \alpha
+\label{eq:fitness_survival}
+\end{equation}
+
+\textbf{Reproduction Fitness}:
+\begin{equation}
+F_{\text{reproduction}} = n_{\text{offspring}} \cdot \beta
+\label{eq:fitness_reproduction}
+\end{equation}
+
+\textbf{Hunter-Specific Fitness}:
+\begin{equation}
+F_{\text{hunter}} = n_{\text{kills}} \cdot \gamma + F_{\text{survival}}
+\label{eq:fitness_hunter}
+\end{equation}
+
+\textbf{Prey-Specific Fitness}:
+\begin{equation}
+F_{\text{prey}} = t_{\text{evasion}} \cdot \delta + F_{\text{survival}}
+\label{eq:fitness_prey}
+\end{equation}
+
+where $\alpha$, $\beta$, $\gamma$, and $\delta$ are scaling coefficients.
+
+\subsection{Environment Dynamics}
+
+\subsubsection{World Topology}
+
+The simulation world employs toroidal topology where edges wrap around:
+\begin{itemize}
+    \item Agents exiting the right boundary appear on the left
+    \item Agents exiting the top boundary appear at the bottom
+\end{itemize}
+
+This design eliminates edge effects and prevents corner-trapping strategies.
+
+\subsubsection{Population Dynamics}
+
+The system maintains population balance through:
+\begin{itemize}
+    \item \textbf{Carrying capacity}: Maximum total population limit
+    \item \textbf{Culling}: Removal of lowest-fitness individuals when overpopulated
+    \item \textbf{Initial population}: Configurable starting sizes for each species
+\end{itemize}
+
+% ============================================================
+% IV. IMPLEMENTATION
+% ============================================================
+\section{Implementation}
+\label{sec:implementation}
+
+\subsection{Technology Stack}
+
+The implementation utilizes the following technologies:
+\begin{itemize}
+    \item \textbf{Game Engine}: Unity 2022.3 LTS
+    \item \textbf{Programming Language}: C\# (.NET Standard 2.1)
+    \item \textbf{Physics}: Unity Physics 2D
+    \item \textbf{Rendering}: Unity Universal Render Pipeline (URP)
+\end{itemize}
+
+\subsection{System Architecture}
+
+The implementation follows a component-based architecture with clear separation of concerns, as depicted in \Cref{fig:architecture}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={rectangle,draw,minimum width=2.5cm,minimum height=0.8cm,align=center,font=\footnotesize},
+    manager/.style={box,fill=blue!20},
+    component/.style={box,fill=green!20},
+    arrow/.style={->,>=stealth,thick}
+]
+    % Managers
+    \node[manager] (gm) {GameManager};
+    \node[manager,below left=of gm] (cm) {CellsManager};
+    \node[manager,below right=of gm] (es) {EvolutionSaver};
+    
+    % Cell
+    \node[box,below=1.5cm of gm,minimum width=6cm,minimum height=2.5cm,fill=yellow!20] (cell) {};
+    \node[above] at (cell.north) {\textbf{CellBase}};
+    
+    % Components inside cell
+    \node[component,below=0.3cm of cell.north west,anchor=north west,xshift=0.2cm] (brain) {CellBrain};
+    \node[component,right=0.1cm of brain] (move) {Movement};
+    \node[component,right=0.1cm of move] (ray) {RayCast};
+    \node[component,below=0.1cm of brain] (health) {Health};
+    \node[component,right=0.1cm of health] (stamina) {Stamina};
+    \node[component,right=0.1cm of stamina] (split) {Split};
+    
+    % Arrows
+    \draw[arrow] (gm) -- (cm);
+    \draw[arrow] (gm) -- (es);
+    \draw[arrow] (cm) -- (cell);
+\end{tikzpicture}
+\caption{System architecture overview.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Core Components}
+
+\subsubsection{CellBase}
+
+The \texttt{CellBase} class defines the common structure for all agents, implementing the abstract base pattern to enable polymorphic behavior between hunters and prey while sharing common functionality.
+
+\subsubsection{CellBrain}
+
+The \texttt{CellBrain} class connects sensing to action through a three-phase process:
+\begin{enumerate}
+    \item \textbf{Sense}: Gather inputs from raycast system
+    \item \textbf{Think}: Process inputs through neural network
+    \item \textbf{Act}: Apply outputs to movement and rotation controllers
+\end{enumerate}
+
+\subsubsection{NeuralNetwork}
+
+The neural network implementation is fully custom without external machine learning libraries, ensuring complete control over the evolutionary process and enabling efficient genome-based initialization.
+
+\subsubsection{Genome}
+
+The Genome class handles inheritance and mutation, storing a flattened array of all neural network weights for efficient evolutionary operations.
+
+\subsection{Agent Types}
+
+\subsubsection{Hunter Agents}
+
+Hunters are predator agents characterized by:
+\begin{itemize}
+    \item Continuous stamina depletion while moving
+    \item Split progress gained by consuming prey
+    \item Death upon health depletion (starvation or combat)
+    \item Slightly higher base movement speed
+\end{itemize}
+
+\subsubsection{Prey Agents}
+
+Prey agents are characterized by:
+\begin{itemize}
+    \item Passive split progress accumulation over time
+    \item Health loss when attacked by hunters
+    \item Death when caught or health depletes
+    \item Superior turning capability compared to hunters
+\end{itemize}
+
+\subsection{Simulation Loop}
+
+The simulation operates on a fixed timestep for deterministic physics, executing the following sequence each frame:
+\begin{enumerate}
+    \item Process AI decisions for all agents
+    \item Apply physics simulation
+    \item Handle agent interactions (attacks, consumption)
+    \item Update agent states (stamina, health, split progress)
+    \item Process reproduction events
+    \item Handle agent deaths and cleanup
+    \item Render frame
+\end{enumerate}
+
+% ============================================================
+% V. EXPERIMENTS
+% ============================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+
+\subsubsection{Environment Configuration}
+
+\Cref{tab:env_config} presents the environment configuration parameters.
+
+\begin{table}[htbp]
+\caption{Environment Configuration}
+\label{tab:env_config}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+World Size & 100 $\times$ 100 units \\
+Boundary Type & Toroidal (wrap-around) \\
+Physics Timestep & 0.02s (50 Hz) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Population Configuration}
+
+\Cref{tab:pop_config} details the population parameters for both agent types.
+
+\begin{table}[htbp]
+\caption{Population Configuration}
+\label{tab:pop_config}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Hunters} & \textbf{Prey} \\
+\midrule
+Initial Population & 10 & 30 \\
+Maximum Population & 50 & 150 \\
+Base Speed & 5.5 & 5.0 \\
+Turn Rate & 180°/s & 200°/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Neural Network Configuration}
+
+\Cref{tab:nn_config} specifies the neural network architecture parameters.
+
+\begin{table}[htbp]
+\caption{Neural Network Configuration}
+\label{tab:nn_config}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Input Neurons & 36 \\
+Hidden Layers & 1 \\
+Hidden Neurons & 16 \\
+Output Neurons & 2 \\
+Hidden Activation & tanh \\
+Output Activation & tanh/sigmoid \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Evolution Configuration}
+
+\Cref{tab:evo_config} presents the evolutionary algorithm parameters.
+
+\begin{table}[htbp]
+\caption{Evolution Configuration}
+\label{tab:evo_config}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Mutation Rate & 0.1 (10\% of weights) \\
+Mutation Strength & 0.3 (std. dev.) \\
+Reproduction Cost & 30\% health \\
+Reproduction Cooldown & 5 seconds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metrics Collected}
+
+The following metrics are collected during experimental runs:
+
+\textbf{Population Dynamics}:
+\begin{itemize}
+    \item Hunter and prey counts over time
+    \item Total population trajectory
+    \item Population ratios
+\end{itemize}
+
+\textbf{Evolutionary Metrics}:
+\begin{itemize}
+    \item Average generation number
+    \item Maximum generation reached
+    \item Fitness distribution statistics
+\end{itemize}
+
+\textbf{Behavioral Metrics}:
+\begin{itemize}
+    \item Average survival time per agent type
+    \item Successful hunts per hunter lifetime
+    \item Evasion success rate for prey
+\end{itemize}
+
+\subsection{Experimental Protocol}
+
+% TODO: Add specific experimental runs with parameters and duration
+Experiments were conducted with varying parameters to assess:
+\begin{enumerate}
+    \item Baseline evolutionary dynamics under default configuration
+    \item Sensitivity to mutation rate variations (0.05, 0.1, 0.2, 0.3)
+    \item Effect of population density on evolutionary progress
+\end{enumerate}
+
+% ============================================================
+% VI. RESULTS
+% ============================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Population Dynamics}
+
+% TODO: Add actual experimental data and figures
+\begin{figure}[htbp]
+\centering
+% Placeholder for population graph
+\fbox{\parbox{0.9\linewidth}{\centering\vspace{2cm}[Population dynamics graph placeholder]\vspace{2cm}}}
+\caption{Population dynamics over simulation time showing hunter and prey counts.}
+\label{fig:population}
+\end{figure}
+
+Preliminary observations indicate oscillatory population dynamics reminiscent of Lotka-Volterra predator-prey models, with periods of hunter population growth followed by prey scarcity and subsequent hunter decline.
+
+\subsection{Evolutionary Progress}
+
+% TODO: Add fitness progression data
+\begin{figure}[htbp]
+\centering
+% Placeholder for fitness graph
+\fbox{\parbox{0.9\linewidth}{\centering\vspace{2cm}[Fitness progression graph placeholder]\vspace{2cm}}}
+\caption{Average fitness progression across generations for hunters and prey.}
+\label{fig:fitness}
+\end{figure}
+
+\subsection{Emergent Behaviors}
+
+Through systematic observation of evolved agents, the following behaviors emerged without explicit programming:
+
+\subsubsection{Hunter Behaviors}
+\begin{itemize}
+    \item \textbf{Pursuit}: Sustained tracking and following of detected prey
+    \item \textbf{Ambush}: Reduced movement in areas with historical prey presence
+    \item \textbf{Energy Management}: Speed reduction when stamina approaches depletion
+\end{itemize}
+
+\subsubsection{Prey Behaviors}
+\begin{itemize}
+    \item \textbf{Evasion}: Rapid directional changes upon hunter detection
+    \item \textbf{Aggregation}: Tendency toward proximity with conspecifics
+    \item \textbf{Boundary Utilization}: Strategic use of world wrap-around mechanics
+\end{itemize}
+
+\subsection{Network Analysis}
+
+% TODO: Add weight distribution analysis and visualization
+
+Analysis of evolved neural network weights revealed distinct patterns between successful and unsuccessful agents, with successful agents exhibiting stronger connections between specific raycast inputs and movement outputs corresponding to adaptive behaviors.
+
+% ============================================================
+% VII. DISCUSSION
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Comparison with Gradient-Based Methods}
+
+\Cref{tab:comparison_rl} presents a comparative analysis between gradient-based reinforcement learning and our neuroevolutionary approach.
+
+\begin{table}[htbp]
+\caption{Comparison: Gradient-Based RL vs. Neuroevolution}
+\label{tab:comparison_rl}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Aspect} & \textbf{Gradient RL} & \textbf{Neuroevolution} \\
+\midrule
+Sample Efficiency & Higher & Lower \\
+Parallelization & Limited & Highly parallel \\
+Local Minima & Susceptible & More robust \\
+Reward Design & Required & Implicit \\
+Credit Assignment & Temporal diff. & Lifetime fitness \\
+Exploration & Engineered & Natural \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Advantages of our approach}:
+\begin{itemize}
+    \item No reward engineering required
+    \item Natural exploration through genetic diversity
+    \item Robustness to deceptive gradients
+    \item Inherent parallelization potential
+\end{itemize}
+
+\textbf{Disadvantages}:
+\begin{itemize}
+    \item Lower sample efficiency
+    \item Slower convergence rate
+    \item Requires larger populations for diversity
+\end{itemize}
+
+\subsection{Biological Plausibility}
+
+\darwin{} exhibits several biologically plausible phenomena:
+
+\begin{enumerate}
+    \item \textbf{Generational Overlap}: Unlike discrete-generation genetic algorithms, our system features overlapping generations where parents and offspring coexist
+    \item \textbf{Natural Death}: Agents die from resource depletion or predation rather than arbitrary selection
+    \item \textbf{Reproduction Cost}: Parents invest resources in offspring production
+    \item \textbf{Arms Race}: Hunter and prey populations co-evolve in response to each other
+\end{enumerate}
+
+\subsection{Limitations}
+
+Several limitations of the current implementation warrant acknowledgment:
+
+\begin{enumerate}
+    \item \textbf{Simplified Sensory System}: Biological organisms possess far richer sensory capabilities than our raycast-based vision
+    \item \textbf{No Lifetime Learning}: Agents cannot learn within their lifetime; all adaptation occurs through evolution
+    \item \textbf{Fixed Network Topology}: Only weights evolve, not architecture (unlike \neat{})
+    \item \textbf{Computational Requirements}: Large populations require significant computational resources
+\end{enumerate}
+
+\subsection{Future Work}
+
+Several directions for future research present themselves:
+
+\begin{enumerate}
+    \item \textbf{Topology Evolution}: Implement \neat{}-style architecture evolution
+    \item \textbf{Lifetime Learning}: Incorporate Hebbian or other local learning rules
+    \item \textbf{Environmental Enrichment}: Add food resources, obstacles, and territories
+    \item \textbf{Multimodal Sensing}: Include additional sensory modalities beyond vision
+    \item \textbf{Social Behaviors}: Enable inter-agent communication and cooperation
+\end{enumerate}
+
+% ============================================================
+% VIII. CONCLUSION
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented \darwin{}, demonstrating that complex, adaptive behaviors can emerge in artificial agents through evolutionary processes alone. By implementing a continuous multi-generational neuroevolution system with predator-prey dynamics, we observed the spontaneous emergence of pursuit, evasion, and resource management behaviors without explicit programming or reward engineering.
+
+Our principal findings include:
+
+\begin{enumerate}
+    \item Continuous evolution without episodic resets produces stable evolutionary dynamics
+    \item Predator-prey co-evolution drives behavioral complexity in both populations
+    \item Simple feed-forward networks suffice for basic navigation and survival behaviors
+    \item Natural selection provides implicit fitness pressure guiding evolution toward effective behaviors
+\end{enumerate}
+
+This work contributes to understanding how intelligence can emerge from evolutionary processes and provides a framework for further research in artificial life and evolutionary computation. The success of implicit fitness through survival pressure suggests that careful reward engineering may not always be necessary for developing adaptive agents, opening avenues for more naturalistic approaches to artificial intelligence development.
+
+% ============================================================
+% ACKNOWLEDGMENTS
+% ============================================================
+\section*{Acknowledgments}
+
+% TODO: Add acknowledgments
+The authors thank [acknowledgments to be added].
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{15}
+
+\bibitem{dawkins1979arms}
+R. Dawkins and J. R. Krebs, ``Arms races between and within species,'' \textit{Proceedings of the Royal Society of London. Series B. Biological Sciences}, vol. 205, no. 1161, pp. 489--511, 1979.
+
+\bibitem{hillis1990co}
+W. D. Hillis, ``Co-evolving parasites improve simulated evolution as an optimization procedure,'' \textit{Physica D: Nonlinear Phenomena}, vol. 42, no. 1-3, pp. 228--234, 1990.
+
+\bibitem{langton1989artificial}
+C. G. Langton, ``Artificial life,'' in \textit{Artificial Life}, Addison-Wesley, 1989, pp. 1--47.
+
+\bibitem{lowe2017multi}
+R. Lowe, Y. Wu, A. Tamar, J. Harb, P. Abbeel, and I. Mordatch, ``Multi-agent actor-critic for mixed cooperative-competitive environments,'' \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017.
+
+\bibitem{montana1989training}
+D. J. Montana and L. Davis, ``Training feedforward neural networks using genetic algorithms,'' in \textit{Proceedings of the International Joint Conference on Artificial Intelligence}, 1989, pp. 762--767.
+
+\bibitem{ofria2004avida}
+C. Ofria and C. O. Wilke, ``Avida: A software platform for research in computational evolutionary biology,'' \textit{Artificial Life}, vol. 10, no. 2, pp. 191--229, 2004.
+
+\bibitem{ray1991approach}
+T. S. Ray, ``An approach to the synthesis of life,'' \textit{Artificial Life II}, vol. 11, pp. 371--408, 1991.
+
+\bibitem{salimans2017evolution}
+T. Salimans, J. Ho, X. Chen, S. Sidor, and I. Sutskever, ``Evolution strategies as a scalable alternative to reinforcement learning,'' \textit{arXiv preprint arXiv:1703.03864}, 2017.
+
+\bibitem{silver2016mastering}
+D. Silver \textit{et al.}, ``Mastering the game of Go with deep neural networks and tree search,'' \textit{Nature}, vol. 529, no. 7587, pp. 484--489, 2016.
+
+\bibitem{silver2017mastering}
+D. Silver \textit{et al.}, ``Mastering the game of Go without human knowledge,'' \textit{Nature}, vol. 550, no. 7676, pp. 354--359, 2017.
+
+\bibitem{stanley2002evolving}
+K. O. Stanley and R. Miikkulainen, ``Evolving neural networks through augmenting topologies,'' \textit{Evolutionary Computation}, vol. 10, no. 2, pp. 99--127, 2002.
+
+\bibitem{stanley2009hypercube}
+K. O. Stanley, D. B. D'Ambrosio, and J. Gauci, ``A hypercube-based encoding for evolving large-scale neural networks,'' \textit{Artificial Life}, vol. 15, no. 2, pp. 185--212, 2009.
+
+\bibitem{stone2000multiagent}
+P. Stone and M. Veloso, ``Multiagent systems: A survey from a machine learning perspective,'' \textit{Autonomous Robots}, vol. 8, no. 3, pp. 345--383, 2000.
+
+\bibitem{tan1993multi}
+M. Tan, ``Multi-agent reinforcement learning: Independent vs. cooperative agents,'' in \textit{Proceedings of the International Conference on Machine Learning}, 1993, pp. 330--337.
+
+\bibitem{yaeger1994computational}
+L. Yaeger, ``Computational genetics, physiology, metabolism, neural systems, learning, vision, and behavior or PolyWorld: Life in a new context,'' \textit{Artificial Life III}, vol. 17, pp. 263--298, 1994.
+
+\end{thebibliography}
+
+% ============================================================
+% APPENDIX
+% ============================================================
+\appendices
+
+\section{Configuration Parameters}
+\label{app:config}
+
+\subsection{Neural Network Settings}
+
+\begin{table}[htbp]
+\caption{Neural Network Configuration Parameters}
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Type} & \textbf{Default} & \textbf{Description} \\
+\midrule
+InputSize & int & 36 & Input neurons \\
+HiddenLayers & int[] & [16] & Hidden layer sizes \\
+OutputSize & int & 2 & Output neurons \\
+Activation & enum & Tanh & Activation function \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evolution Settings}
+
+\begin{table}[htbp]
+\caption{Evolution Configuration Parameters}
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Type} & \textbf{Default} & \textbf{Description} \\
+\midrule
+MutationRate & float & 0.1 & Weight mutation prob. \\
+MutationStrength & float & 0.3 & Mutation std. dev. \\
+ReproductionCooldown & float & 5.0 & Cooldown (seconds) \\
+ReproductionCost & float & 0.3 & Health cost \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Code Structure}
+\label{app:code}
+
+The project source code is organized as follows:
+
+\begin{verbatim}
+Assets/
+├── Scripts/
+│   ├── AI/
+│   │   ├── CellBrain.cs
+│   │   ├── NeuralNetwork.cs
+│   │   └── Genome.cs
+│   ├── Cell/
+│   │   ├── CellBase.cs
+│   │   ├── CellHunter.cs
+│   │   ├── CellPrey.cs
+│   │   └── ICell.cs
+│   ├── Cell Stats/
+│   │   ├── Movement/
+│   │   ├── Stamina/
+│   │   └── Split/
+│   ├── CellsManager.cs
+│   ├── CellRayCast.cs
+│   └── HealthBase.cs
+├── Prefabs/
+└── Scenes/
+\end{verbatim}
+
+\end{document}

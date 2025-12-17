@@ -1,0 +1,189 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{Abstract}{4}{figure.caption.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Problem Definition and Context}{5}{section.1}\protected@file@percent }
+\newlabel{sec:problem}{{1}{5}{Problem Definition and Context}{section.1}{}}
+\newlabel{sec:problem@cref}{{[section][1][]1}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Introduction}{5}{subsection.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Problem Statement}{5}{subsection.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Context and Motivation}{5}{subsection.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.3.1}Relevance to Deep Learning}{5}{subsubsection.1.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.3.2}Applications}{6}{subsubsection.1.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}Related Work}{6}{subsection.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.4.1}Neuroevolution}{6}{subsubsection.1.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.4.2}Artificial Life}{6}{subsubsection.1.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {1.4.3}Multi-Agent Reinforcement Learning}{6}{subsubsection.1.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.5}Project Objectives}{7}{subsection.1.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.6}Contributions}{7}{subsection.1.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Dataset Description and Preprocessing Pipeline}{7}{section.2}\protected@file@percent }
+\newlabel{sec:dataset}{{2}{7}{Dataset Description and Preprocessing Pipeline}{section.2}{}}
+\newlabel{sec:dataset@cref}{{[section][2][]2}{[1][7][]7}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Nature of the Training Data}{7}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Input Space Definition}{8}{subsection.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Input Space Specification}}{8}{table.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:input_space}{{1}{8}{Input Space Specification}{table.caption.2}{}}
+\newlabel{tab:input_space@cref}{{[table][1][]1}{[1][7][]8}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Sensory System: Raycast-Based Vision}{8}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Raycast-based sensory system. The agent casts 16 rays within a 120° field of view, each returning distance and object type information.}}{8}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:raycast}{{1}{8}{Raycast-based sensory system. The agent casts 16 rays within a 120° field of view, each returning distance and object type information}{figure.caption.3}{}}
+\newlabel{fig:raycast@cref}{{[figure][1][]1}{[1][8][]8}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.3.1}Raycast Parameters}{8}{subsubsection.2.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Data Preprocessing Pipeline}{9}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.4.1}Distance Normalization}{9}{subsubsection.2.4.1}\protected@file@percent }
+\newlabel{eq:distance_norm}{{1}{9}{Distance Normalization}{equation.1}{}}
+\newlabel{eq:distance_norm@cref}{{[equation][1][]1}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.4.2}Object Type Encoding}{9}{subsubsection.2.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Object Type Encoding Scheme}}{9}{table.caption.4}\protected@file@percent }
+\newlabel{tab:object_encoding}{{2}{9}{Object Type Encoding Scheme}{table.caption.4}{}}
+\newlabel{tab:object_encoding@cref}{{[table][2][]2}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.4.3}Internal State Normalization}{9}{subsubsection.2.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Output Space Definition}{9}{subsection.2.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Output Space Specification}}{10}{table.caption.5}\protected@file@percent }
+\newlabel{tab:output_space}{{3}{10}{Output Space Specification}{table.caption.5}{}}
+\newlabel{tab:output_space@cref}{{[table][3][]3}{[1][9][]10}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Data Generation Statistics}{10}{subsection.2.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Data Generation Characteristics}}{10}{table.caption.6}\protected@file@percent }
+\newlabel{tab:data_stats}{{4}{10}{Data Generation Characteristics}{table.caption.6}{}}
+\newlabel{tab:data_stats@cref}{{[table][4][]4}{[1][10][]10}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.7}Comparison with Traditional Datasets}{10}{subsection.2.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Procedural vs. Static Dataset Comparison}}{10}{table.caption.7}\protected@file@percent }
+\newlabel{tab:dataset_comparison}{{5}{10}{Procedural vs. Static Dataset Comparison}{table.caption.7}{}}
+\newlabel{tab:dataset_comparison@cref}{{[table][5][]5}{[1][10][]10}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Model Architecture and Justification}{10}{section.3}\protected@file@percent }
+\newlabel{sec:architecture}{{3}{10}{Model Architecture and Justification}{section.3}{}}
+\newlabel{sec:architecture@cref}{{[section][3][]3}{[1][10][]10}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Overview}{10}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Neural Network Architecture}{11}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.1}Network Topology}{11}{subsubsection.3.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Neural network architecture for agent control. The network maps 36 sensory inputs through a hidden layer to 2 motor outputs.}}{11}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:architecture}{{2}{11}{Neural network architecture for agent control. The network maps 36 sensory inputs through a hidden layer to 2 motor outputs}{figure.caption.8}{}}
+\newlabel{fig:architecture@cref}{{[figure][2][]2}{[1][10][]11}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.2}Layer Specifications}{11}{subsubsection.3.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Neural Network Layer Specifications}}{11}{table.caption.9}\protected@file@percent }
+\newlabel{tab:layers}{{6}{11}{Neural Network Layer Specifications}{table.caption.9}{}}
+\newlabel{tab:layers@cref}{{[table][6][]6}{[1][11][]11}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Activation Functions}{11}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.1}Hidden Layer: Hyperbolic Tangent}{11}{subsubsection.3.3.1}\protected@file@percent }
+\newlabel{eq:tanh}{{2}{11}{Hidden Layer: Hyperbolic Tangent}{equation.2}{}}
+\newlabel{eq:tanh@cref}{{[equation][2][]2}{[1][11][]11}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.2}Output Layer: Task-Specific Activations}{12}{subsubsection.3.3.2}\protected@file@percent }
+\newlabel{eq:sigmoid}{{3}{12}{Output Layer: Task-Specific Activations}{equation.3}{}}
+\newlabel{eq:sigmoid@cref}{{[equation][3][]3}{[1][12][]12}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Forward Propagation}{12}{subsection.3.4}\protected@file@percent }
+\newlabel{eq:forward}{{4}{12}{Forward Propagation}{equation.4}{}}
+\newlabel{eq:forward@cref}{{[equation][4][]4}{[1][12][]12}{}{}{}}
+\newlabel{eq:hidden}{{5}{12}{Forward Propagation}{equation.5}{}}
+\newlabel{eq:hidden@cref}{{[equation][5][]5}{[1][12][]12}{}{}{}}
+\newlabel{eq:out_rot}{{6}{12}{Forward Propagation}{equation.6}{}}
+\newlabel{eq:out_rot@cref}{{[equation][6][]6}{[1][12][]12}{}{}{}}
+\newlabel{eq:out_speed}{{7}{12}{Forward Propagation}{equation.7}{}}
+\newlabel{eq:out_speed@cref}{{[equation][7][]7}{[1][12][]12}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Genome Representation}{12}{subsection.3.5}\protected@file@percent }
+\newlabel{eq:genome}{{8}{12}{Genome Representation}{equation.8}{}}
+\newlabel{eq:genome@cref}{{[equation][8][]8}{[1][12][]12}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Architecture Justification}{12}{subsection.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.6.1}Why Feed-Forward Networks?}{12}{subsubsection.3.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.6.2}Why This Size?}{13}{subsubsection.3.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.6.3}Why Not Deeper Networks?}{13}{subsubsection.3.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Comparison with Alternative Architectures}{13}{subsection.3.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Architecture Comparison}}{13}{table.caption.10}\protected@file@percent }
+\newlabel{tab:arch_comparison}{{7}{13}{Architecture Comparison}{table.caption.10}{}}
+\newlabel{tab:arch_comparison@cref}{{[table][7][]7}{[1][13][]13}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Genetic Algorithm}{13}{subsection.3.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.8.1}Mutation Operator}{13}{subsubsection.3.8.1}\protected@file@percent }
+\newlabel{eq:mutation}{{9}{13}{Mutation Operator}{equation.9}{}}
+\newlabel{eq:mutation@cref}{{[equation][9][]9}{[1][13][]13}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.8.2}Selection Mechanism}{14}{subsubsection.3.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.8.3}Reproduction Process}{14}{subsubsection.3.8.3}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Reproduction with Genetic Inheritance}}{14}{algorithm.1}\protected@file@percent }
+\newlabel{alg:reproduction}{{1}{14}{Reproduction with Genetic Inheritance}{algorithm.1}{}}
+\newlabel{alg:reproduction@cref}{{[algorithm][1][]1}{[1][14][]14}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}System Architecture}{14}{subsection.3.9}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Complete system architecture showing managers, agents, and components.}}{15}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:system}{{3}{15}{Complete system architecture showing managers, agents, and components}{figure.caption.11}{}}
+\newlabel{fig:system@cref}{{[figure][3][]3}{[1][14][]15}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Training, Evaluation, and Comparative Results}{15}{section.4}\protected@file@percent }
+\newlabel{sec:training}{{4}{15}{Training, Evaluation, and Comparative Results}{section.4}{}}
+\newlabel{sec:training@cref}{{[section][4][]4}{[1][15][]15}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Training Methodology}{15}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.1}Evolutionary Training Process}{15}{subsubsection.4.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.2}Training Configuration}{16}{subsubsection.4.1.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Training Configuration Parameters}}{16}{table.caption.12}\protected@file@percent }
+\newlabel{tab:training_config}{{8}{16}{Training Configuration Parameters}{table.caption.12}{}}
+\newlabel{tab:training_config@cref}{{[table][8][]8}{[1][15][]16}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Evaluation Metrics}{16}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}Fitness Metrics}{16}{subsubsection.4.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}Population Metrics}{16}{subsubsection.4.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.3}Behavioral Metrics}{17}{subsubsection.4.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Experimental Results}{17}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}Population Dynamics}{17}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Population dynamics over simulation time. The oscillatory pattern resembles Lotka-Volterra predator-prey dynamics.}}{17}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:population}{{4}{17}{Population dynamics over simulation time. The oscillatory pattern resembles Lotka-Volterra predator-prey dynamics}{figure.caption.13}{}}
+\newlabel{fig:population@cref}{{[figure][4][]4}{[1][17][]17}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}Evolutionary Progress}{18}{subsubsection.4.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Average fitness progression across generations for both species.}}{18}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:fitness}{{5}{18}{Average fitness progression across generations for both species}{figure.caption.14}{}}
+\newlabel{fig:fitness@cref}{{[figure][5][]5}{[1][17][]18}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.3}Generation Statistics}{18}{subsubsection.4.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Generation Statistics (Sample Run)}}{18}{table.caption.15}\protected@file@percent }
+\newlabel{tab:gen_stats}{{9}{18}{Generation Statistics (Sample Run)}{table.caption.15}{}}
+\newlabel{tab:gen_stats@cref}{{[table][9][]9}{[1][18][]18}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Emergent Behaviors}{18}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.1}Hunter Behaviors}{18}{subsubsection.4.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.2}Prey Behaviors}{19}{subsubsection.4.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Comparative Analysis}{19}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.1}Neuroevolution vs. Gradient-Based RL}{19}{subsubsection.4.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Comparison: Neuroevolution vs. Gradient-Based RL}}{19}{table.caption.16}\protected@file@percent }
+\newlabel{tab:comparison_rl}{{10}{19}{Comparison: Neuroevolution vs. Gradient-Based RL}{table.caption.16}{}}
+\newlabel{tab:comparison_rl@cref}{{[table][10][]10}{[1][19][]19}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.2}Continuous vs. Discrete Generation Evolution}{20}{subsubsection.4.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Continuous vs. Discrete Generation Evolution}}{20}{table.caption.17}\protected@file@percent }
+\newlabel{tab:continuous_vs_discrete}{{11}{20}{Continuous vs. Discrete Generation Evolution}{table.caption.17}{}}
+\newlabel{tab:continuous_vs_discrete@cref}{{[table][11][]11}{[1][19][]20}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Performance Analysis}{20}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.1}Computational Performance}{20}{subsubsection.4.6.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Computational Performance Metrics}}{20}{table.caption.18}\protected@file@percent }
+\newlabel{tab:performance}{{12}{20}{Computational Performance Metrics}{table.caption.18}{}}
+\newlabel{tab:performance@cref}{{[table][12][]12}{[1][20][]20}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion: Challenges, Limitations, and Perspectives}{20}{section.5}\protected@file@percent }
+\newlabel{sec:discussion}{{5}{20}{Discussion: Challenges, Limitations, and Perspectives}{section.5}{}}
+\newlabel{sec:discussion@cref}{{[section][5][]5}{[1][20][]20}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Technical Challenges Encountered}{20}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.1}Neural Network Input Sizing}{20}{subsubsection.5.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}Population Stability}{20}{subsubsection.5.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.3}Behavioral Stagnation}{21}{subsubsection.5.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Limitations}{21}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1}Architectural Limitations}{21}{subsubsection.5.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2}Evolutionary Limitations}{21}{subsubsection.5.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3}Experimental Limitations}{22}{subsubsection.5.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Biological Plausibility}{22}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Future Perspectives}{22}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.4.1}Short-term Improvements}{22}{subsubsection.5.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.4.2}Medium-term Extensions}{22}{subsubsection.5.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.4.3}Long-term Research Directions}{22}{subsubsection.5.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Lessons Learned}{23}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{23}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{23}{Conclusion}{section.6}{}}
+\newlabel{sec:conclusion@cref}{{[section][6][]6}{[1][23][]23}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Summary of Contributions}{23}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Key Findings}{23}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Implications}{24}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Final Remarks}{24}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{25}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Configuration Parameters}{26}{appendix.A}\protected@file@percent }
+\newlabel{app:config}{{A}{26}{Configuration Parameters}{appendix.A}{}}
+\newlabel{app:config@cref}{{[section][1][]A}{[1][26][]26}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Complete Configuration Reference}}{26}{table.caption.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Code Structure}{26}{appendix.B}\protected@file@percent }
+\newlabel{app:code}{{B}{26}{Code Structure}{appendix.B}{}}
+\newlabel{app:code@cref}{{[section][2][]B}{[1][26][]26}{}{}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces Project Directory Structure}}{26}{lstlisting.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {C}Sample Code}{27}{appendix.C}\protected@file@percent }
+\newlabel{app:sample_code}{{C}{27}{Sample Code}{appendix.C}{}}
+\newlabel{app:sample_code@cref}{{[section][3][]C}{[1][27][]27}{}{}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}{\ignorespaces Neural Network Forward Pass}}{27}{lstlisting.2}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}{\ignorespaces Mutation Operator}}{27}{lstlisting.3}\protected@file@percent }
+\gdef \@abspage@last{30}
