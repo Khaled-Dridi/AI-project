@@ -78,3 +78,4 @@ crashlytics-build.properties
 #Virtual Environments
 venv/
 .venv/
+Documentation~

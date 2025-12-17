@@ -152,7 +152,7 @@ public class CellMovement : MonoBehaviour, IEntity
     
     public void FixedUpdate()
     {
-        Debug.Log("fixed!!!");
+        //Debug.Log("fixed!!!");
         // Always check bounds in FixedUpdate to catch any position changes
         if (hasBounds)
         {
@@ -185,9 +185,9 @@ public class CellMovement : MonoBehaviour, IEntity
             return new Vector2(0, aiSpeedInput);
         }
         
-        // Otherwise use keyboard input
-        movement.x = Input.GetAxisRaw("Horizontal");
-        movement.y = Input.GetAxisRaw("Vertical");
+        // // Otherwise use keyboard input
+        // movement.x = Input.GetAxisRaw("Horizontal");
+        // movement.y = Input.GetAxisRaw("Vertical");
         return movement;
     }
 

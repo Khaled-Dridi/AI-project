@@ -105,7 +105,7 @@ public abstract class CellBase : MonoBehaviour, IEntity
 
     public void FixedUpdate()
     {
-        Debug.Log("FixedUpdate");
+        //Debug.Log("FixedUpdate");
         // Let the brain think (sense → process → decide)
         if (cellBrain != null && cellBrain.IsInitialized())
         {
