@@ -49,10 +49,10 @@ public abstract class CellBase : MonoBehaviour, IEntity
         // Register this cell with the simulation stats recorder (if present)
         SimulationStatsRecorder.Instance?.RegisterCell(this);
 
-        // Initialize AI brain if present
+        // Initialize AI brain if present (pass stamina for scenario A2)
         if (cellBrain != null)
         {
-            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation);
+            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation, stamina);
         }
     }
 
@@ -79,20 +79,21 @@ public abstract class CellBase : MonoBehaviour, IEntity
         stamina.InitializeStamina();
         split.InitializeSplit();
 
-        // Initialize brain from parent (clone + mutate)
+        // Initialize brain from parent (clone + mutate, pass stamina for scenario A2)
         if (cellBrain != null && parentCell.cellBrain != null)
         {
             cellBrain.InitializeBrainFromParent(
                 parentCell.cellBrain,
                 cellRayCast,
                 cellMovement,
-                cellRotation
+                cellRotation,
+                stamina
             );
         }
         else if (cellBrain != null)
         {
             // Fallback: if parent has no brain, create random
-            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation);
+            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation, stamina);
         }
     }
 
@@ -114,8 +115,6 @@ public abstract class CellBase : MonoBehaviour, IEntity
 
     public void FixedUpdate()
     {
-        Debug.Log("FixedUpdate");
-        
         // Update raycasts so the brain has fresh sensory input
         if (cellRayCast != null)
         {

@@ -311,6 +311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellBrain
   settings: {fileID: 11400000, guid: 56649b1fcd3d5b24fbe70f8adadb5a48, type: 2}
+  scenarioSettings: {fileID: 11400000, guid: fb6553f479d92a947ad2ffcf7d15ee15, type: 2}
   currentRotation: 0
   currentSpeed: 0
   activeRays: 0

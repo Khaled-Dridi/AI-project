@@ -181,4 +181,35 @@ public class CellRayCast : MonoBehaviour, IEntity
     {
         return rayCount;
     }
+    
+    /// <summary>
+    /// Get neural inputs combined with extra inputs (for scenarios like A2).
+    /// </summary>
+    /// <param name="extraInputs">Additional inputs to append (e.g., stamina). Can be null or empty.</param>
+    /// <returns>Combined array: [ray0, ray1, ..., rayN, extra0, extra1, ...]</returns>
+    public float[] GetNeuralInputsWithExtras(float[] extraInputs)
+    {
+        float[] rays = GetNeuralInputs();
+        
+        // If no extras, just return rays
+        if (extraInputs == null || extraInputs.Length == 0)
+        {
+            return rays;
+        }
+        
+        // Combine rays + extras
+        float[] combined = new float[rays.Length + extraInputs.Length];
+        
+        for (int i = 0; i < rays.Length; i++)
+        {
+            combined[i] = rays[i];
+        }
+        
+        for (int i = 0; i < extraInputs.Length; i++)
+        {
+            combined[rays.Length + i] = extraInputs[i];
+        }
+        
+        return combined;
+    }
 }
