@@ -152,7 +152,6 @@ public class CellMovement : MonoBehaviour, IEntity
     
     public void FixedUpdate()
     {
-        Debug.Log("fixed!!!");
         // Always check bounds in FixedUpdate to catch any position changes
         if (hasBounds)
         {

@@ -14,6 +14,15 @@ public class CellsManager : MonoBehaviour
 
     public string PreyTag = "Prey";
     public string HunterTag = "Hunter";
+
+    [Header("Brain Presets")] 
+    [Tooltip("If true, newly spawned cells will try to use loaded brains instead of random initialization.")]
+    public bool useLoadedBrains = false;
+
+    private List<NeuralNetwork> hunterBrainPresets = new List<NeuralNetwork>();
+    private List<NeuralNetwork> preyBrainPresets = new List<NeuralNetwork>();
+    private int hunterPresetIndex = 0;
+    private int preyPresetIndex = 0;
     private void Awake()
     {
         Instance = this;
@@ -77,6 +86,47 @@ public class CellsManager : MonoBehaviour
         {
             preyCells.Add(cell.gameObject);
         }
+    }
+
+    /// <summary>
+    /// Configure brain presets used for newly spawned hunter and prey cells.
+    /// Pass null or empty lists to disable presets (random brains will be used).
+    /// </summary>
+    public void SetLoadedBrains(List<NeuralNetwork> hunterBrains, List<NeuralNetwork> preyBrains)
+    {
+        hunterBrainPresets = hunterBrains ?? new List<NeuralNetwork>();
+        preyBrainPresets = preyBrains ?? new List<NeuralNetwork>();
+        hunterPresetIndex = 0;
+        preyPresetIndex = 0;
+        useLoadedBrains = hunterBrainPresets.Count > 0 || preyBrainPresets.Count > 0;
+    }
+
+    /// <summary>
+    /// Get the next preset brain for a given cell type, cycling through the loaded presets.
+    /// Returns null if no presets are configured or presets are disabled.
+    /// </summary>
+    public NeuralNetwork GetPresetBrainFor(CellBase cell)
+    {
+        if (!useLoadedBrains || cell == null)
+        {
+            return null;
+        }
+
+        if (cell is CellHunter && hunterBrainPresets.Count > 0)
+        {
+            var brain = hunterBrainPresets[hunterPresetIndex % hunterBrainPresets.Count];
+            hunterPresetIndex++;
+            return brain;
+        }
+
+        if (cell is CellPrey && preyBrainPresets.Count > 0)
+        {
+            var brain = preyBrainPresets[preyPresetIndex % preyBrainPresets.Count];
+            preyPresetIndex++;
+            return brain;
+        }
+
+        return null;
     }
 
     /// <summary>

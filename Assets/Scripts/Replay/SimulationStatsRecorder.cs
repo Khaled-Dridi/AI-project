@@ -59,8 +59,19 @@ public class SimulationStatsRecorder : MonoBehaviour
             MaxStamina = float.MinValue,
             MinStamina = float.MaxValue,
             MaxSplit = float.MinValue,
-            MaxDigest = float.MinValue
+            MaxDigest = float.MinValue,
+            Brain = null
         };
+
+        // Capture a snapshot of the cell's neural network at birth (if it has a brain).
+        if (cell.cellBrain != null && cell.cellBrain.IsInitialized())
+        {
+            var network = cell.cellBrain.GetNetwork();
+            if (network != null)
+            {
+                tracker.Brain = network.Clone();
+            }
+        }
 
         _liveTrackers[cell] = tracker;
         _allTrackers.Add(tracker);
@@ -192,8 +203,130 @@ public class SimulationStatsRecorder : MonoBehaviour
         string csv = BuildCsv(summary);
         File.WriteAllText(csvPath, csv, Encoding.UTF8);
 
-        Debug.Log($"[SimulationStatsRecorder] Exported stats to: {jsonPath} and {csvPath}");
+        // Also export best brains (top hunters and preys) using the same timestamp
+        var bestBrains = BuildBestBrainsSummary(5, 5);
+
+        // Name the best-brains JSON after the replay file, if available,
+        // by taking the replay base name and appending "_brain".
+        string brainsFileName;
+        if (ReplayRecorder.Instance != null && !string.IsNullOrEmpty(ReplayRecorder.Instance.CurrentFilePath))
+        {
+            string replayBase = Path.GetFileNameWithoutExtension(ReplayRecorder.Instance.CurrentFilePath);
+            brainsFileName = replayBase + "_brain.json";
+        }
+        else
+        {
+            // Fallback to timestamp-based name if no replay file is known
+            brainsFileName = $"best_brains_{timestamp}.json";
+        }
+
+        string bestBrainsPath = Path.Combine(folderPath, brainsFileName);
+        string bestBrainsJson = JsonUtility.ToJson(bestBrains, true);
+        File.WriteAllText(bestBrainsPath, bestBrainsJson, Encoding.UTF8);
+
+        // Stats and best-brains files exported; paths kept for reference if needed.
         return baseName;
+    }
+
+    /// <summary>
+    /// Build a summary of the best hunter and prey brains based on lifespan.
+    /// </summary>
+    /// <param name="topHunters">How many top hunter brains to export.</param>
+    /// <param name="topPreys">How many top prey brains to export.</param>
+    private BestBrainsSummary BuildBestBrainsSummary(int topHunters, int topPreys)
+    {
+        var hunterCandidates = new List<(CellStatsTracker tracker, float lifespanSeconds)>();
+        var preyCandidates = new List<(CellStatsTracker tracker, float lifespanSeconds)>();
+
+        foreach (var tracker in _allTrackers)
+        {
+            if (tracker.Brain == null)
+            {
+                continue;
+            }
+
+            int deathFrame = tracker.DeathFrame >= 0 ? tracker.DeathFrame : _frameIndex;
+            int lifespanFrames = deathFrame - tracker.BirthFrame;
+            float lifespanSeconds = lifespanFrames * GameManager.DeltaTime;
+
+            if (tracker.Type == "Hunter")
+            {
+                hunterCandidates.Add((tracker, lifespanSeconds));
+            }
+            else if (tracker.Type == "Prey")
+            {
+                preyCandidates.Add((tracker, lifespanSeconds));
+            }
+        }
+
+        // Sort candidates by lifespan descending
+        hunterCandidates.Sort((a, b) => b.lifespanSeconds.CompareTo(a.lifespanSeconds));
+        preyCandidates.Sort((a, b) => b.lifespanSeconds.CompareTo(a.lifespanSeconds));
+
+        BestBrain[] bestHunters = BuildBestBrainsArray(hunterCandidates, topHunters);
+        BestBrain[] bestPreys = BuildBestBrainsArray(preyCandidates, topPreys);
+
+        return new BestBrainsSummary
+        {
+            deltaTime = GameManager.DeltaTime,
+            totalFrames = _frameIndex,
+            bestHunters = bestHunters,
+            bestPreys = bestPreys
+        };
+    }
+
+    private BestBrain[] BuildBestBrainsArray(List<(CellStatsTracker tracker, float lifespanSeconds)> candidates, int topCount)
+    {
+        int count = Mathf.Min(topCount, candidates.Count);
+        var result = new BestBrain[count];
+
+        for (int i = 0; i < count; i++)
+        {
+            var (tracker, lifespanSeconds) = candidates[i];
+            var brain = tracker.Brain;
+            if (brain == null)
+            {
+                continue;
+            }
+
+            int inputSize = brain.weightsInputHidden.GetLength(0);
+            int hiddenSize = brain.weightsInputHidden.GetLength(1);
+            int outputSize = brain.weightsHiddenOutput.GetLength(1);
+
+            var best = new BestBrain
+            {
+                id = tracker.Id,
+                name = tracker.Name,
+                lifespanSeconds = lifespanSeconds,
+                inputSize = inputSize,
+                hiddenSize = hiddenSize,
+                outputSize = outputSize,
+                weightsInputHidden = FlattenMatrix(brain.weightsInputHidden),
+                weightsHiddenOutput = FlattenMatrix(brain.weightsHiddenOutput)
+            };
+
+            result[i] = best;
+        }
+
+        return result;
+    }
+
+    private float[] FlattenMatrix(float[,] matrix)
+    {
+        int dim0 = matrix.GetLength(0);
+        int dim1 = matrix.GetLength(1);
+        float[] flat = new float[dim0 * dim1];
+        int index = 0;
+
+        for (int i = 0; i < dim0; i++)
+        {
+            for (int j = 0; j < dim1; j++)
+            {
+                flat[index++] = matrix[i, j];
+            }
+        }
+
+        return flat;
     }
 
     private SimulationStatsSummary BuildSummary()
@@ -315,6 +448,10 @@ public class SimulationStatsRecorder : MonoBehaviour
         public float MaxDigest;
 
         public bool HasSample;
+
+        // Snapshot of the cell's neural network at birth (if it has a brain).
+        // Used to export "best" brains after the simulation.
+        public NeuralNetwork Brain;
     }
 
     [Serializable]
@@ -350,5 +487,31 @@ public class SimulationStatsRecorder : MonoBehaviour
         public float minStamina;
         public float maxSplit;
         public float maxDigest;
+    }
+
+    // ==================== BEST BRAINS EXPORT ====================
+
+    [Serializable]
+    private class BestBrainsSummary
+    {
+        public float deltaTime;
+        public int totalFrames;
+        public BestBrain[] bestHunters;
+        public BestBrain[] bestPreys;
+    }
+
+    [Serializable]
+    private class BestBrain
+    {
+        public int id;
+        public string name;
+        public float lifespanSeconds;
+
+        public int inputSize;
+        public int hiddenSize;
+        public int outputSize;
+
+        public float[] weightsInputHidden;
+        public float[] weightsHiddenOutput;
     }
 }

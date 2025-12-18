@@ -26,11 +26,6 @@ public class SplitHunter : SplitBase
         // Spawn offspring with inherited brain
         GameObject offspring = SpawnOffspring();
         
-        if (offspring != null)
-        {
-            Debug.Log($"[SplitHunter] {gameObject.name} reproduced! Offspring has mutated brain.");
-        }
-        
         // Reset split progress
         ResetSplit();
     }

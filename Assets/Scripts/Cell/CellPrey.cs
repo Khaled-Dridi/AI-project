@@ -5,8 +5,7 @@ public class CellPrey : CellBase, IEntity
     public override void OnAttack(GameObject attackedCell)
     {
         base.OnAttack(attackedCell);
-        // Implement prey-specific attack behavior
-        Debug.Log("cant attack because prey");
+        // Implement prey-specific attack behavior (currently does nothing).
     }
 
     public override void OnDeath()

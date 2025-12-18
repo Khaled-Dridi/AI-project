@@ -2,7 +2,13 @@ using UnityEngine;
 
 public class CellStatsChecker : MonoBehaviour, IEntity
 {
+    [Header("Detection")]
     [SerializeField] private LayerMask cellLayer; // Set this in inspector to only detect cell layers
+
+    [Header("UI References")]
+    [Tooltip("Root panel that contains the stat bars. It will be shown/hidden when selecting cells.")]
+    public GameObject statsPanelRoot;
+
     public StatBar healthBar;
     public StatBar staminaBar;
     public StatBar splitBar;
@@ -16,6 +22,12 @@ public class CellStatsChecker : MonoBehaviour, IEntity
     {
         // Register with GameManager so OnUpdate is called from the custom simulation loop
         IEntity.InitEntity(this);
+
+        // Hide the stats panel until a cell is selected
+        if (statsPanelRoot != null)
+        {
+            statsPanelRoot.SetActive(false);
+        }
     }
 
     private void OnDestroy()
@@ -25,6 +37,17 @@ public class CellStatsChecker : MonoBehaviour, IEntity
     }
     public void OnUpdate()
     {
+        // If we had a selected cell and it died/destroyed, hide the panel and clear highlight
+        if (_selectedCell == null)
+        {
+            // Clear any lingering highlight and ensure panel is hidden
+            ClearSelectionAndHidePanel();
+        }
+        else if (_selectedCell.health == null || _selectedCell.health.Value <= 0)
+        {
+            ClearSelectionAndHidePanel();
+        }
+
         if (Input.GetMouseButtonDown(0)) // Left mouse button
         {
             CheckCellAtMousePosition();
@@ -52,14 +75,7 @@ public class CellStatsChecker : MonoBehaviour, IEntity
                 HighlightSelectedCell(cell);
                 DebugCellStats(cell);
             }
-            else
-            {
-                Debug.Log($"Hit {hit.name} but no CellBase component found");
-            }
-        }
-        else
-        {
-            Debug.Log("No cell detected at mouse position");
+            // If we hit something without a CellBase, just ignore it silently.
         }
     }
 
@@ -82,6 +98,12 @@ public class CellStatsChecker : MonoBehaviour, IEntity
 
     private void DebugCellStats(CellBase cell)
     {
+        // Show stats panel when a cell is selected
+        if (statsPanelRoot != null)
+        {
+            statsPanelRoot.SetActive(true);
+        }
+
         // Update Stat Bars
         healthBar.Initialize(cell.health);
         staminaBar.Initialize(cell.stamina);
@@ -93,6 +115,22 @@ public class CellStatsChecker : MonoBehaviour, IEntity
         }else
         {
             digestionBar.gameObject.SetActive(false);
+        }
+    }
+
+    private void ClearSelectionAndHidePanel()
+    {
+        if (_selectedVisuals != null)
+        {
+            _selectedVisuals.SetHighlighted(false);
+            _selectedVisuals = null;
+        }
+
+        _selectedCell = null;
+
+        if (statsPanelRoot != null)
+        {
+            statsPanelRoot.SetActive(false);
         }
     }
 }

@@ -60,8 +60,47 @@ public class CellBrain : MonoBehaviour
         rotation.SetAIControlled(true);
 
         isInitialized = true;
+    }
 
-        Debug.Log($"[CellBrain] {gameObject.name} initialized: {network}");
+    /// <summary>
+    /// Initialize the brain from an existing neural network (e.g., loaded from JSON).
+    /// The provided network's architecture must match this cell's ray configuration.
+    /// </summary>
+    public void InitializeBrainFromExistingNetwork(NeuralNetwork existingNetwork, CellRayCast cellRayCast,
+                                                   CellMovement cellMovement, CellRotation cellRotation)
+    {
+        // Store component references
+        rayCast = cellRayCast;
+        movement = cellMovement;
+        rotation = cellRotation;
+
+        if (existingNetwork == null)
+        {
+            Debug.LogWarning("[CellBrain] Existing network is null, falling back to random initialization.");
+            InitializeBrain(cellRayCast, cellMovement, cellRotation);
+            return;
+        }
+
+        int rayCount = rayCast.GetRayCount();
+        int expectedInputSize = rayCount + 1; // rays + bias
+
+        int networkInputSize = existingNetwork.weightsInputHidden.GetLength(0);
+
+        if (networkInputSize != expectedInputSize)
+        {
+            Debug.LogWarning($"[CellBrain] Loaded network input size {networkInputSize} does not match expected {expectedInputSize}. Using random brain instead.");
+            InitializeBrain(cellRayCast, cellMovement, cellRotation);
+            return;
+        }
+
+        // Clone the provided network so multiple cells don't share the same instance
+        network = existingNetwork.Clone();
+
+        // Enable AI control mode
+        movement.SetAIControlled(true);
+        rotation.SetAIControlled(true);
+
+        isInitialized = true;
     }
 
     /// <summary>
@@ -98,8 +137,6 @@ public class CellBrain : MonoBehaviour
         rotation.SetAIControlled(true);
 
         isInitialized = true;
-
-        Debug.Log($"[CellBrain] {gameObject.name} offspring: {network}");
     }
 
     // ==================== THINKING (Called Each Frame) ====================

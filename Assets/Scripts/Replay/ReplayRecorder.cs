@@ -98,7 +98,7 @@ public class ReplayRecorder : MonoBehaviour
             _cellIds.Clear();
             _nextCellId = 1;
 
-            Debug.Log($"[ReplayRecorder] Started recording to: {filePath}");
+            // Recording started successfully for the given file path.
         }
         catch (Exception ex)
         {
@@ -169,7 +169,7 @@ public class ReplayRecorder : MonoBehaviour
             _fileStream = null;
         }
 
-        Debug.Log("[ReplayRecorder] Recording stopped.");
+        // Recording stopped; file handles have been closed.
     }
 
     /// <summary>

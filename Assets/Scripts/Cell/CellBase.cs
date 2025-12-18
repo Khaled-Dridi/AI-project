@@ -52,7 +52,19 @@ public abstract class CellBase : MonoBehaviour, IEntity
         // Initialize AI brain if present
         if (cellBrain != null)
         {
-            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation);
+            // If CellsManager has loaded brain presets, use them; otherwise create a random brain
+            NeuralNetwork presetBrain = CellsManager.Instance != null
+                ? CellsManager.Instance.GetPresetBrainFor(this)
+                : null;
+
+            if (presetBrain != null)
+            {
+                cellBrain.InitializeBrainFromExistingNetwork(presetBrain, cellRayCast, cellMovement, cellRotation);
+            }
+            else
+            {
+                cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation);
+            }
         }
     }
 
@@ -62,7 +74,6 @@ public abstract class CellBase : MonoBehaviour, IEntity
         ReplayRecorder.Instance?.UnregisterCell(this);
         SimulationStatsRecorder.Instance?.UnregisterCell(this);
         IEntity.CleanUp(this);
-        Debug.Log("CellBase destroyed, unsubscribing from GameManager events.");
     }
 
     /// <summary>
@@ -107,15 +118,12 @@ public abstract class CellBase : MonoBehaviour, IEntity
 
     public virtual void OnDeath()
     {
-        Debug.Log($"{name} has died! cell base");
         CellsManager.Instance.RemoveCell(this);
         Destroy(gameObject);
     }
 
     public void FixedUpdate()
     {
-        Debug.Log("FixedUpdate");
-        
         // Update raycasts so the brain has fresh sensory input
         if (cellRayCast != null)
         {
