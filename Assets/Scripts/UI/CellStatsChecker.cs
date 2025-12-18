@@ -7,6 +7,22 @@ public class CellStatsChecker : MonoBehaviour, IEntity
     public StatBar staminaBar;
     public StatBar splitBar;
     public StatBar digestionBar;
+
+    // Currently selected cell and its visuals (for highlight)
+    private CellBase _selectedCell;
+    private CellVisuals _selectedVisuals;
+
+    private void Start()
+    {
+        // Register with GameManager so OnUpdate is called from the custom simulation loop
+        IEntity.InitEntity(this);
+    }
+
+    private void OnDestroy()
+    {
+        // Unregister from GameManager to avoid dangling delegates
+        IEntity.CleanUp(this);
+    }
     public void OnUpdate()
     {
         if (Input.GetMouseButtonDown(0)) // Left mouse button
@@ -33,6 +49,7 @@ public class CellStatsChecker : MonoBehaviour, IEntity
             CellBase cell = hit.GetComponent<CellBase>();
             if (cell != null)
             {
+                HighlightSelectedCell(cell);
                 DebugCellStats(cell);
             }
             else
@@ -43,6 +60,23 @@ public class CellStatsChecker : MonoBehaviour, IEntity
         else
         {
             Debug.Log("No cell detected at mouse position");
+        }
+    }
+
+    private void HighlightSelectedCell(CellBase cell)
+    {
+        // Clear previous selection highlight
+        if (_selectedVisuals != null)
+        {
+            _selectedVisuals.SetHighlighted(false);
+        }
+
+        _selectedCell = cell;
+        _selectedVisuals = cell.GetComponent<CellVisuals>();
+
+        if (_selectedVisuals != null)
+        {
+            _selectedVisuals.SetHighlighted(true);
         }
     }
 

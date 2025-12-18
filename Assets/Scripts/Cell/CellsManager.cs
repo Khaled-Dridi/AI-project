@@ -20,12 +20,22 @@ public class CellsManager : MonoBehaviour
     }
     void Start()
     {
+        // Do not spawn cells automatically; simulation starts when UI button is pressed.
+    }
+
+    /// <summary>
+    /// Spawn the initial population of hunter and prey cells.
+    /// Can be called at startup or when restarting the simulation.
+    /// </summary>
+    public void SpawnInitialCells()
+    {
         for (int i = 0; i < initialHunterCells; i++)
         {
             Vector2 spawnPos = GetRandomSpawnPosition();
             GameObject newHunterCell = Instantiate(cellHunterPrefab.gameObject, spawnPos, Quaternion.identity);
             hunterCells.Add(newHunterCell);
         }
+
         for (int i = 0; i < initialPreyCells; i++)
         {
             Vector2 spawnPos = GetRandomSpawnPosition();
@@ -67,5 +77,31 @@ public class CellsManager : MonoBehaviour
         {
             preyCells.Add(cell.gameObject);
         }
+    }
+
+    /// <summary>
+    /// Destroy all existing hunter and prey cells and clear the tracking lists.
+    /// Useful for stopping/resetting the simulation from UI.
+    /// </summary>
+    public void DestroyAllCells()
+    {
+        foreach (var hunter in hunterCells)
+        {
+            if (hunter != null)
+            {
+                Destroy(hunter);
+            }
+        }
+
+        foreach (var prey in preyCells)
+        {
+            if (prey != null)
+            {
+                Destroy(prey);
+            }
+        }
+
+        hunterCells.Clear();
+        preyCells.Clear();
     }
 }

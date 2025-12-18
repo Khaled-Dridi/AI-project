@@ -53,10 +53,10 @@ public class CellMovement : MonoBehaviour, IEntity
     /// Set the speed from neural network output.
     /// Called by CellBrain each frame.
     /// </summary>
-    /// <param name="normalizedSpeed">Speed value from 0 (stop) to 1 (full speed)</param>
+    /// <param name="normalizedSpeed">Speed value from -1 (full backward) to 1 (full forward)</param>
     public void SetAISpeed(float normalizedSpeed)
     {
-        aiSpeedInput = Mathf.Clamp01(normalizedSpeed);
+        aiSpeedInput = Mathf.Clamp(normalizedSpeed, -1f, 1f);
     }
 
     public void Move(Vector2 direction, Transform transform)
@@ -179,7 +179,7 @@ public class CellMovement : MonoBehaviour, IEntity
     
     public Vector2 GetMovementInput()
     {
-        // If AI controlled, return forward direction scaled by AI speed
+        // If AI controlled, return forward/backward direction scaled by AI speed
         if (isAIControlled)
         {
             return new Vector2(0, aiSpeedInput);

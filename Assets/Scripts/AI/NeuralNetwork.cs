@@ -148,7 +148,7 @@ public class NeuralNetwork
         // Step 5: Apply output activations
         float[] outputs = new float[2];
         outputs[0] = Tanh(outputRaw[0]);      // Rotation: [-1, 1]
-        outputs[1] = Sigmoid(outputRaw[1]);    // Speed: [0, 1]
+        outputs[1] = Tanh(outputRaw[1]);      // Speed: [-1, 1] (negative = backward)
 
         return outputs;
     }

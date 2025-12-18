@@ -9,6 +9,10 @@ public class CellRayCast : MonoBehaviour, IEntity
     public int rayCount = 10;                        // number of rays within the cone
     public float rayLength = 5f;                     // how far rays go
     public LayerMask enemyLayer;
+
+    [Header("Debug")] 
+    [Tooltip("If true, draws rays in the editor/game view. Turn off to save FPS.")]
+    public bool showDebugRays = true;
     private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
     Dictionary<Collider2D, int> hitCounts = new Dictionary<Collider2D, int>();
     private Vector2[] rayDirections;
@@ -42,7 +46,10 @@ public class CellRayCast : MonoBehaviour, IEntity
 
     void OnDrawGizmosSelected()
     {
-        DrawFovRaysForEditor();
+        if (showDebugRays)
+        {
+            DrawFovRaysForEditor();
+        }
     }
 
     void CacheRayDirections()
@@ -104,7 +111,10 @@ public class CellRayCast : MonoBehaviour, IEntity
 
             if (hit.collider != null)
             {
-                Debug.DrawLine(transform.position, hit.point, Color.red);
+                if (showDebugRays)
+                {
+                    Debug.DrawLine(transform.position, hit.point, Color.red);
+                }
                 
                 // Neural input: 1.0 = enemy detected
                 neuralInputs[i] = 1f;
@@ -120,7 +130,10 @@ public class CellRayCast : MonoBehaviour, IEntity
             }
             else
             {
-                Debug.DrawRay(transform.position, worldDirection * rayLength, Color.green);
+                if (showDebugRays)
+                {
+                    Debug.DrawRay(transform.position, worldDirection * rayLength, Color.green);
+                }
                 
                 // Neural input: 0.0 = nothing detected
                 neuralInputs[i] = 0f;

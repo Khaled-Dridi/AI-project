@@ -33,6 +33,11 @@ public class ReplayRecorder : MonoBehaviour
     private int _currentFrameIndex = 0;
     private bool _isRecording = false;
 
+    /// <summary>
+    /// Public read-only flag indicating whether recording is currently active.
+    /// </summary>
+    public bool IsRecording => _isRecording;
+
     private const string FileMagic = "CELL_REPLAY_V2"; // simple version tag
 
     private void Awake()
@@ -47,16 +52,8 @@ public class ReplayRecorder : MonoBehaviour
 
     private void Start()
     {
-        // Delay auto-start until Start so GameManager.Instance is initialized
-        string folder = !string.IsNullOrEmpty(recordingFolderPath)
-            ? recordingFolderPath
-            : (pathSettings != null ? pathSettings.baseFolderPath : string.Empty);
-
-        if (autoStartRecording && !string.IsNullOrEmpty(folder))
-        {
-            // Auto-create a unique file name in the given folder
-            StartRecordingInFolder(folder);
-        }
+        // Recording is now started explicitly from SimulationControl
+        // when the simulation is started, not automatically on scene load.
     }
 
     private void OnDestroy()

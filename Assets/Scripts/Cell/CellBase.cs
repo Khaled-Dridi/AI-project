@@ -115,6 +115,13 @@ public abstract class CellBase : MonoBehaviour, IEntity
     public void FixedUpdate()
     {
         Debug.Log("FixedUpdate");
+        
+        // Update raycasts so the brain has fresh sensory input
+        if (cellRayCast != null)
+        {
+            cellRayCast.OnUpdate();
+        }
+
         // Let the brain think (sense → process → decide)
         if (cellBrain != null && cellBrain.IsInitialized())
         {

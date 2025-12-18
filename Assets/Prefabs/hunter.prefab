@@ -188,6 +188,7 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  showDebugRays: 0
 --- !u!114 &-7569831184051760571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,6 +204,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 1410568808003872052}
   hunterColor: {r: 1, g: 0, b: 0, a: 1}
   preyColor: {r: 0, g: 1, b: 0, a: 1}
+  highlightColor: {r: 1, g: 1, b: 1, a: 1}
   hunterLayer:
     serializedVersion: 2
     m_Bits: 64
