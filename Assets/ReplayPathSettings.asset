@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fda4983a1804d146a2bad932587de37, type: 3}
   m_Name: ReplayPathSettings
   m_EditorClassIdentifier: Assembly-CSharp::ReplayPathSettings
-  baseFolderPath: C:\Users\Bim0\Downloads\stats
+  baseFolderPath: D:\unity Replay Ai
