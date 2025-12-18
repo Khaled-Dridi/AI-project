@@ -16,17 +16,17 @@ public class NeuralNetworkSettings : ScriptableObject
     public int hiddenLayerSize = 8;
 
     [Header("Mutation Settings")]
-    [Tooltip("Probability that each weight gets mutated (0.0 to 1.0).")]
+    [Tooltip("Probability that each weight gets mutated (0.0 to 1.0). Lower = preserves learned behaviors better.")]
     [Range(0f, 1f)]
-    public float mutationRate = 0.1f;
+    public float mutationRate = 0.05f;  // Reduced from 0.1 for better learning
 
-    [Tooltip("Maximum amount a weight can change during perturbation mutation.")]
+    [Tooltip("Maximum amount a weight can change during perturbation mutation. Lower = more gradual changes.")]
     [Range(0.01f, 1f)]
-    public float mutationStrength = 0.3f;
+    public float mutationStrength = 0.2f;  // Reduced from 0.3 for smoother evolution
 
-    [Tooltip("Probability that a mutation is a small perturbation vs complete replacement.")]
+    [Tooltip("Probability that a mutation is a small perturbation vs complete replacement. Higher = fewer disruptive changes.")]
     [Range(0f, 1f)]
-    public float perturbationChance = 0.8f;
+    public float perturbationChance = 0.9f;  // Increased from 0.8 for stability
 
     [Header("Weight Constraints")]
     [Tooltip("Minimum value for weights.")]

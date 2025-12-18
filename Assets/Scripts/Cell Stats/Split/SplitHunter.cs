@@ -23,14 +23,21 @@ public class SplitHunter : SplitBase
 
     public override void PerformSplit()
     {
+        // Check population limit before spawning
+        if (CellsManager.Instance != null && !CellsManager.Instance.CanHunterReproduce())
+        {
+            // Population limit reached - don't spawn but keep split value
+            return;
+        }
+
         // Spawn offspring with inherited brain
         GameObject offspring = SpawnOffspring();
-        
+
         if (offspring != null)
         {
             Debug.Log($"[SplitHunter] {gameObject.name} reproduced! Offspring has mutated brain.");
         }
-        
+
         // Reset split progress
         ResetSplit();
     }

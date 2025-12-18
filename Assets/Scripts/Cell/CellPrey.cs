@@ -16,9 +16,10 @@ public class CellPrey : CellBase, IEntity
     }
     public void OnUpdate()
     {
-        /// <summary>
-        /// Regenerate stamina when not moving
-        /// </summary>
+        // Skip all processing if dead
+        if (isDead) return;
+
+        // Regenerate stamina when not moving, deplete when moving
         if (!cellMovement.IsMoving())
         {
             stamina.RegenerateStamina();
@@ -26,17 +27,17 @@ public class CellPrey : CellBase, IEntity
         else
         {
             stamina.DepleteStamina();
+
+            // IMPORTANT: Only increase split when MOVING
+            // This creates selection pressure for active evasion behavior
+            // Prey that sit still won't reproduce - they must move to survive AND reproduce
+            split.IncreaseSplit();
         }
-        /// <summary>
-        /// Check if the cell can split
-        /// </summary>
+
+        // Check if the cell can split (reproduce)
         if (split.CanSplit())
         {
             split.PerformSplit();
-        }
-        else
-        {
-            split.IncreaseSplit();
         }
     }
 }

@@ -10,6 +10,17 @@ public class StatBar : MonoBehaviour, IEntity
     public Image statFillImage;
     public string statName = "";
     public CellStat cellStat;
+
+    void Start()
+    {
+        IEntity.InitEntity(this);
+    }
+
+    void OnDestroy()
+    {
+        IEntity.CleanUp(this);
+    }
+
     public void Initialize(CellStat stat)
     {
         cellStat=stat;

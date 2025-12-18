@@ -7,10 +7,22 @@ public class CellStatsChecker : MonoBehaviour, IEntity
     public StatBar staminaBar;
     public StatBar splitBar;
     public StatBar digestionBar;
+
+    void Start()
+    {
+        IEntity.InitEntity(this);
+    }
+
+    void OnDestroy()
+    {
+        IEntity.CleanUp(this);
+    }
+
     public void OnUpdate()
     {
         if (Input.GetMouseButtonDown(0)) // Left mouse button
         {
+            Debug.Log("[CellStatsChecker] Mouse click detected!");
             CheckCellAtMousePosition();
         }
     }
@@ -18,6 +30,7 @@ public class CellStatsChecker : MonoBehaviour, IEntity
     private void CheckCellAtMousePosition()
     {
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Debug.Log($"[CellStatsChecker] Checking at world pos: {mousePos}, cellLayer mask: {cellLayer.value}");
 
         // Try multiple detection methods
         Collider2D hit = Physics2D.OverlapPoint(mousePos, cellLayer);
@@ -25,7 +38,8 @@ public class CellStatsChecker : MonoBehaviour, IEntity
         if (hit == null)
         {
             // Fallback: Use a small circle overlap
-            hit = Physics2D.OverlapCircle(mousePos, 0.1f, cellLayer);
+            hit = Physics2D.OverlapCircle(mousePos, 0.5f, cellLayer);
+            Debug.Log($"[CellStatsChecker] OverlapPoint missed, trying OverlapCircle: {(hit != null ? hit.name : "null")}");
         }
 
         if (hit != null)
@@ -33,6 +47,7 @@ public class CellStatsChecker : MonoBehaviour, IEntity
             CellBase cell = hit.GetComponent<CellBase>();
             if (cell != null)
             {
+                Debug.Log($"[CellStatsChecker] Found cell: {cell.gameObject.name}");
                 DebugCellStats(cell);
             }
             else
@@ -42,7 +57,7 @@ public class CellStatsChecker : MonoBehaviour, IEntity
         }
         else
         {
-            Debug.Log("No cell detected at mouse position");
+            Debug.Log($"[CellStatsChecker] No cell detected at mouse position. Try clicking directly on a cell.");
         }
     }
 

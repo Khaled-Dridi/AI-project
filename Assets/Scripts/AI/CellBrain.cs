@@ -84,14 +84,17 @@ public class CellBrain : MonoBehaviour
 
         if (parentBrain == null || parentBrain.network == null)
         {
-            Debug.LogWarning($"[CellBrain] Parent brain invalid, creating random network.");
-            InitializeBrain(cellRayCast, cellMovement, cellRotation);
+            Debug.LogError($"[CellBrain] Parent brain invalid on {gameObject.name}! Cannot inherit.");
             return;
         }
 
         // Clone the parent's neural network and mutate
+        float parentBlue = parentBrain.network.blueValue;
         network = parentBrain.network.Clone();
+        Debug.Log($"[CellBrain] {gameObject.name} cloned from parent, blue before mutation: {network.blueValue:F3}");
+
         network.Mutate(settings);
+        Debug.Log($"[CellBrain] {gameObject.name} after mutation, blue: {network.blueValue:F3}");
 
         // Enable AI control mode
         movement.SetAIControlled(true);
@@ -99,7 +102,44 @@ public class CellBrain : MonoBehaviour
 
         isInitialized = true;
 
-        Debug.Log($"[CellBrain] {gameObject.name} offspring: {network}");
+        Debug.Log($"[CellBrain] {gameObject.name} offspring of parent (blue={parentBlue:F3}): {network}");
+    }
+
+    /// <summary>
+    /// Initialize the brain from a saved genome (previous simulation).
+    /// Optionally applies mutations for continued evolution.
+    /// </summary>
+    public void InitializeBrainFromGenome(
+        SimulationStatsRecorder.CellGenome genome,
+        CellRayCast cellRayCast,
+        CellMovement cellMovement,
+        CellRotation cellRotation,
+        bool applyMutation = false)
+    {
+        // Store component references
+        rayCast = cellRayCast;
+        movement = cellMovement;
+        rotation = cellRotation;
+
+        // Create network from saved genome weights
+        network = new NeuralNetwork(genome);
+
+        // Optionally mutate for continued evolution
+        if (applyMutation && settings != null)
+        {
+            network.Mutate(settings);
+            Debug.Log($"[CellBrain] {gameObject.name} loaded from genome + mutated (fitness: {genome.fitnessScore:F2})");
+        }
+        else
+        {
+            Debug.Log($"[CellBrain] {gameObject.name} loaded from genome (fitness: {genome.fitnessScore:F2})");
+        }
+
+        // Enable AI control mode
+        movement.SetAIControlled(true);
+        rotation.SetAIControlled(true);
+
+        isInitialized = true;
     }
 
     // ==================== THINKING (Called Each Frame) ====================

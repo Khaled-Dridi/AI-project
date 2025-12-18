@@ -63,6 +63,7 @@ MonoBehaviour:
   split: {fileID: 5874849265312473210}
   health: {fileID: 4266490827196880392}
   cellBrain: {fileID: -4351083656195978277}
+  cellVisuals: {fileID: 8151958285605028310}
 --- !u!114 &2828228494426422998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,6 +105,7 @@ MonoBehaviour:
   Cap: 100
   Value: 0
   staminaDepletionRate: 10
+  cooldownExitThreshold: 0.3
   staminaRegenRate: 5
 --- !u!114 &5874849265312473210
 MonoBehaviour:
@@ -175,6 +177,10 @@ MonoBehaviour:
   preyLayer:
     serializedVersion: 2
     m_Bits: 128
+  hunterEyesSprite: {fileID: 0}
+  preyEyesSprite: {fileID: 5903847457916207408, guid: 1616ac740b0131b4196e0acf8fb11b96, type: 3}
+  eyeScale: 0.5
+  eyeForwardOffset: 0.25
 --- !u!212 &7367862122940182920
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -222,7 +228,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 10
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
   m_Color: {r: 0, g: 1, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efb78e247ed953641a6a2f62f8f1a423, type: 3}
+  m_Name: GenomeLoaderSettings
+  m_EditorClassIdentifier: Assembly-CSharp::GenomeLoaderSettings
+  genomesFilePath: C:\Users\Bim0\Downloads\stats\genomes_20251218_170126.json
+  spawnFromGenomes: 0
+  topHunterCount: 50
+  topPreyCount: 150
+  mutateLoadedGenomes: 0

@@ -47,6 +47,8 @@ public abstract class SplitBase : CellStat
     /// </summary>
     protected GameObject SpawnOffspring()
     {
+        Debug.Log($"[SplitBase] {gameObject.name} is reproducing! Split value: {Value}/{Cap}");
+
         if (cellPrefab == null)
         {
             Debug.LogError($"[SplitBase] No cell prefab assigned on {gameObject.name}! Cannot reproduce.");
@@ -79,6 +81,9 @@ public abstract class SplitBase : CellStat
         {
             CellsManager.Instance.AddCell(offspringCell);
         }
+
+        // Record split event for fitness tracking
+        SimulationStatsRecorder.Instance?.RecordSplit(parentCellBase);
 
         return offspring;
     }

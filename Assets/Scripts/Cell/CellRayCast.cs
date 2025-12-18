@@ -17,6 +17,18 @@ public class CellRayCast : MonoBehaviour, IEntity
     // Cache for neural network inputs (avoids allocation each frame)
     private float[] neuralInputs;
 
+    void Start()
+    {
+        // Subscribe to GameManager events so OnUpdate gets called
+        IEntity.InitEntity(this);
+    }
+
+    void OnDestroy()
+    {
+        // Unsubscribe from GameManager events
+        IEntity.CleanUp(this);
+    }
+
     public void InitializeRayCast(UnityEvent<GameObject> OnCellAttackEvent)
     {
         OnCellAttack = OnCellAttackEvent;

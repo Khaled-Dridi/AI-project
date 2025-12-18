@@ -3,12 +3,15 @@ using UnityEngine;
 
 /// <summary>
 /// A simple feedforward neural network for agent control.
-/// 
+///
 /// Architecture:
 /// - Input Layer:  [rayCount + 1 bias] neurons
 /// - Hidden Layer: [hiddenSize] neurons with Tanh activation
-/// - Output Layer: [2] neurons (rotation: Tanh, speed: Sigmoid)
-/// 
+/// - Output Layer: [2] neurons (rotation: Tanh [-1,1], speed: Tanh [-1,1])
+///
+/// Speed output: -1 = full backward, 0 = stop, +1 = full forward
+/// Actual velocity = base speed × neural output (capped by base speed)
+///
 /// This network does NOT use backpropagation. Learning occurs through
 /// evolutionary mutation when agents reproduce.
 /// </summary>
@@ -34,6 +37,13 @@ public class NeuralNetwork
     private int hiddenSize;
     private int outputSize;
 
+    /// <summary>
+    /// Genome color signature (blue channel value 0-1).
+    /// Used for visualizing genetic lineages - similar values = similar ancestry.
+    /// First generation starts at 0, diverges through mutation drift.
+    /// </summary>
+    public float blueValue = 0f;
+
     // ==================== CONSTRUCTORS ====================
 
     /// <summary>
@@ -54,6 +64,9 @@ public class NeuralNetwork
 
         // Fill with random values
         RandomizeWeights(settings.initialWeightRange);
+
+        // First generation starts with pure color (blue = 0)
+        blueValue = 0f;
     }
 
     /// <summary>
@@ -73,19 +86,54 @@ public class NeuralNetwork
 
         // Copy all weights from parent
         CopyWeightsFrom(parent);
+
+        // Inherit parent's genome color
+        this.blueValue = parent.blueValue;
+    }
+
+    /// <summary>
+    /// Create a neural network from saved genome data.
+    /// Use this when loading best performers from previous simulations.
+    /// </summary>
+    /// <param name="genome">Genome data loaded from JSON file</param>
+    public NeuralNetwork(SimulationStatsRecorder.CellGenome genome)
+    {
+        this.inputSize = genome.inputSize;
+        this.hiddenSize = genome.hiddenSize;
+        this.outputSize = 2; // Always 2 (rotation, speed)
+
+        // Reconstruct 2D weight matrices from flattened arrays
+        weightsInputHidden = Unflatten2DArray(
+            genome.weightsInputHidden, inputSize, hiddenSize);
+        weightsHiddenOutput = Unflatten2DArray(
+            genome.weightsHiddenOutput, hiddenSize + 1, outputSize);
+
+        this.blueValue = genome.blueValue;
+    }
+
+    /// <summary>
+    /// Unflatten a 1D array back to 2D matrix.
+    /// </summary>
+    private static float[,] Unflatten2DArray(float[] flat, int rows, int cols)
+    {
+        float[,] array = new float[rows, cols];
+        for (int i = 0; i < rows; i++)
+            for (int j = 0; j < cols; j++)
+                array[i, j] = flat[i * cols + j];
+        return array;
     }
 
     // ==================== FEEDFORWARD ====================
 
     /// <summary>
     /// Process inputs through the network and get outputs.
-    /// 
+    ///
     /// Flow:
     /// 1. inputs (with bias) → weightsInputHidden → tanh → hidden activations
-    /// 2. hidden (with bias) → weightsHiddenOutput → tanh/sigmoid → outputs
+    /// 2. hidden (with bias) → weightsHiddenOutput → tanh → outputs
     /// </summary>
     /// <param name="rayInputs">Binary ray detections (0 or 1), length must match rayCount</param>
-    /// <returns>Array of [rotation, speed] where rotation is [-1,1] and speed is [0,1]</returns>
+    /// <returns>Array of [rotation, speed] where both are [-1, 1]</returns>
     public float[] FeedForward(float[] rayInputs)
     {
         // Step 1: Prepare input layer (rays + bias)
@@ -148,7 +196,11 @@ public class NeuralNetwork
         // Step 5: Apply output activations
         float[] outputs = new float[2];
         outputs[0] = Tanh(outputRaw[0]);      // Rotation: [-1, 1]
-        outputs[1] = Sigmoid(outputRaw[1]);    // Speed: [0, 1]
+
+        // Speed: Use tanh for full range including backward movement
+        // -1 = full backward, 0 = stop, +1 = full forward
+        // The 1.5x multiplier gives good variation while keeping smooth transitions
+        outputs[1] = Tanh(outputRaw[1] * 1.5f);  // Speed: [-1, 1]
 
         return outputs;
     }
@@ -166,6 +218,9 @@ public class NeuralNetwork
     /// <param name="settings">Mutation parameters</param>
     public void Mutate(NeuralNetworkSettings settings)
     {
+        float signedWeightChange = 0f;  // Track NET change (positive - negative)
+        int mutationCount = 0;
+
         // Mutate input→hidden weights
         for (int i = 0; i < inputSize; i++)
         {
@@ -173,6 +228,7 @@ public class NeuralNetwork
             {
                 if (UnityEngine.Random.value < settings.mutationRate)
                 {
+                    float oldWeight = weightsInputHidden[i, h];
                     weightsInputHidden[i, h] = MutateWeight(
                         weightsInputHidden[i, h],
                         settings.mutationStrength,
@@ -181,6 +237,9 @@ public class NeuralNetwork
                         settings.weightClampMin,
                         settings.weightClampMax
                     );
+                    // Track SIGNED change (can be positive or negative)
+                    signedWeightChange += weightsInputHidden[i, h] - oldWeight;
+                    mutationCount++;
                 }
             }
         }
@@ -192,6 +251,7 @@ public class NeuralNetwork
             {
                 if (UnityEngine.Random.value < settings.mutationRate)
                 {
+                    float oldWeight = weightsHiddenOutput[h, o];
                     weightsHiddenOutput[h, o] = MutateWeight(
                         weightsHiddenOutput[h, o],
                         settings.mutationStrength,
@@ -200,8 +260,21 @@ public class NeuralNetwork
                         settings.weightClampMin,
                         settings.weightClampMax
                     );
+                    // Track SIGNED change (can be positive or negative)
+                    signedWeightChange += weightsHiddenOutput[h, o] - oldWeight;
+                    mutationCount++;
                 }
             }
+        }
+
+        // Add color drift based on mutations - STRONGER for visible changes
+        // More mutations = more drift, creating faster visual divergence
+        if (mutationCount > 0)
+        {
+            // Base drift ±0.1 plus ±0.02 per mutation (scales with mutation count)
+            float baseDrift = UnityEngine.Random.Range(-0.1f, 0.1f);
+            float scaledDrift = mutationCount * UnityEngine.Random.Range(-0.02f, 0.02f);
+            blueValue = Mathf.Clamp01(blueValue + baseDrift + scaledDrift);
         }
     }
 

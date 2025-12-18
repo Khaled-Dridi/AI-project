@@ -53,10 +53,10 @@ public class CellMovement : MonoBehaviour, IEntity
     /// Set the speed from neural network output.
     /// Called by CellBrain each frame.
     /// </summary>
-    /// <param name="normalizedSpeed">Speed value from 0 (stop) to 1 (full speed)</param>
+    /// <param name="normalizedSpeed">Speed value from -1 (full backward) to 1 (full forward)</param>
     public void SetAISpeed(float normalizedSpeed)
     {
-        aiSpeedInput = Mathf.Clamp01(normalizedSpeed);
+        aiSpeedInput = Mathf.Clamp(normalizedSpeed, -1f, 1f);
     }
 
     public void Move(Vector2 direction, Transform transform)
@@ -73,14 +73,16 @@ public class CellMovement : MonoBehaviour, IEntity
     }
 
     /// <summary>
-    /// Move forward based on AI speed input.
-    /// Called by CellBrain or CellBase for AI-controlled cells.
+    /// Move based on AI speed input.
+    /// Positive = forward, Negative = backward, Zero = stop.
+    /// Called by CellBase for AI-controlled cells.
     /// </summary>
     public void MoveForward(Transform transform)
     {
         if (rb == null) return;
 
-        // AI moves forward (local up direction) at the AI-determined speed
+        // AI moves in facing direction at the AI-determined speed
+        // Negative aiSpeedInput = backward movement
         Vector2 forwardDirection = transform.up;
         rb.linearVelocity = forwardDirection * speed * aiSpeedInput;
         WrapPosition();
@@ -149,17 +151,10 @@ public class CellMovement : MonoBehaviour, IEntity
     {
         WrapPosition();
     }
-    
-    public void FixedUpdate()
-    {
-        Debug.Log("fixed!!!");
-        // Always check bounds in FixedUpdate to catch any position changes
-        if (hasBounds)
-        {
-            WrapPosition();
-        }
-    }
-    
+
+    // Note: WrapPosition is called from MoveForward() which is called by CellBase.FixedUpdate()
+    // No need for a separate FixedUpdate here
+
     public void Stop()
     {
         if (rb != null)

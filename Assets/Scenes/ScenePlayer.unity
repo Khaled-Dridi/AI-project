@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9c0183f952a6a74d9ad8bf26f3c14e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReplayPlayer
-  replayFilePath: D:\unity Replay Ai\replay_20251217_190900.cellreplay
+  replayFilePath: C:\Users\Bim0\Downloads\stats\replay_20251218_170012.cellreplay
   hunterVisualPrefab: {fileID: 4211939789540372538, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
   preyVisualPrefab: {fileID: 2990729215100992933, guid: 053082aa1175cd2409bb1ecfe0e44897, type: 3}
   autoPlayOnStart: 1
