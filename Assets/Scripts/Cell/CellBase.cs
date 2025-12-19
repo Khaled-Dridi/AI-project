@@ -32,10 +32,11 @@ public abstract class CellBase : MonoBehaviour
         stamina.InitializeStamina();
         split.InitializeSplit();
         
-        // Initialize neural network brain
+        // Initialize neural network brain (only if not already initialized with inherited genome)
         if (brain == null)
             brain = GetComponent<MiniNEATBrain>();
-        if (brain != null)
+        // Note: InitializeBrain() will check if genome already exists and skip if so
+        if (brain != null && brain.genome == null)
             brain.InitializeBrain();
     }
 
@@ -59,26 +60,31 @@ public abstract class CellBase : MonoBehaviour
             return;
         }
         
-        // Get AI movement decision
-        Vector2 aiMovement = Vector2.zero;
+        // Get AI control outputs (rotation, speed)
         if (brain != null)
         {
-            aiMovement = brain.GetMovementDecision();
+            float[] aiOutputs = brain.GetControlOutputs();
+            float rotation = aiOutputs[0]; // [-1, +1] rotation
+            float speed = aiOutputs[1];    // [0, 1] speed
+            
+            // Apply AI rotation and movement
+            cellRotation.SetAIRotation(rotation);
+            cellRotation.RotateAI(transform);
+            cellMovement.MoveForward(speed, transform);
+            
             brain.UpdateFitness(Time.fixedDeltaTime);
         }
         else
         {
             // Fallback to manual input if no AI brain
-            aiMovement = cellMovement.GetMovementInput();
+            Vector2 manualInput = cellMovement.GetMovementInput();
+            cellMovement.Move(manualInput, transform);
+            
+            if (manualInput.magnitude > 0.1f)
+            {
+                cellRotation.SetTargetDirection(manualInput);
+            }
+            cellRotation.Rotate(transform);
         }
-        
-        cellMovement.Move(aiMovement, transform);
-        
-        // Set AI rotation target and apply rotation
-        if (aiMovement.magnitude > 0.1f)
-        {
-            cellRotation.SetTargetDirection(aiMovement);
-        }
-        cellRotation.Rotate(transform);
     }
 }

@@ -36,9 +36,9 @@ public class NEATConnection
             {
                 weight = UnityEngine.Random.Range(-2f, 2f);
             }
-            else // 90% chance for small adjustment
+            else // 90% chance for adjustment - increased power for more noticeable changes
             {
-                weight += UnityEngine.Random.Range(-mutationPower, mutationPower);
+                weight += UnityEngine.Random.Range(-mutationPower * 5f, mutationPower * 5f);
                 weight = UnityEngine.Mathf.Clamp(weight, -5f, 5f); // Clamp to prevent extreme values
             }
         }

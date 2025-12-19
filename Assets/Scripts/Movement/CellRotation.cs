@@ -3,10 +3,34 @@ public class CellRotation : MonoBehaviour
 {
     public float rotaionSpeed = 100f;
     private Vector2 targetDirection = Vector2.zero;
+    private float aiRotationInput = 0f; // AI rotation input [-1, +1]
     
     public void SetTargetDirection(Vector2 direction)
     {
         targetDirection = direction.normalized;
+    }
+    
+    /// <summary>
+    /// Set AI rotation input directly. Value should be [-1, +1] where:
+    /// -1 = turn left, +1 = turn right
+    /// </summary>
+    public void SetAIRotation(float rotation)
+    {
+        aiRotationInput = Mathf.Clamp(rotation, -1f, 1f);
+    }
+    
+    /// <summary>
+    /// Apply AI-controlled rotation based on direct rotation input.
+    /// </summary>
+    public void RotateAI(Transform transform)
+    {
+        if (Mathf.Abs(aiRotationInput) > 0.01f)
+        {
+            // Negative rotation = left (positive angle), Positive rotation = right (negative angle)
+            float rotationAmount = -aiRotationInput * rotaionSpeed * Time.fixedDeltaTime;
+            Quaternion rotation = Quaternion.Euler(0f, 0f, rotationAmount);
+            transform.rotation *= rotation;
+        }
     }
     
     public void Rotate(Transform transform)

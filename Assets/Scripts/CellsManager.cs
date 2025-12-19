@@ -75,6 +75,13 @@ public class CellsManager : MonoBehaviour
         int totalPopulation = hunterCells.Count + preyCells.Count;
         if (totalPopulation >= maxPopulation) return;
         
+        // Get parent's genome for inheritance
+        NEATGenome parentGenome = null;
+        if (parentCell.brain != null)
+        {
+            parentGenome = parentCell.brain.GetGenome();
+        }
+        
         // Spawn near parent
         Vector2 spawnOffset = Random.insideUnitCircle * 3f;
         Vector3 offspringPosition = parentCell.transform.position + (Vector3)spawnOffset;
@@ -83,7 +90,41 @@ public class CellsManager : MonoBehaviour
         {
             GameObject offspring = Instantiate(cellHunterPrefab.gameObject, offspringPosition, Quaternion.identity);
             hunterCells.Add(offspring);
-            Debug.Log($"Hunter reproduced! Population: {hunterCells.Count}");
+            
+            // Pass parent genome to offspring brain
+            MiniNEATBrain offspringBrain = offspring.GetComponent<MiniNEATBrain>();
+            if (offspringBrain != null && parentGenome != null)
+            {
+                offspringBrain.InitializeBrain(parentGenome);
+            }
+            
+            // Track reproduction
+            if (parentCell.brain != null)
+            {
+                parentCell.brain.AddReproduction();
+            }
+            
+            Debug.Log($"Hunter reproduced! Population: {hunterCells.Count}, Offspring generation: {offspringBrain?.genome?.generation ?? 0}");
+        }
+        else if (parentCell is CellPrey)
+        {
+            GameObject offspring = Instantiate(cellPreyPrefab.gameObject, offspringPosition, Quaternion.identity);
+            preyCells.Add(offspring);
+            
+            // Pass parent genome to offspring brain
+            MiniNEATBrain offspringBrain = offspring.GetComponent<MiniNEATBrain>();
+            if (offspringBrain != null && parentGenome != null)
+            {
+                offspringBrain.InitializeBrain(parentGenome);
+            }
+            
+            // Track reproduction
+            if (parentCell.brain != null)
+            {
+                parentCell.brain.AddReproduction();
+            }
+            
+            Debug.Log($"Prey reproduced! Population: {preyCells.Count}, Offspring generation: {offspringBrain?.genome?.generation ?? 0}");
         }
     }
 }

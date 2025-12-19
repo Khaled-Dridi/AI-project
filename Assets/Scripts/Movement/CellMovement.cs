@@ -49,5 +49,20 @@ public class CellMovement : MonoBehaviour
         }
         return Vector2.zero;
     }
-
+    
+    /// <summary>
+    /// Move forward in the direction the agent is facing.
+    /// speedMultiplier should be [0, 1] from neural network sigmoid output.
+    /// </summary>
+    public void MoveForward(float speedMultiplier, Transform transform)
+    {
+        if (rb == null) return;
+        
+        // Clamp speed multiplier to valid range
+        speedMultiplier = Mathf.Clamp01(speedMultiplier);
+        
+        // Move in the direction the agent is facing (transform.up in 2D)
+        Vector2 forwardDirection = transform.up;
+        rb.linearVelocity = forwardDirection * speed * speedMultiplier;
+    }
 }

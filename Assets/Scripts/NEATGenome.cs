@@ -62,29 +62,29 @@ public class NEATGenome
             nodes.Add(outputNode);
         }
 
-        // Create sparse initial connections (not fully connected)
-        // Connect some random inputs to outputs
+        // Create fully connected initial network for stronger initial signals
+        // Connect ALL inputs to ALL outputs to ensure movement happens
         for (int outputIndex = inputCount; outputIndex < inputCount + outputCount; outputIndex++)
         {
-            // Each output gets 2-3 random input connections
-            int connectionCount = Random.Range(2, 4);
-            List<int> availableInputIndices = Enumerable.Range(0, inputCount).ToList();
-            
-            for (int c = 0; c < connectionCount && availableInputIndices.Count > 0; c++)
+            for (int inputIndex = 0; inputIndex < inputCount; inputIndex++)
             {
-                int randomIndex = Random.Range(0, availableInputIndices.Count);
-                int inputIndex = availableInputIndices[randomIndex];
-                availableInputIndices.RemoveAt(randomIndex);
-
-                // Use actual node IDs, not array indices
                 int fromNodeId = nodes[inputIndex].id;
                 int toNodeId = nodes[outputIndex].id;
+
+                // Use stronger initial weights to ensure visible movement
+                float weight = Random.Range(-2.0f, 2.0f);
+                
+                // Bias connection (last input) - Randomize fully to prevent uniform "forward" bias
+                if (inputIndex == inputCount - 1)
+                {
+                    weight = Random.Range(-2.0f, 2.0f);
+                }
 
                 NEATConnection connection = new NEATConnection(
                     nextConnectionId++,
                     fromNodeId,
                     toNodeId,
-                    Random.Range(-2f, 2f), // Wider initial weight range for stronger signals
+                    weight,
                     nextInnovation++
                 );
 
@@ -95,41 +95,51 @@ public class NEATGenome
         }
     }
 
-    public NEATGenome CreateOffspring()
+    public NEATGenome CreateOffspring(int offspringInputCount = -1, int offspringOutputCount = -1)
     {
-        // Create a copy of this genome
-        NEATGenome offspring = new NEATGenome(inputCount, outputCount, genomeId);
+        // Use provided counts or inherit from parent
+        int newInputCount = offspringInputCount > 0 ? offspringInputCount : inputCount;
+        int newOutputCount = offspringOutputCount > 0 ? offspringOutputCount : outputCount;
+        
+        // Create offspring with correct input/output counts
+        NEATGenome offspring = new NEATGenome(newInputCount, newOutputCount, genomeId);
         offspring.generation = generation + 1;
-
-        // Copy nodes
-        offspring.nodes.Clear();
-        foreach (NEATNode node in nodes)
+        
+        // If input/output counts match parent, copy the evolved structure
+        if (newInputCount == inputCount && newOutputCount == outputCount && nodes.Count > 0)
         {
-            NEATNode newNode = new NEATNode(node.id, node.type);
-            newNode.bias = node.bias;
-            offspring.nodes.Add(newNode);
-        }
-
-        // Copy connections
-        offspring.connections.Clear();
-        foreach (NEATConnection conn in connections)
-        {
-            NEATConnection newConn = new NEATConnection(conn);
-            offspring.connections.Add(newConn);
-        }
-
-        // Rebuild node connection references
-        foreach (NEATConnection conn in offspring.connections)
-        {
-            NEATNode fromNode = offspring.nodes.Find(n => n.id == conn.fromNodeId);
-            NEATNode toNode = offspring.nodes.Find(n => n.id == conn.toNodeId);
-            
-            if (fromNode != null && toNode != null)
+            // Copy nodes
+            offspring.nodes.Clear();
+            foreach (NEATNode node in nodes)
             {
-                fromNode.AddOutputConnection(conn.id);
-                toNode.AddInputConnection(conn.id);
+                NEATNode newNode = new NEATNode(node.id, node.type);
+                newNode.bias = node.bias;
+                offspring.nodes.Add(newNode);
+            }
+
+            // Copy connections
+            offspring.connections.Clear();
+            foreach (NEATConnection conn in connections)
+            {
+                NEATConnection newConn = new NEATConnection(conn);
+                offspring.connections.Add(newConn);
+            }
+
+            // Rebuild node connection references
+            foreach (NEATConnection conn in offspring.connections)
+            {
+                NEATNode fromNode = offspring.nodes.Find(n => n.id == conn.fromNodeId);
+                NEATNode toNode = offspring.nodes.Find(n => n.id == conn.toNodeId);
+                
+                if (fromNode != null && toNode != null)
+                {
+                    fromNode.AddOutputConnection(conn.id);
+                    toNode.AddInputConnection(conn.id);
+                }
             }
         }
+        // If counts differ, offspring already has fresh minimal network from constructor
+        // The evolved weights are lost but that's necessary for different network topology
 
         return offspring;
     }
@@ -174,6 +184,12 @@ public class NEATGenome
         // Find two nodes that aren't connected
         List<NEATNode> fromCandidates = nodes.Where(n => n.type != NEATNode.NodeType.Output).ToList();
         List<NEATNode> toCandidates = nodes.Where(n => n.type != NEATNode.NodeType.Input).ToList();
+
+        // Safety check: ensure we have candidates to connect
+        if (fromCandidates.Count == 0 || toCandidates.Count == 0)
+        {
+            return;
+        }
 
         for (int attempts = 0; attempts < 10; attempts++)
         {
@@ -261,10 +277,24 @@ public class NEATGenome
 
     public float[] ProcessInputs(float[] inputs)
     {
+        // Safety check: ensure we have a valid network structure
+        if (nodes == null || nodes.Count == 0 || inputCount == 0 || outputCount == 0)
+        {
+            Debug.LogWarning($"ProcessInputs: Invalid network structure. Nodes: {nodes?.Count ?? 0}, InputCount: {inputCount}, OutputCount: {outputCount}");
+            return new float[] { 0f, 0.5f }; // Default: no rotation, half speed
+        }
+        
         if (inputs.Length != inputCount)
         {
             Debug.LogError($"Input size mismatch! Expected {inputCount}, got {inputs.Length}");
-            return new float[outputCount];
+            return new float[] { 0f, 0.5f }; // Default: no rotation, half speed
+        }
+        
+        // Ensure we have enough nodes for inputs + outputs
+        if (nodes.Count < inputCount + outputCount)
+        {
+            Debug.LogError($"Not enough nodes! Have {nodes.Count}, need at least {inputCount + outputCount}");
+            return new float[] { 0f, 0.5f };
         }
 
         // Reset all node values
@@ -294,9 +324,17 @@ public class NEATGenome
 
     private void ProcessNodesForward()
     {
-        // Simple approach: process all connections multiple times to handle complex topologies
+        // Iterative propagation to handle arbitrary topologies (including potential cycles)
+        // We use a double-buffer approach: calculate all sums based on current values, then update.
+        // 3 iterations is usually enough for signals to propagate from Input -> Hidden -> Output
+        
+        Dictionary<int, float> nextStepValues = new Dictionary<int, float>();
+
         for (int iteration = 0; iteration < 3; iteration++)
         {
+            nextStepValues.Clear();
+
+            // 1. Accumulate signals from connections
             foreach (NEATConnection connection in connections)
             {
                 if (!connection.enabled) continue;
@@ -306,16 +344,22 @@ public class NEATGenome
 
                 if (fromNode != null && toNode != null && toNode.type != NEATNode.NodeType.Input)
                 {
-                    toNode.value += fromNode.value * connection.weight;
+                    if (!nextStepValues.ContainsKey(toNode.id))
+                    {
+                        nextStepValues[toNode.id] = 0f;
+                    }
+                    nextStepValues[toNode.id] += fromNode.value * connection.weight;
                 }
             }
 
-            // Apply activation function to hidden and output nodes
+            // 2. Apply activation and update node values
             foreach (NEATNode node in nodes)
             {
                 if (node.type != NEATNode.NodeType.Input)
                 {
-                    node.value = NEATNode.Tanh(node.value + node.bias);
+                    float sum = nextStepValues.ContainsKey(node.id) ? nextStepValues[node.id] : 0f;
+                    // Apply bias and activation
+                    node.value = NEATNode.Tanh(sum + node.bias);
                 }
             }
         }

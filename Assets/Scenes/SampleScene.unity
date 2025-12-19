@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 124293676}
   - component: {fileID: 124293677}
   - component: {fileID: 124293678}
+  - component: {fileID: 124293679}
   m_Layer: 0
   m_Name: Cell Manager
   m_TagString: Untagged
@@ -168,9 +169,9 @@ MonoBehaviour:
   cellPreyPrefab: {fileID: 1809149937071106900, guid: 1cf88741c5e3c384ba654ac7b2dc544f, type: 3}
   hunterCells: []
   preyCells: []
-  initialHunterCells: 5
-  initialPreyCells: 10
-  maxPopulation: 10
+  initialHunterCells: 15
+  initialPreyCells: 30
+  maxPopulation: 200
   mapBounds: {fileID: 905343912}
 --- !u!114 &124293678
 MonoBehaviour:
@@ -191,6 +192,21 @@ MonoBehaviour:
   staminaBar: {fileID: 1414356190}
   splitBar: {fileID: 2032671326}
   digestionBar: {fileID: 620775738}
+--- !u!114 &124293679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124293675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf864f5a4a41e1742b65a67addf5b0d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScenarioManager
+  activeScenario: {fileID: 11400000, guid: 94f549e01e65d8343a7f0b474124c0bd, type: 2}
+  availableScenarios: []
+  logScenarioChanges: 1
 --- !u!1 &267711522
 GameObject:
   m_ObjectHideFlags: 0
