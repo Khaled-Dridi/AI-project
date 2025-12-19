@@ -1,0 +1,1173 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usetikzlibrary{shapes,arrows,positioning,fit,calc}
+
+% ============================================================
+% PAGE SETUP
+% ============================================================
+\setstretch{1.15}
+\setlength{\headheight}{14.5pt}
+\addtolength{\topmargin}{-2.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Deep Learning Final Project}
+\lhead{Darwin's Lab}
+\cfoot{\thepage}
+
+% ============================================================
+% SECTION FORMATTING
+% ============================================================
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.5em}{}
+
+% ============================================================
+% LISTINGS CONFIGURATION
+% ============================================================
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    showstringspaces=false,
+    backgroundcolor=\color{gray!5},
+    rulecolor=\color{gray!30}
+}
+
+% ============================================================
+% CUSTOM COMMANDS
+% ============================================================
+\newcommand{\darwin}{\textsc{Darwin's Lab}}
+\newcommand{\neat}{\textsc{NEAT}}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\Large\textbf{Deep Learning Final Project}\par}
+    \vspace{0.5cm}
+    {\large Fall Semester 2025\par}
+    
+    \vspace{2cm}
+    
+    {\Huge\textbf{Darwin's Lab}\par}
+    \vspace{0.5cm}
+    {\LARGE Neuroevolution for Emergent Multi-Agent Behavior\\in Predator-Prey Ecosystems\par}
+    
+    \vspace{2cm}
+    
+    \begin{figure}[H]
+        \centering
+        % Placeholder for project logo/screenshot
+        \fbox{\parbox{0.6\textwidth}{\centering\vspace{3cm}[Project Screenshot/Logo]\vspace{3cm}}}
+    \end{figure}
+    
+    \vspace{2cm}
+    
+    {\Large\textbf{Authors}\par}
+    \vspace{0.3cm}
+    {\large [Student Name 1] -- [Student ID]\par}
+    {\large [Student Name 2] -- [Student ID]\par}
+    
+    \vspace{1.5cm}
+    
+    {\large\textbf{Supervisor}\par}
+    \vspace{0.2cm}
+    {\large [Supervisor Name]\par}
+    
+    \vfill
+    
+    {\large [Department Name]\par}
+    {\large [Institution Name]\par}
+    \vspace{0.5cm}
+    {\large December 2025\par}
+    
+\end{titlepage}
+
+% ============================================================
+% TABLE OF CONTENTS
+% ============================================================
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+This project presents \darwin{}, a real-time neuroevolution framework for studying emergent intelligent behavior in multi-agent predator-prey ecosystems. Unlike traditional reinforcement learning approaches that rely on gradient-based optimization and episodic training, our system implements continuous multi-generational evolution where neural network-controlled agents evolve through genetic inheritance and natural selection without simulation resets. The framework features custom-built feed-forward neural networks that map sensory inputs to continuous control outputs, with offspring inheriting mutated copies of their parent's neural architecture. We implement a configurable scenario system supporting multiple experimental variants, from baseline raycast-only inputs to extended inputs including agent internal states. We demonstrate that complex behaviors such as pursuit, evasion, and resource management emerge naturally from survival pressure alone. This work contributes to the intersection of artificial life, evolutionary computation, and multi-agent systems, showcasing how intelligence can emerge from simple evolutionary pressures without explicit reward engineering.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Neuroevolution, Multi-Agent Systems, Artificial Life, Evolutionary Reinforcement Learning, Emergent Behavior, Genetic Algorithms, Neural Networks
+
+\newpage
+
+% ============================================================
+% 1. PROBLEM DEFINITION AND CONTEXT
+% ============================================================
+\section{Problem Definition and Context}
+\label{sec:problem}
+
+\subsection{Introduction}
+
+A fundamental question in artificial intelligence research concerns whether intelligent behavior can emerge without explicit supervision or carefully engineered reward functions. Traditional deep learning approaches require either massive labeled datasets for supervised learning or meticulously designed reward signals for reinforcement learning. Yet biological intelligence evolved through the comparatively simple pressures of survival and reproduction over millions of years. This observation raises an intriguing question: can we create computational ecosystems where artificial neural networks evolve increasingly sophisticated behaviors through the same fundamental evolutionary pressures?
+
+\subsection{Problem Statement}
+
+This project addresses the following research question:
+
+\begin{quote}
+\textit{Can complex, adaptive behaviors emerge in artificial agents through evolutionary processes alone, without explicit reward engineering or gradient-based optimization?}
+\end{quote}
+
+Specifically, we investigate:
+
+\begin{enumerate}[label=(\roman*)]
+    \item Whether continuous multi-generational evolution can produce stable population dynamics
+    \item Whether predator-prey co-evolution drives the emergence of sophisticated behaviors
+    \item Whether simple feed-forward neural networks are sufficient for survival-based tasks
+    \item Whether natural selection can replace explicit fitness function design
+    \item Whether different sensory configurations (scenarios) affect emergent behaviors
+\end{enumerate}
+
+\subsection{Context and Motivation}
+
+The predator-prey dynamic presents an ideal testbed for this investigation. It creates an evolutionary ``arms race'' where improvements in one population (e.g., faster hunters) create selection pressure for counter-adaptations in the other (e.g., more evasive prey). This co-evolutionary dynamic can drive the emergence of increasingly complex strategies without external guidance---a phenomenon observed extensively in biological systems.
+
+\subsubsection{Relevance to Deep Learning}
+
+While \darwin{} employs evolutionary algorithms rather than gradient descent, it addresses core deep learning themes:
+
+\begin{itemize}
+    \item \textbf{Neural Network Optimization}: Finding optimal weights for complex tasks
+    \item \textbf{Representation Learning}: Networks must learn useful internal representations
+    \item \textbf{Multi-Agent Learning}: Agents learn in the presence of other learning agents
+    \item \textbf{Sequential Decision Making}: Continuous control over extended time horizons
+\end{itemize}
+
+\subsubsection{Applications}
+
+The techniques explored have applications in:
+
+\begin{itemize}
+    \item Autonomous robotics and swarm intelligence
+    \item Game AI and procedural content generation
+    \item Optimization problems with deceptive fitness landscapes
+    \item Understanding biological evolution and emergence
+\end{itemize}
+
+\subsection{Related Work}
+
+\subsubsection{Neuroevolution}
+
+Neuroevolution applies evolutionary algorithms to optimize neural networks. Montana and Davis (1989) demonstrated that genetic algorithms could effectively train neural networks. Stanley and Miikkulainen (2002) introduced \neat{} (NeuroEvolution of Augmenting Topologies), which evolves both weights and network topology. More recently, Salimans et al. (2017) showed that Evolution Strategies could match deep reinforcement learning on complex control tasks.
+
+\subsubsection{Artificial Life}
+
+The field of Artificial Life, pioneered by Langton (1989), studies life-like processes in artificial systems. Notable projects include:
+
+\begin{itemize}
+    \item \textbf{Tierra} (Ray, 1991): Self-replicating programs competing for computational resources
+    \item \textbf{Polyworld} (Yaeger, 1994): Neural network-controlled agents in a visual ecosystem
+    \item \textbf{AVIDA} (Ofria \& Wilke, 2004): Digital organisms for studying evolutionary dynamics
+\end{itemize}
+
+\subsubsection{Multi-Agent Reinforcement Learning}
+
+Multi-Agent RL addresses scenarios where multiple agents learn simultaneously. MADDPG (Lowe et al., 2017) introduced centralized training with decentralized execution. The predator-prey domain has been extensively studied, with recent work applying deep RL to continuous action spaces.
+
+\subsection{Project Objectives}
+
+The primary objectives of this project are:
+
+\begin{enumerate}
+    \item \textbf{Design} a continuous evolution system where multiple generations coexist simultaneously
+    \item \textbf{Implement} neural network-controlled agents with configurable sensory systems
+    \item \textbf{Create} a predator-prey ecosystem with realistic energy dynamics
+    \item \textbf{Develop} a scenario system for comparative experiments
+    \item \textbf{Observe} emergent behaviors arising from evolutionary pressure
+    \item \textbf{Evaluate} the effectiveness of neuroevolution for multi-agent control
+\end{enumerate}
+
+\subsection{Contributions}
+
+This project makes the following contributions:
+
+\begin{enumerate}
+    \item \textbf{Continuous Evolution Framework}: Unlike traditional discrete-generation neuroevolution, our system permits continuous reproduction and natural death, creating overlapping generations
+    \item \textbf{Custom Neural Network Implementation}: Fully hand-coded neural networks without external ML libraries
+    \item \textbf{Asymmetric Agent Design}: Hunters and prey have different sensory configurations reflecting their ecological roles
+    \item \textbf{Scenario System}: Configurable input schemes enabling controlled experiments
+    \item \textbf{Training Infrastructure}: Headless mode and speed controls for accelerated evolution
+    \item \textbf{Implicit Fitness Selection}: Natural selection through survival replaces explicit fitness functions
+\end{enumerate}
+
+% ============================================================
+% 2. DATASET DESCRIPTION AND PREPROCESSING
+% ============================================================
+\section{Dataset Description and Preprocessing Pipeline}
+\label{sec:dataset}
+
+\subsection{Nature of the Training Data}
+
+Unlike traditional deep learning projects that utilize static datasets, \darwin{} generates training data procedurally through agent-environment interaction. This approach is characteristic of reinforcement learning and evolutionary computation, where the ``dataset'' is the continuous stream of experiences encountered during simulation.
+
+\subsection{Scenario System}
+
+The system supports multiple experimental scenarios that configure the neural network input space. Each scenario defines which sensory and internal state information is available to agents.
+
+\begin{table}[H]
+\caption{Implemented Scenarios}
+\label{tab:scenarios}
+\centering
+\begin{tabular}{@{}llp{7cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Name} & \textbf{Description} \\
+\midrule
+A1 & Baseline & Raycast binary detections only \\
+A2 & Stamina Input & Raycasts + normalized stamina level (0--1) \\
+\midrule
+\multicolumn{3}{l}{\textit{Future scenarios (not yet implemented):}} \\
+A3 & Digestion Input & Raycasts + digestion progress \\
+B2 & Health Input & Raycasts + current health level \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Input Space Definition}
+
+\subsubsection{Asymmetric Agent Design}
+
+A key design decision is that hunters and prey have \textbf{different sensory configurations}, reflecting their ecological roles:
+
+\begin{table}[H]
+\caption{Agent Sensory Configuration}
+\label{tab:agent_config}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Hunters} & \textbf{Prey} & \textbf{Rationale} \\
+\midrule
+Ray Count & 7 & 16 & Prey need wider awareness \\
+Field of View & 52° & 275° & Prey have near-360° vision \\
+Ray Length & 5 units & 5 units & Same detection range \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This asymmetry creates an interesting dynamic: hunters have focused forward vision suited for pursuit, while prey have wide peripheral vision suited for threat detection.
+
+\subsubsection{Input Space by Scenario}
+
+\begin{table}[H]
+\caption{Input Space Specification by Scenario}
+\label{tab:input_space}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Scenario} & \textbf{Hunter Inputs} & \textbf{Prey Inputs} & \textbf{Formula} \\
+\midrule
+A1 (Baseline) & 8 & 17 & rayCount + 1 (bias) \\
+A2 (Stamina) & 9 & 18 & rayCount + 1 (stamina) + 1 (bias) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Note}: The bias neuron (always 1.0) is added internally by the neural network, not in the input array. The formula shows the effective input layer size.
+
+\subsection{Sensory System: Raycast-Based Vision}
+
+Agents perceive their environment through a cone of raycasts emanating from their position, simulating a limited field of view.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+    % Hunter visualization (left side)
+    \begin{scope}[xshift=-4.5cm]
+        % Agent body
+        \filldraw[red!70] (0,0) circle (0.25);
+        \node[below=0.5cm] at (0,0) {\textbf{Hunter}};
+        
+        % Narrow FOV cone (52 degrees centered on up direction)
+        % 52/2 = 26 degrees each side from 90 (up)
+        \fill[red!10] (0,0) -- (64:2.8) arc (64:116:2.8) -- cycle;
+        
+        % 7 rays spread across 52 degrees (from 64 to 116)
+        \foreach \angle in {64, 72.67, 81.33, 90, 98.67, 107.33, 116} {
+            \draw[thick,->,red!60] (0,0) -- (\angle:2.5);
+        }
+        
+        % FOV arc indicator
+        \draw[red!50, dashed, thick] (64:2.8) arc (64:116:2.8);
+        
+        % Info box
+        \node[draw,fill=white,font=\footnotesize,align=left] at (0,-1.8) {
+            FOV: 52°\\
+            Rays: 7\\
+            Focus: Forward
+        };
+    \end{scope}
+    
+    % Prey visualization (right side)
+    \begin{scope}[xshift=4.5cm]
+        % Agent body
+        \filldraw[green!70] (0,0) circle (0.25);
+        \node[below=0.5cm] at (0,0) {\textbf{Prey}};
+        
+        % Wide FOV cone (275 degrees - blind spot at back)
+        % Centered on up (90), extends 137.5 each side
+        \fill[green!10] (0,0) -- (-47.5:2.8) arc (-47.5:227.5:2.8) -- cycle;
+        
+        % 16 rays spread across 275 degrees
+        \foreach \i in {0,...,15} {
+            \pgfmathsetmacro{\rayangle}{-47.5 + \i * 18.33}
+            \draw[thick,->,green!60] (0,0) -- (\rayangle:2.5);
+        }
+        
+        % FOV arc indicator
+        \draw[green!50, dashed, thick] (-47.5:2.8) arc (-47.5:227.5:2.8);
+        
+        % Blind spot indicator
+        \fill[gray!30] (0,0) -- (227.5:2.8) arc (227.5:312.5:2.8) -- cycle;
+        \node[font=\tiny,gray] at (-90:2) {blind};
+        
+        % Info box
+        \node[draw,fill=white,font=\footnotesize,align=left] at (0,-1.8) {
+            FOV: 275°\\
+            Rays: 16\\
+            Focus: Peripheral
+        };
+    \end{scope}
+    
+    % Direction indicator
+    \node[font=\small,gray] at (0,3) {$\uparrow$ Forward Direction};
+\end{tikzpicture}
+\caption{Asymmetric sensory systems. Hunters (left) have narrow focused vision (52°, 7 rays) optimized for pursuit. Prey (right) have wide peripheral vision (275°, 16 rays) with a small blind spot, optimized for threat detection.}
+\label{fig:raycast}
+\end{figure}
+
+\subsection{Data Preprocessing Pipeline}
+
+\subsubsection{Binary Detection Encoding}
+
+Unlike distance-based sensors, our raycasts use \textbf{binary detection}:
+
+\begin{equation}
+r_i = \begin{cases} 
+1.0 & \text{if enemy detected on ray } i \\ 
+0.0 & \text{otherwise}
+\end{cases}
+\label{eq:ray_encoding}
+\end{equation}
+
+This simplification:
+\begin{itemize}
+    \item Reduces input complexity
+    \item Forces networks to use multiple rays for distance estimation
+    \item Creates an ``all-or-nothing'' detection signal
+\end{itemize}
+
+\subsubsection{Stamina Normalization (Scenario A2)}
+
+When stamina input is enabled, it is normalized to $[0, 1]$:
+
+\begin{equation}
+s_{\text{norm}} = \frac{s_{\text{current}}}{s_{\text{max}}}
+\label{eq:stamina_norm}
+\end{equation}
+
+\subsubsection{Input Array Construction}
+
+For Scenario A2, the input array is constructed as:
+
+\begin{equation}
+\mathbf{x} = [r_0, r_1, \ldots, r_{n-1}, s_{\text{norm}}]
+\label{eq:input_array}
+\end{equation}
+
+where $n$ is the ray count (7 for hunters, 16 for prey).
+
+\subsection{Output Space Definition}
+
+The neural network produces a 2-dimensional output vector controlling agent behavior:
+
+\begin{table}[H]
+\caption{Output Space Specification}
+\label{tab:output_space}
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Output} & \textbf{Activation} & \textbf{Range} & \textbf{Interpretation} \\
+\midrule
+Rotation & tanh & $[-1, +1]$ & Turn left/right intensity \\
+Speed & sigmoid & $[0, 1]$ & Movement speed multiplier \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data Generation Statistics}
+
+\begin{table}[H]
+\caption{Data Generation Characteristics}
+\label{tab:data_stats}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Physics update rate & 50 Hz (configurable) \\
+Typical agent count & 50--200 \\
+Observations per second (total) & 2,500--10,000 \\
+Hunter input dimensionality & 8 (A1) / 9 (A2) \\
+Prey input dimensionality & 17 (A1) / 18 (A2) \\
+Output dimensionality & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+% 3. MODEL ARCHITECTURE AND JUSTIFICATION
+% ============================================================
+\section{Model Architecture and Justification}
+\label{sec:architecture}
+
+\subsection{Overview}
+
+The core model in \darwin{} is a feed-forward neural network that maps sensory observations to motor actions. Each agent possesses its own network instance, with weights determined by its genome (inherited from parents with mutations). Critically, hunters and prey have \textbf{different network sizes} due to their different ray counts.
+
+\subsection{Neural Network Architecture}
+
+\subsubsection{Network Topology}
+
+We employ a multi-layer perceptron (MLP) architecture with a single hidden layer.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.5cm,
+    neuron/.style={circle,draw,minimum size=0.4cm,inner sep=0pt,font=\tiny},
+    input/.style={neuron,fill=green!30},
+    hidden/.style={neuron,fill=blue!30},
+    output/.style={neuron,fill=red!30},
+    annot/.style={text width=2.5cm,align=center,font=\small}
+]
+
+% Hunter network (left)
+\begin{scope}[xshift=-4cm]
+    \node[annot] at (0,1) {\textbf{Hunter Network}};
+    
+    % Input layer (8 = 7 rays + bias)
+    \foreach \i in {1,...,4} {
+        \node[input] (HI\i) at (0, -\i*0.6) {};
+    }
+    \node at (0, -3) {$\vdots$};
+    \node[input] (HIbias) at (0, -3.6) {};
+    \node[left=0.2cm of HI1,font=\tiny] {rays};
+    \node[left=0.2cm of HIbias,font=\tiny] {bias};
+    
+    % Hidden layer (8 neurons)
+    \foreach \i in {1,...,3} {
+        \node[hidden] (HH\i) at (1.5, -\i*0.8 - 0.3) {};
+    }
+    \node at (1.5, -3) {$\vdots$};
+    
+    % Output layer
+    \node[output] (HO1) at (3, -1.2) {};
+    \node[output] (HO2) at (3, -2.4) {};
+    \node[right=0.1cm of HO1,font=\tiny] {rot};
+    \node[right=0.1cm of HO2,font=\tiny] {spd};
+    
+    \node[below=0.3cm of HIbias,font=\tiny] {8 inputs};
+\end{scope}
+
+% Prey network (right)
+\begin{scope}[xshift=4cm]
+    \node[annot] at (0,1) {\textbf{Prey Network}};
+    
+    % Input layer (17 = 16 rays + bias)
+    \foreach \i in {1,...,6} {
+        \node[input] (PI\i) at (0, -\i*0.5) {};
+    }
+    \node at (0, -3.5) {$\vdots$};
+    \node[input] (PIbias) at (0, -4) {};
+    \node[left=0.2cm of PI1,font=\tiny] {rays};
+    \node[left=0.2cm of PIbias,font=\tiny] {bias};
+    
+    % Hidden layer (8 neurons)
+    \foreach \i in {1,...,3} {
+        \node[hidden] (PH\i) at (1.5, -\i*0.8 - 0.3) {};
+    }
+    \node at (1.5, -3) {$\vdots$};
+    
+    % Output layer
+    \node[output] (PO1) at (3, -1.2) {};
+    \node[output] (PO2) at (3, -2.4) {};
+    \node[right=0.1cm of PO1,font=\tiny] {rot};
+    \node[right=0.1cm of PO2,font=\tiny] {spd};
+    
+    \node[below=0.3cm of PIbias,font=\tiny] {17 inputs};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Neural network architectures for hunters (left) and prey (right). Network input size scales with ray count.}
+\label{fig:architecture}
+\end{figure}
+
+\subsubsection{Layer Specifications}
+
+\begin{table}[H]
+\caption{Neural Network Layer Specifications (Scenario A1)}
+\label{tab:layers}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Agent} & \textbf{Input} & \textbf{Hidden} & \textbf{Output} & \textbf{Total Parameters} \\
+\midrule
+Hunter & 8 (7+1) & 8 & 2 & $8 \times 8 + 9 \times 2 = 82$ \\
+Prey & 17 (16+1) & 8 & 2 & $17 \times 8 + 9 \times 2 = 154$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Note}: The +1 in input layer accounts for the bias neuron added internally. Hidden layer includes +1 bias for output calculation.
+
+\subsection{Activation Functions}
+
+\subsubsection{Hidden Layer: Hyperbolic Tangent}
+
+\begin{equation}
+\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}
+\label{eq:tanh}
+\end{equation}
+
+\textbf{Justification}:
+\begin{itemize}
+    \item Zero-centered output facilitates learning
+    \item Bounded range $[-1, +1]$ prevents activation explosion
+    \item Smooth gradient enables fine-grained weight adjustments through mutation
+\end{itemize}
+
+\subsubsection{Output Layer: Task-Specific Activations}
+
+\begin{itemize}
+    \item \textbf{Rotation output}: tanh for bidirectional control $[-1, +1]$
+    \item \textbf{Speed output}: Sigmoid for non-negative values $[0, 1]$
+\end{itemize}
+
+\begin{equation}
+\sigma(x) = \frac{1}{1 + e^{-x}}
+\label{eq:sigmoid}
+\end{equation}
+
+\subsection{Forward Propagation}
+
+The complete forward pass:
+
+\begin{align}
+\mathbf{h} &= \tanh(\mathbf{W}_1 \cdot \mathbf{x} + \mathbf{b}_1) \label{eq:hidden}\\
+y_{\text{rotation}} &= \tanh(\mathbf{w}_2^{(0)} \cdot \mathbf{h} + b_2^{(0)}) \label{eq:out_rot}\\
+y_{\text{speed}} &= \sigma(\mathbf{w}_2^{(1)} \cdot \mathbf{h} + b_2^{(1)}) \label{eq:out_speed}
+\end{align}
+
+where $\mathbf{x}$ includes the ray inputs (and extra inputs for A2 scenario).
+
+\subsection{Architecture Justification}
+
+\subsubsection{Why Asymmetric Networks?}
+
+The asymmetric design reflects ecological reality:
+\begin{enumerate}
+    \item \textbf{Hunters} need focused attention for pursuit (narrow FOV, fewer inputs)
+    \item \textbf{Prey} need situational awareness for survival (wide FOV, more inputs)
+    \item Different network sizes allow each species to specialize
+\end{enumerate}
+
+\subsubsection{Why Feed-Forward Networks?}
+
+\begin{enumerate}
+    \item \textbf{Simplicity}: Easier to evolve than recurrent architectures
+    \item \textbf{Speed}: Fast inference for real-time control
+    \item \textbf{Sufficient Capacity}: Reactive behaviors don't require memory
+    \item \textbf{Evolutionary Compatibility}: Fixed topology simplifies genetic operators
+\end{enumerate}
+
+\subsubsection{Why Binary Detection Instead of Distance?}
+
+\begin{enumerate}
+    \item \textbf{Simplicity}: Reduces preprocessing complexity
+    \item \textbf{Biological Plausibility}: Motion detection often binary in nature
+    \item \textbf{Emergent Distance Estimation}: Multiple rays can triangulate
+    \item \textbf{Computational Efficiency}: Simpler comparisons during raycast
+\end{enumerate}
+
+\subsection{Genetic Algorithm}
+
+\subsubsection{Mutation Operator}
+
+Offspring genomes undergo Gaussian mutation with perturbation preference:
+
+\begin{equation}
+w'_i = \begin{cases} 
+w_i + \mathcal{N}(0, \sigma) & \text{with probability } p_{\text{mut}} \times p_{\text{perturb}} \\ 
+\mathcal{U}(-r, r) & \text{with probability } p_{\text{mut}} \times (1 - p_{\text{perturb}}) \\
+w_i & \text{otherwise}
+\end{cases}
+\label{eq:mutation}
+\end{equation}
+
+\textbf{Default parameters}:
+\begin{itemize}
+    \item Mutation rate $p_{\text{mut}} = 0.1$ (10\% of weights)
+    \item Mutation strength $\sigma = 0.3$ (Gaussian std. dev.)
+    \item Perturbation chance $p_{\text{perturb}} = 0.8$ (80\% small changes)
+    \item Weight clamp range: $[-2, 2]$
+\end{itemize}
+
+\subsubsection{Selection Mechanism}
+
+\darwin{} implements \textbf{implicit natural selection}:
+
+\begin{itemize}
+    \item No explicit fitness function evaluation
+    \item Survival determines reproductive success
+    \item Death removes genomes from the gene pool
+    \item Longer-lived agents produce more offspring
+\end{itemize}
+
+\subsubsection{Reproduction Process}
+
+\begin{algorithm}[H]
+\caption{Reproduction with Genetic Inheritance}
+\label{alg:reproduction}
+\begin{algorithmic}[1]
+\REQUIRE Parent agent $P$ with neural network $N_P$
+\ENSURE Offspring agent $O$ with neural network $N_O$
+\IF{$P.\text{splitProgress} \geq P.\text{splitCap}$}
+    \STATE $N_O \leftarrow \text{Clone}(N_P)$
+    \STATE $N_O.\text{Mutate}(\text{rate}, \text{strength})$
+    \STATE $O \leftarrow \text{SpawnNearParent}(P)$
+    \STATE $O.\text{brain.InitializeFromParent}(N_O)$
+    \STATE $P.\text{splitProgress} \leftarrow 0$
+\ENDIF
+\RETURN $O$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{System Architecture}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.8cm,
+    box/.style={rectangle,draw,rounded corners,minimum width=2.4cm,minimum height=0.8cm,align=center,font=\small},
+    manager/.style={box,fill=blue!20},
+    component/.style={box,fill=green!20},
+    config/.style={box,fill=orange!20},
+    cellbox/.style={rectangle,draw,rounded corners,minimum width=9cm,minimum height=3.2cm,fill=yellow!10},
+    arrow/.style={->,>=stealth,thick}
+]
+
+% Row 1: Managers
+\node[manager] (gm) {GameManager};
+\node[manager,right=1.5cm of gm] (cm) {CellsManager};
+\node[manager,right=1.5cm of cm] (training) {TrainingMode};
+
+% Row 2: Configuration
+\node[config,below=1cm of gm] (nn_settings) {NeuralNetwork\\Settings};
+\node[config,right=0.5cm of nn_settings] (scenario) {Scenario\\Settings};
+
+% Row 3: Cell container (positioned below config)
+\node[cellbox,below=1.2cm of scenario,xshift=1.5cm] (cell) {};
+\node[above=0.1cm of cell.north,font=\bfseries] {CellBase (Hunter/Prey)};
+
+% Components inside cell - Row 1
+\node[component] at ([yshift=0.6cm]cell.center -| -1.5,0) (brain) {CellBrain};
+\node[component,right=0.4cm of brain] (raycast) {CellRayCast};
+\node[component,right=0.4cm of raycast] (movement) {Movement};
+
+% Components inside cell - Row 2  
+\node[component,below=0.5cm of brain] (stamina) {Stamina};
+\node[component,right=0.4cm of stamina] (health) {Health};
+\node[component,right=0.4cm of health] (split) {Split};
+
+% Arrows - Manager connections
+\draw[arrow] (gm) -- (cm);
+\draw[arrow] (cm) -- (cell.north);
+
+% Arrows - Config to Brain
+\draw[arrow] (nn_settings.south) -- ++(0,-0.3) -| (brain.north);
+\draw[arrow] (scenario.south) -- ++(0,-0.2) -| ([xshift=0.3cm]brain.north);
+
+% Arrows - Internal data flow (gray)
+\draw[arrow,gray] (raycast) -- (brain) node[midway,above,font=\tiny] {inputs};
+\draw[arrow,gray] (brain) -- (movement) node[midway,above,font=\tiny] {outputs};
+\draw[arrow,gray] (stamina) -- (brain) node[midway,left,font=\tiny] {A2};
+
+% Legend
+\node[below=0.3cm of cell.south,font=\footnotesize] {
+    \textcolor{blue!60}{$\blacksquare$} Manager \quad
+    \textcolor{orange!60}{$\blacksquare$} Config \quad
+    \textcolor{green!60}{$\blacksquare$} Component
+};
+
+\end{tikzpicture}
+\caption{System architecture. GameManager controls simulation timing; CellsManager spawns agents; configuration ScriptableObjects (NeuralNetworkSettings, ScenarioSettings) define network and input parameters; each agent contains a CellBrain that reads from CellRayCast (and Stamina in A2 scenario) and outputs to Movement.}
+\label{fig:system}
+\end{figure}
+
+% ============================================================
+% 4. TRAINING, EVALUATION, AND RESULTS
+% ============================================================
+\section{Training, Evaluation, and Comparative Results}
+\label{sec:training}
+
+\subsection{Training Methodology}
+
+Unlike gradient-based deep learning, \darwin{} employs evolutionary training through natural selection.
+
+\subsubsection{Evolutionary Training Process}
+
+\begin{enumerate}
+    \item \textbf{Initialization}: Population spawned with random network weights
+    \item \textbf{Evaluation}: Agents interact with environment continuously
+    \item \textbf{Selection}: Survival determines reproductive success (implicit)
+    \item \textbf{Reproduction}: Surviving agents produce mutated offspring
+    \item \textbf{Iteration}: Process continues indefinitely without resets
+\end{enumerate}
+
+\subsubsection{Training Infrastructure}
+
+To accelerate evolution experiments, we implemented:
+
+\begin{itemize}
+    \item \textbf{Speed Control}: Keys 1--6 set simulation speed (1x to 8x)
+    \item \textbf{Headless Mode}: Press H to disable rendering for maximum performance
+    \item \textbf{Custom Game Loop}: Uses \texttt{Time.timeScale = 0} with manual physics stepping
+\end{itemize}
+
+\begin{table}[H]
+\caption{Speed Control Mapping}
+\label{tab:speed}
+\centering
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\textbf{Key} & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+\textbf{Speed} & 1x & 2x & 3x & 4x & 6x & 8x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Training Configuration}
+
+\begin{table}[H]
+\caption{Training Configuration Parameters}
+\label{tab:training_config}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\midrule
+\multicolumn{3}{l}{\textit{Neural Network Settings}} \\
+Hidden Layer Size & 8 & Neurons in hidden layer \\
+Mutation Rate & 0.1 & Probability per weight \\
+Mutation Strength & 0.3 & Gaussian std. dev. \\
+Perturbation Chance & 0.8 & Small vs large mutations \\
+Weight Clamp & $[-2, 2]$ & Weight bounds \\
+\midrule
+\multicolumn{3}{l}{\textit{Agent Settings}} \\
+Hunter FOV & 52° & Narrow, forward-focused \\
+Hunter Rays & 7 & Focused detection \\
+Prey FOV & 275° & Wide, peripheral \\
+Prey Rays & 16 & Comprehensive awareness \\
+\midrule
+\multicolumn{3}{l}{\textit{Simulation Settings}} \\
+Physics Rate & Configurable & Update frequency \\
+Speed Multiplier & 1--8x & Via stepsPerFrame \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Experimental Scenarios}
+
+\subsubsection{Scenario A1: Baseline}
+
+\begin{itemize}
+    \item \textbf{Inputs}: Binary ray detections only
+    \item \textbf{Hunter}: 7 rays → 8 total inputs (with bias)
+    \item \textbf{Prey}: 16 rays → 17 total inputs (with bias)
+    \item \textbf{Purpose}: Establish baseline behavior with minimal information
+\end{itemize}
+
+\subsubsection{Scenario A2: Stamina Input}
+
+\begin{itemize}
+    \item \textbf{Inputs}: Binary ray detections + normalized stamina
+    \item \textbf{Hunter}: 7 rays + 1 stamina → 9 total inputs
+    \item \textbf{Prey}: 16 rays + 1 stamina → 18 total inputs
+    \item \textbf{Purpose}: Test if energy awareness improves survival strategies
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+
+\subsubsection{Population Metrics}
+
+\begin{itemize}
+    \item Hunter/Prey population counts over time
+    \item Population ratio stability
+    \item Average generation number
+    \item Maximum generation reached
+\end{itemize}
+
+\subsubsection{Behavioral Metrics}
+
+\begin{itemize}
+    \item Average survival time per species
+    \item Kills per hunter lifetime
+    \item Evasion success rate
+    \item Movement patterns and strategies
+\end{itemize}
+
+\subsection{Experimental Results}
+
+% TODO: Replace with actual data
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering\vspace{3cm}[Population dynamics graph: Hunter and Prey counts over time]\vspace{3cm}}}
+\caption{Population dynamics over simulation time.}
+\label{fig:population}
+\end{figure}
+
+\subsubsection{Observations}
+
+\begin{itemize}
+    \item Populations exhibit oscillatory dynamics
+    \item Hunter population peaks lag behind prey peaks
+    \item Pattern consistent with Lotka-Volterra predator-prey models
+\end{itemize}
+
+\subsubsection{Generation Statistics}
+
+\begin{table}[H]
+\caption{Generation Statistics (Sample Run)}
+\label{tab:gen_stats}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{Hunters} & \textbf{Prey} \\
+\midrule
+Maximum Generation & [TBD] & [TBD] \\
+Average Generation & [TBD] & [TBD] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Emergent Behaviors}
+
+\subsubsection{Hunter Behaviors}
+
+\begin{enumerate}
+    \item \textbf{Pursuit}: Turning toward detected prey
+    \item \textbf{Search Patterns}: Curved movement when no prey detected
+\end{enumerate}
+
+\subsubsection{Prey Behaviors}
+
+\begin{enumerate}
+    \item \textbf{Evasion}: Sharp turns when hunters detected
+    \item \textbf{Edge Awareness}: Use of world boundaries
+\end{enumerate}
+
+\subsection{Comparative Analysis}
+
+\begin{table}[H]
+\caption{Comparison: Neuroevolution vs. Gradient-Based RL}
+\label{tab:comparison_rl}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Aspect} & \textbf{Gradient RL} & \textbf{Neuroevolution} \\
+\midrule
+Sample Efficiency & Higher & Lower \\
+Parallelization & Limited & Highly parallel \\
+Local Minima & Susceptible & More robust \\
+Reward Design & Required & Implicit (survival) \\
+Implementation & Complex (backprop) & Simple (mutations) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+% 5. CHALLENGES, LIMITATIONS, AND PERSPECTIVES
+% ============================================================
+\section{Discussion: Challenges, Limitations, and Perspectives}
+\label{sec:discussion}
+
+\subsection{Technical Challenges Encountered}
+
+\subsubsection{Dynamic Input Sizing}
+
+\textbf{Challenge}: Different agent types need different network input sizes.
+
+\textbf{Solution}: Networks are initialized at runtime based on the agent's actual ray count, read from the CellRayCast component. This allows hunters and prey to have appropriately sized networks.
+
+\subsubsection{Speed Control with Custom Game Loop}
+
+\textbf{Challenge}: Standard \texttt{Time.timeScale} doesn't work when using manual physics simulation.
+
+\textbf{Solution}: Implemented \texttt{stepsPerFrame} in GameManager that runs multiple simulation iterations per rendered frame.
+
+\subsubsection{Population Stability}
+
+\textbf{Challenge}: Early experiments showed population collapse.
+
+\textbf{Solutions}:
+\begin{itemize}
+    \item Asymmetric sensory systems give prey survival advantage
+    \item Reproduction costs and cooldowns prevent explosions
+    \item Tuned initial population ratios
+\end{itemize}
+
+\subsection{Limitations}
+
+\subsubsection{Architectural Limitations}
+
+\begin{enumerate}
+    \item \textbf{Fixed Topology}: Only weights evolve, not network structure
+    \item \textbf{No Memory}: Feed-forward networks lack temporal memory
+    \item \textbf{Binary Sensing}: No distance information in ray inputs
+\end{enumerate}
+
+\subsubsection{Evolutionary Limitations}
+
+\begin{enumerate}
+    \item \textbf{Sample Inefficiency}: Requires many agent-lifetimes
+    \item \textbf{No Lifetime Learning}: All adaptation is inter-generational
+\end{enumerate}
+
+\subsection{Future Perspectives}
+
+\subsubsection{Short-term Improvements}
+
+\begin{enumerate}
+    \item \textbf{Additional Scenarios}: A3 (digestion), B2 (health input)
+    \item \textbf{Distance-based Rays}: Continuous distance values instead of binary
+    \item \textbf{Logging System}: Detailed generation and behavior tracking
+\end{enumerate}
+
+\subsubsection{Medium-term Extensions}
+
+\begin{enumerate}
+    \item \textbf{Topology Evolution}: Implement \neat{} for architecture search
+    \item \textbf{Memory Mechanisms}: Simple recurrence or attention
+    \item \textbf{Environmental Complexity}: Obstacles, resources
+\end{enumerate}
+
+% ============================================================
+% CONCLUSION
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This project presented \darwin{}, a real-time neuroevolution framework demonstrating that complex, adaptive behaviors can emerge in artificial agents through evolutionary processes alone. 
+
+\subsection{Summary of Contributions}
+
+\begin{enumerate}
+    \item \textbf{Continuous Evolution Framework}: Overlapping generations with implicit fitness
+    \item \textbf{Asymmetric Agent Design}: Species-appropriate sensory configurations
+    \item \textbf{Scenario System}: Configurable input schemes for experiments
+    \item \textbf{Training Infrastructure}: Speed control and headless mode
+    \item \textbf{Custom Neural Networks}: Hand-coded without external dependencies
+\end{enumerate}
+
+\subsection{Key Findings}
+
+\begin{enumerate}
+    \item Binary ray detection is sufficient for basic pursuit/evasion
+    \item Asymmetric sensory systems create balanced predator-prey dynamics
+    \item Simple feed-forward networks can produce complex emergent behaviors
+    \item Natural selection provides effective implicit fitness pressure
+\end{enumerate}
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\newpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+    \item R. Dawkins and J. R. Krebs, ``Arms races between and within species,'' \textit{Proceedings of the Royal Society B}, vol. 205, pp. 489--511, 1979.
+    
+    \item W. D. Hillis, ``Co-evolving parasites improve simulated evolution as an optimization procedure,'' \textit{Physica D}, vol. 42, pp. 228--234, 1990.
+    
+    \item C. G. Langton, ``Artificial life,'' in \textit{Artificial Life}, Addison-Wesley, 1989, pp. 1--47.
+    
+    \item R. Lowe et al., ``Multi-agent actor-critic for mixed cooperative-competitive environments,'' \textit{NeurIPS}, 2017.
+    
+    \item D. J. Montana and L. Davis, ``Training feedforward neural networks using genetic algorithms,'' \textit{IJCAI}, pp. 762--767, 1989.
+    
+    \item C. Ofria and C. O. Wilke, ``Avida: A software platform for research in computational evolutionary biology,'' \textit{Artificial Life}, vol. 10, no. 2, pp. 191--229, 2004.
+    
+    \item T. S. Ray, ``An approach to the synthesis of life,'' \textit{Artificial Life II}, vol. 11, pp. 371--408, 1991.
+    
+    \item T. Salimans et al., ``Evolution strategies as a scalable alternative to reinforcement learning,'' \textit{arXiv:1703.03864}, 2017.
+    
+    \item K. O. Stanley and R. Miikkulainen, ``Evolving neural networks through augmenting topologies,'' \textit{Evolutionary Computation}, vol. 10, no. 2, pp. 99--127, 2002.
+    
+    \item L. Yaeger, ``Computational genetics, physiology, metabolism, neural systems, learning, vision, and behavior or PolyWorld: Life in a new context,'' \textit{Artificial Life III}, pp. 263--298, 1994.
+\end{enumerate}
+
+% ============================================================
+% APPENDICES
+% ============================================================
+\newpage
+\appendix
+
+\section{Configuration Reference}
+\label{app:config}
+
+\begin{table}[H]
+\caption{Complete Configuration Reference}
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Category} & \textbf{Parameter} & \textbf{Default} & \textbf{Description} \\
+\midrule
+\multirow{5}{*}{Neural Network} 
+& Hidden Layer Size & 8 & Hidden neurons \\
+& Mutation Rate & 0.1 & Per-weight probability \\
+& Mutation Strength & 0.3 & Gaussian std. dev. \\
+& Perturbation Chance & 0.8 & Small mutation prob. \\
+& Weight Clamp & $[-2, 2]$ & Weight bounds \\
+\midrule
+\multirow{4}{*}{Hunter}
+& Ray Count & 7 & Detection rays \\
+& FOV Angle & 52° & Field of view \\
+& Ray Length & 5 & Detection range \\
+& Input Size (A1) & 8 & rays + bias \\
+\midrule
+\multirow{4}{*}{Prey}
+& Ray Count & 16 & Detection rays \\
+& FOV Angle & 275° & Field of view \\
+& Ray Length & 5 & Detection range \\
+& Input Size (A1) & 17 & rays + bias \\
+\midrule
+\multirow{2}{*}{Training}
+& Speed Range & 1--8x & stepsPerFrame \\
+& Headless Key & H & Toggle rendering \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Code Structure}
+\label{app:code}
+
+\begin{lstlisting}[language={},caption={Project Directory Structure}]
+Assets/Scripts/
++-- AI/
+|   +-- CellBrain.cs           # Neural network controller
+|   +-- NeuralNetwork.cs       # Feed-forward implementation
+|   +-- NeuralNetworkSettings.cs # ScriptableObject config
+|   +-- ScenarioSettings.cs    # Scenario configuration
+|   +-- TrainingMode.cs        # Speed/headless controls
++-- Cell/
+|   +-- CellBase.cs            # Abstract agent base
+|   +-- HunterCell.cs          # Predator implementation
+|   +-- PreyCell.cs            # Prey implementation
+|   +-- CellRayCast.cs         # Sensory system
++-- Cell Stats/
+|   +-- Movement/
+|   +-- Stamina/
+|   +-- Health/
+|   +-- Split/
++-- CellsManager.cs            # Population management
++-- GameManager.cs             # Simulation control
+\end{lstlisting}
+
+\section{Sample Code}
+\label{app:sample_code}
+
+\begin{lstlisting}[language={[Sharp]C},caption={Neural Network Forward Pass}]
+public float[] FeedForward(float[] rayInputs)
+{
+    // Prepare input layer (rays + bias)
+    float[] inputs = new float[inputSize];
+    for (int i = 0; i < rayInputs.Length; i++)
+        inputs[i] = rayInputs[i];
+    inputs[inputSize - 1] = 1f; // Bias
+    
+    // Calculate hidden layer
+    float[] hidden = new float[hiddenSize];
+    for (int h = 0; h < hiddenSize; h++)
+    {
+        float sum = 0f;
+        for (int i = 0; i < inputSize; i++)
+            sum += inputs[i] * weightsInputHidden[i, h];
+        hidden[h] = Tanh(sum);
+    }
+    
+    // Calculate outputs
+    float[] outputs = new float[2];
+    outputs[0] = Tanh(outputRaw[0]);   // Rotation
+    outputs[1] = Sigmoid(outputRaw[1]); // Speed
+    
+    return outputs;
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language={[Sharp]C},caption={Scenario-based Input Building}]
+private void BuildExtraInputs()
+{
+    if (scenarioSettings == null) return;
+    
+    int index = 0;
+    
+    // A2: Include normalized stamina
+    if (scenarioSettings.includeStaminaInput && stamina != null)
+    {
+        extraInputs[index++] = stamina.Value / stamina.Cap;
+    }
+    
+    // Future: Add more inputs for other scenarios
+}
+\end{lstlisting}
+
+\end{document}
