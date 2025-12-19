@@ -24,6 +24,7 @@ public class ReplayPlayer : MonoBehaviour
     public bool autoPlayOnStart = false;
 
     private float _deltaTime;
+    private int _stepsPerFrame = 1;
     private BinaryReader _reader;
     private FileStream _fileStream;
     private bool _isPlaying = false;
@@ -32,7 +33,8 @@ public class ReplayPlayer : MonoBehaviour
     private readonly Dictionary<int, GameObject> _idToVisual = new Dictionary<int, GameObject>(1024);
     private readonly HashSet<int> _aliveThisFrame = new HashSet<int>();
 
-    private const string FileMagic = "CELL_REPLAY_V2";
+    private const string FileMagicV2 = "CELL_REPLAY_V2";
+    private const string FileMagicV3 = "CELL_REPLAY_V3";
 
     private void Start()
     {
@@ -68,7 +70,7 @@ public class ReplayPlayer : MonoBehaviour
 
             // Read and validate header
             string magic = _reader.ReadString();
-            if (magic != FileMagic)
+            if (magic != FileMagicV3 && magic != FileMagicV2)
             {
                 Debug.LogError($"[ReplayPlayer] Invalid replay file magic: {magic}");
                 StopReplayInternal();
@@ -76,6 +78,19 @@ public class ReplayPlayer : MonoBehaviour
             }
 
             _deltaTime = _reader.ReadSingle();
+            
+            // V3 format includes stepsPerFrame, V2 defaults to 1
+            if (magic == FileMagicV3)
+            {
+                _stepsPerFrame = _reader.ReadInt32();
+                Debug.Log($"[ReplayPlayer] Replay recorded at {_stepsPerFrame}x speed");
+            }
+            else
+            {
+                _stepsPerFrame = 1;
+                Debug.Log("[ReplayPlayer] V2 replay format, assuming 1x speed");
+            }
+            
             _isPlaying = true;
 
             StartCoroutine(PlayCoroutine());
@@ -153,10 +168,13 @@ public class ReplayPlayer : MonoBehaviour
                 }
             }
 
-            // Wait for the same simulation delta time in real time
-            if (_deltaTime > 0f)
+            // Wait adjusted for recording speed
+            // If recorded at Nx speed, each frame represents N simulation steps
+            // So we wait deltaTime * stepsPerFrame to match real simulation time
+            float waitTime = _deltaTime * _stepsPerFrame;
+            if (waitTime > 0f)
             {
-                yield return new WaitForSecondsRealtime(_deltaTime);
+                yield return new WaitForSecondsRealtime(waitTime);
             }
             else
             {

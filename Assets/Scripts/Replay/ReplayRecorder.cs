@@ -33,7 +33,7 @@ public class ReplayRecorder : MonoBehaviour
     private int _currentFrameIndex = 0;
     private bool _isRecording = false;
 
-    private const string FileMagic = "CELL_REPLAY_V2"; // simple version tag
+    private const string FileMagic = "CELL_REPLAY_V3"; // v3 adds stepsPerFrame
 
     private void Awake()
     {
@@ -91,9 +91,13 @@ public class ReplayRecorder : MonoBehaviour
             _fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.Read);
             _writer = new BinaryWriter(_fileStream);
 
-            // Write simple header: magic + simulation delta time
+            // Write header: magic + simulation delta time + steps per frame
             _writer.Write(FileMagic);
             _writer.Write(GameManager.DeltaTime);
+            
+            // Write current speed multiplier (stepsPerFrame) so replay can adjust timing
+            int stepsPerFrame = GameManager.Instance != null ? GameManager.Instance.GetStepsPerFrame() : 1;
+            _writer.Write(stepsPerFrame);
 
             _isRecording = true;
             CurrentFilePath = filePath;

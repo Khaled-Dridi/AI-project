@@ -8,10 +8,14 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
     public UnityAction OnUpdate;
     public UnityAction OnFixedUpdate;
-    [SerializeField, Min(0)] private int fixedUpdateRate;
+    [SerializeField, Min(1)] private int fixedUpdateRate = 1;
     [SerializeField] private float deltaTime = 1f / 60f;
     public static float DeltaTime => Instance.deltaTime;
     private int _fixedUpdateCounter = 0;
+
+    [Header("Speed Control")]
+    [Tooltip("Number of simulation steps per frame. Higher = faster but heavier CPU load.")]
+    [SerializeField, Min(1)] private int stepsPerFrame = 1;
 
     [Header("Scene Navigation")]
     [Tooltip("Name of the main menu scene")]
@@ -66,17 +70,42 @@ public class GameManager : MonoBehaviour
     {
         while (_isRunning)
         {
-            OnUpdate?.Invoke();
-            // After all entities updated, record frames for replay and stats (if enabled)
+            // Run multiple simulation steps per frame for speed control
+            for (int step = 0; step < stepsPerFrame; step++)
+            {
+                OnUpdate?.Invoke();
+                
+                _fixedUpdateCounter = (_fixedUpdateCounter + 1) % fixedUpdateRate;
+                if (_fixedUpdateCounter == 0)
+                {
+                    OnFixedUpdate?.Invoke();
+                    Physics2D.Simulate(Time.fixedDeltaTime);
+                }
+            }
+            
+            // Record once per frame (after all steps), not per step
             ReplayRecorder.Instance?.RecordFrame();
             SimulationStatsRecorder.Instance?.RecordFrame();
-            _fixedUpdateCounter = (_fixedUpdateCounter + 1) % fixedUpdateRate;
-            if (_fixedUpdateCounter == 0)
-            {
-                OnFixedUpdate?.Invoke();
-                Physics2D.Simulate(Time.fixedDeltaTime);
-            }
+            
             yield return null;
         }
+    }
+
+    /// <summary>
+    /// Set the number of simulation steps per frame.
+    /// Called by TrainingMode for speed control.
+    /// </summary>
+    public void SetStepsPerFrame(int steps)
+    {
+        stepsPerFrame = Mathf.Max(1, steps);
+        Debug.Log($"[GameManager] Steps per frame set to: {stepsPerFrame}");
+    }
+
+    /// <summary>
+    /// Get the current steps per frame setting.
+    /// </summary>
+    public int GetStepsPerFrame()
+    {
+        return stepsPerFrame;
     }
 }

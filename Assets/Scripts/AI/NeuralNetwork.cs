@@ -5,12 +5,16 @@ using UnityEngine;
 /// A simple feedforward neural network for agent control.
 ///
 /// Architecture:
-/// - Input Layer:  [rayCount + 1 bias] neurons
+/// - Input Layer:  [rayCount + extraInputs + 1 bias] neurons
 /// - Hidden Layer: [hiddenSize] neurons with Tanh activation
 /// - Output Layer: [2] neurons (rotation: Tanh [-1,1], speed: Tanh [-1,1])
 ///
 /// Speed output: -1 = full backward, 0 = stop, +1 = full forward
 /// Actual velocity = base speed × neural output (capped by base speed)
+///
+/// Extra inputs allow scenario-specific data:
+/// - A1 Baseline: 0 extra inputs
+/// - A2 Stamina:  1 extra input (normalized stamina level)
 ///
 /// This network does NOT use backpropagation. Learning occurs through
 /// evolutionary mutation when agents reproduce.
@@ -52,9 +56,10 @@ public class NeuralNetwork
     /// </summary>
     /// <param name="settings">Configuration settings for the network</param>
     /// <param name="rayCount">Actual ray count from the cell's CellRayCast component</param>
-    public NeuralNetwork(NeuralNetworkSettings settings, int rayCount)
+    /// <param name="extraInputs">Number of additional inputs (scenario-dependent, e.g., stamina)</param>
+    public NeuralNetwork(NeuralNetworkSettings settings, int rayCount, int extraInputs = 0)
     {
-        inputSize = rayCount + 1; // rays + bias
+        inputSize = rayCount + extraInputs + 1; // rays + extras + bias
         hiddenSize = settings.HiddenSize;
         outputSize = settings.OutputSize;
 

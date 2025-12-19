@@ -9,6 +9,14 @@ public class CellRayCast : MonoBehaviour, IEntity
     public int rayCount = 10;                        // number of rays within the cone
     public float rayLength = 5f;                     // how far rays go
     public LayerMask enemyLayer;
+    
+    [Header("Social Awareness (A3 Scenario)")]
+    [Tooltip("Layer for detecting allies (same species). Used in A3 scenario.")]
+    public LayerMask allyLayer;
+    
+    // Current ray encoding mode (set by CellBrain based on scenario)
+    private bool useSocialEncoding = false;
+    
     private UnityEvent<GameObject> OnCellAttack = new UnityEvent<GameObject>();
     Dictionary<Collider2D, int> hitCounts = new Dictionary<Collider2D, int>();
     private Vector2[] rayDirections;
@@ -32,6 +40,15 @@ public class CellRayCast : MonoBehaviour, IEntity
     public void InitializeRayCast(UnityEvent<GameObject> OnCellAttackEvent)
     {
         OnCellAttack = OnCellAttackEvent;
+    }
+
+    /// <summary>
+    /// Enable social encoding mode for A3 scenario.
+    /// When enabled, rays return: -1 = ally, 0 = nothing, 1 = enemy
+    /// </summary>
+    public void SetSocialEncoding(bool enabled)
+    {
+        useSocialEncoding = enabled;
     }
 
     public void OnUpdate()
@@ -109,25 +126,40 @@ public class CellRayCast : MonoBehaviour, IEntity
         // Clear previous frame's hit counts
         hitCounts.Clear();
 
+        // Combine layers for A3 social encoding (detect both enemies and allies)
+        LayerMask detectLayers = useSocialEncoding ? (enemyLayer | allyLayer) : enemyLayer;
+
         for (int i = 0; i < rayCount; i++)
         {
             Vector2 worldDirection = transform.TransformDirection(rayDirections[i]);
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, worldDirection, rayLength, enemyLayer);
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, worldDirection, rayLength, detectLayers);
 
             if (hit.collider != null)
             {
-                Debug.DrawLine(transform.position, hit.point, Color.red);
-                
-                // Neural input: 1.0 = enemy detected
-                neuralInputs[i] = 1f;
-                
-                if (hitCounts.ContainsKey(hit.collider))
+                // Determine if hit is enemy or ally
+                bool isEnemy = ((1 << hit.collider.gameObject.layer) & enemyLayer.value) != 0;
+                bool isAlly = ((1 << hit.collider.gameObject.layer) & allyLayer.value) != 0;
+
+                if (isEnemy)
                 {
-                    hitCounts[hit.collider]++;
+                    Debug.DrawLine(transform.position, hit.point, Color.red);
+                    neuralInputs[i] = 1f;  // Enemy = 1
+                    
+                    // Track enemy hits for attack system
+                    if (hitCounts.ContainsKey(hit.collider))
+                        hitCounts[hit.collider]++;
+                    else
+                        hitCounts[hit.collider] = 1;
+                }
+                else if (isAlly && useSocialEncoding)
+                {
+                    Debug.DrawLine(transform.position, hit.point, Color.cyan);
+                    neuralInputs[i] = -1f;  // Ally = -1 (only in A3)
                 }
                 else
                 {
-                    hitCounts[hit.collider] = 1;
+                    Debug.DrawRay(transform.position, worldDirection * rayLength, Color.green);
+                    neuralInputs[i] = 0f;
                 }
             }
             else

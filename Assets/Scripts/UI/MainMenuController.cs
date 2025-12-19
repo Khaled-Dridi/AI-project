@@ -6,7 +6,7 @@ using TMPro;
 
 /// <summary>
 /// Controls the main menu UI.
-/// Handles New Game, Load Game, and save file selection.
+/// Handles New Game, Load Game, scenario selection, and save file selection.
 /// </summary>
 public class MainMenuController : MonoBehaviour
 {
@@ -26,6 +26,10 @@ public class MainMenuController : MonoBehaviour
 
     [Tooltip("Apply mutations to loaded genomes")]
     public bool mutateLoadedGenomes = true;
+
+    [Header("Scenario Settings")]
+    [Tooltip("Dropdown for scenario selection (A1/A2)")]
+    public TMP_Dropdown scenarioDropdown;
 
     [Header("UI References")]
     [Tooltip("The main menu panel (New Game / Load Game buttons)")]
@@ -50,6 +54,48 @@ public class MainMenuController : MonoBehaviour
     {
         // Start with main menu visible, load panel hidden
         ShowMainMenu();
+        
+        // Initialize scenario dropdown
+        InitializeScenarioDropdown();
+    }
+
+    /// <summary>
+    /// Initialize the scenario selection dropdown.
+    /// </summary>
+    private void InitializeScenarioDropdown()
+    {
+        if (scenarioDropdown == null)
+        {
+            Debug.LogWarning("[MainMenu] Scenario dropdown not assigned - scenario selection disabled");
+            return;
+        }
+
+        // Clear and populate dropdown options
+        scenarioDropdown.ClearOptions();
+        
+        List<string> options = new List<string>
+        {
+            "A1 - Baseline (Raycast Only)",
+            "A2 - Stamina Input",
+            "A3 - Social Awareness (Ally/Enemy)"
+        };
+        
+        scenarioDropdown.AddOptions(options);
+        
+        // Add listener FIRST so any value changes are captured
+        scenarioDropdown.onValueChanged.AddListener(OnScenarioChanged);
+        
+        // Set dropdown to match current GameSession scenario (uses SetValueWithoutNotify to avoid double-triggering)
+        scenarioDropdown.SetValueWithoutNotify((int)GameSession.CurrentScenario);
+        scenarioDropdown.RefreshShownValue();
+    }
+
+    /// <summary>
+    /// Called when scenario dropdown selection changes.
+    /// </summary>
+    public void OnScenarioChanged(int index)
+    {
+        GameSession.SetScenarioFromIndex(index);
     }
 
     /// <summary>
@@ -62,8 +108,30 @@ public class MainMenuController : MonoBehaviour
         // Set up GameSession for new game
         GameSession.ResetToNewGame();
 
+        // Apply current dropdown selection (in case user didn't change it, just left it selected)
+        ApplyScenarioFromDropdown();
+
         // Load simulation scene
         SceneManager.LoadScene(simulationSceneName);
+    }
+
+    /// <summary>
+    /// Apply the current scenario dropdown selection to GameSession.
+    /// Called before loading the simulation to ensure the selection is captured.
+    /// </summary>
+    private void ApplyScenarioFromDropdown()
+    {
+        if (scenarioDropdown != null)
+        {
+            int dropdownValue = scenarioDropdown.value;
+            Debug.Log($"[MainMenu] Dropdown value is: {dropdownValue}");
+            GameSession.SetScenarioFromIndex(dropdownValue);
+            Debug.Log($"[MainMenu] Applied scenario from dropdown: {GameSession.CurrentScenario}");
+        }
+        else
+        {
+            Debug.LogWarning("[MainMenu] Scenario dropdown is null - using default scenario");
+        }
     }
 
     /// <summary>
@@ -98,6 +166,9 @@ public class MainMenuController : MonoBehaviour
             topPreyCount,
             mutateLoadedGenomes
         );
+
+        // Apply current dropdown selection
+        ApplyScenarioFromDropdown();
 
         // Load simulation scene
         SceneManager.LoadScene(simulationSceneName);

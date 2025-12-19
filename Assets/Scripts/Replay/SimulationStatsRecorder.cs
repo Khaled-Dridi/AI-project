@@ -47,6 +47,9 @@ public class SimulationStatsRecorder : MonoBehaviour
             return;
         }
 
+        // Capture birth position
+        Vector3 birthPos = cell.transform.position;
+
         var tracker = new CellStatsTracker
         {
             Id = _nextId++,
@@ -54,6 +57,8 @@ public class SimulationStatsRecorder : MonoBehaviour
             Name = cell.name,
             BirthFrame = _frameIndex,
             BirthTime = _frameIndex * GameManager.DeltaTime,
+            BirthPosX = birthPos.x,
+            BirthPosY = birthPos.y,
             MaxHealth = float.MinValue,
             MinHealth = float.MaxValue,
             MaxStamina = float.MinValue,
@@ -81,6 +86,11 @@ public class SimulationStatsRecorder : MonoBehaviour
         {
             tracker.DeathFrame = _frameIndex;
             tracker.DeathTime = _frameIndex * GameManager.DeltaTime;
+
+            // Capture death position
+            Vector3 deathPos = cell.transform.position;
+            tracker.DeathPosX = deathPos.x;
+            tracker.DeathPosY = deathPos.y;
 
             // Capture neural network weights before cell is destroyed
             CaptureNeuralNetwork(cell, tracker);
@@ -111,6 +121,11 @@ public class SimulationStatsRecorder : MonoBehaviour
             {
                 continue;
             }
+
+            // Update last known position
+            Vector3 pos = cell.transform.position;
+            tracker.LastPosX = pos.x;
+            tracker.LastPosY = pos.y;
 
             float health = cell.health != null ? cell.health.Value : 0f;
             float stamina = cell.stamina != null ? cell.stamina.Value : 0f;
@@ -373,6 +388,14 @@ public class SimulationStatsRecorder : MonoBehaviour
                 firstKillFrame = tracker.FirstKillFrame,
                 fitnessScore = fitnessScore,
 
+                // Position data for pattern analysis
+                birthPosX = tracker.BirthPosX,
+                birthPosY = tracker.BirthPosY,
+                deathPosX = tracker.DeathPosX,
+                deathPosY = tracker.DeathPosY,
+                lastPosX = tracker.LastPosX,
+                lastPosY = tracker.LastPosY,
+
                 // Neural network data
                 weightsInputHidden = tracker.WeightsInputHidden,
                 weightsHiddenOutput = tracker.WeightsHiddenOutput,
@@ -395,8 +418,8 @@ public class SimulationStatsRecorder : MonoBehaviour
     {
         var sb = new StringBuilder();
 
-        // Header - includes fitness tracking fields
-        sb.AppendLine("Id,Type,Name,BirthFrame,DeathFrame,LifespanFrames,LifespanSeconds,LastHealth,LastStamina,LastSplit,LastDigest,MaxHealth,MinHealth,MaxStamina,MinStamina,MaxSplit,MaxDigest,TotalSplits,TotalKills,FitnessScore,BlueValue");
+        // Header - includes fitness tracking fields and position data
+        sb.AppendLine("Id,Type,Name,BirthFrame,DeathFrame,LifespanFrames,LifespanSeconds,BirthPosX,BirthPosY,DeathPosX,DeathPosY,LastPosX,LastPosY,LastHealth,LastStamina,LastSplit,LastDigest,MaxHealth,MinHealth,MaxStamina,MinStamina,MaxSplit,MaxDigest,TotalSplits,TotalKills,FitnessScore,BlueValue");
 
         foreach (var c in summary.cells)
         {
@@ -407,6 +430,14 @@ public class SimulationStatsRecorder : MonoBehaviour
             sb.Append(c.deathFrame).Append(',');
             sb.Append(c.lifespanFrames).Append(',');
             sb.Append(c.lifespanSeconds.ToString("F4")).Append(',');
+            // Position data
+            sb.Append(c.birthPosX.ToString("F4")).Append(',');
+            sb.Append(c.birthPosY.ToString("F4")).Append(',');
+            sb.Append(c.deathPosX.ToString("F4")).Append(',');
+            sb.Append(c.deathPosY.ToString("F4")).Append(',');
+            sb.Append(c.lastPosX.ToString("F4")).Append(',');
+            sb.Append(c.lastPosY.ToString("F4")).Append(',');
+            // Stats
             sb.Append(c.lastHealth.ToString("F4")).Append(',');
             sb.Append(c.lastStamina.ToString("F4")).Append(',');
             sb.Append(c.lastSplit.ToString("F4")).Append(',');
@@ -505,6 +536,14 @@ public class SimulationStatsRecorder : MonoBehaviour
 
         public bool HasSample;
 
+        // Position tracking
+        public float BirthPosX;
+        public float BirthPosY;
+        public float DeathPosX;
+        public float DeathPosY;
+        public float LastPosX;
+        public float LastPosY;
+
         // Fitness tracking fields
         public int TotalSplits = 0;           // Offspring produced
         public int TotalKills = 0;            // Prey killed (hunters only)
@@ -559,6 +598,14 @@ public class SimulationStatsRecorder : MonoBehaviour
         public int firstSplitFrame;
         public int firstKillFrame;
         public float fitnessScore;
+
+        // Position data for pattern analysis
+        public float birthPosX;
+        public float birthPosY;
+        public float deathPosX;
+        public float deathPosY;
+        public float lastPosX;
+        public float lastPosY;
 
         // Neural network data (for genome export)
         public float[] weightsInputHidden;

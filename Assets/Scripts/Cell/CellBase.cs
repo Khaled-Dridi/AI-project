@@ -70,9 +70,10 @@ public abstract class CellBase : MonoBehaviour, IEntity
         SimulationStatsRecorder.Instance?.RegisterCell(this);
 
         // Initialize AI brain if present (only for first generation)
+        // Pass stamina reference for A2 scenario support
         if (cellBrain != null)
         {
-            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation);
+            cellBrain.InitializeBrain(cellRayCast, cellMovement, cellRotation, stamina);
         }
 
         // Apply genome-based color visualization
@@ -135,13 +136,15 @@ public abstract class CellBase : MonoBehaviour, IEntity
         split.InitializeSplit();
 
         // Initialize brain from parent (clone + mutate)
+        // Pass stamina reference for A2 scenario support
         if (cellBrain != null && parentCell.cellBrain != null)
         {
             cellBrain.InitializeBrainFromParent(
                 parentCell.cellBrain,
                 cellRayCast,
                 cellMovement,
-                cellRotation
+                cellRotation,
+                stamina
             );
         }
         else
@@ -171,6 +174,7 @@ public abstract class CellBase : MonoBehaviour, IEntity
         split.InitializeSplit();
 
         // Initialize brain from genome
+        // Pass stamina reference for A2 scenario support
         if (cellBrain != null)
         {
             cellBrain.InitializeBrainFromGenome(
@@ -178,7 +182,8 @@ public abstract class CellBase : MonoBehaviour, IEntity
                 cellRayCast,
                 cellMovement,
                 cellRotation,
-                applyMutation
+                applyMutation,
+                stamina
             );
         }
         else

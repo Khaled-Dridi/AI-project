@@ -203,6 +203,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1289209183}
     m_Modifications:
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.b
+      value: 0.9647059
+      objectReference: {fileID: 0}
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.g
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.r
+      value: 0.22745098
+      objectReference: {fileID: 0}
     - target: {fileID: 2567814965813203656, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -286,6 +298,10 @@ PrefabInstance:
     - target: {fileID: 3588938523409173744, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: statName
       value: health
+      objectReference: {fileID: 0}
+    - target: {fileID: 3900220673549828326, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_text
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4054125615145679442, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: m_Name
@@ -673,6 +689,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1289209183}
     m_Modifications:
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.b
+      value: 0.9647059
+      objectReference: {fileID: 0}
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.g
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.r
+      value: 0.22745098
+      objectReference: {fileID: 0}
     - target: {fileID: 2567814965813203656, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -756,6 +784,10 @@ PrefabInstance:
     - target: {fileID: 3588938523409173744, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: statName
       value: digestion
+      objectReference: {fileID: 0}
+    - target: {fileID: 3900220673549828326, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_text
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4054125615145679442, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: m_Name
@@ -1115,6 +1147,8 @@ GameObject:
   - component: {fileID: 967728094}
   - component: {fileID: 967728096}
   - component: {fileID: 967728095}
+  - component: {fileID: 967728098}
+  - component: {fileID: 967728097}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -1136,6 +1170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   fixedUpdateRate: 2
   deltaTime: 0.016666668
+  stepsPerFrame: 1
   mainMenuSceneName: MainMenu
 --- !u!4 &967728093
 Transform:
@@ -1165,7 +1200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReplayRecorder
   autoStartRecording: 1
-  recordingFolderPath: D:\unity Replay Ai
+  recordingFolderPath: C:\Users\youss\Darwin\Recordings\new
   pathSettings: {fileID: 11400000, guid: 86a3de7cfcb41824792027173711bdae, type: 2}
 --- !u!114 &967728095
 MonoBehaviour:
@@ -1180,7 +1215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulationControl
   replayRecorder: {fileID: 967728094}
-  exportFolderPath: D:\unity Replay Ai
+  exportFolderPath: C:\Users\youss\Darwin\Recordings\new
   pathSettings: {fileID: 11400000, guid: 86a3de7cfcb41824792027173711bdae, type: 2}
   saveNameInput: {fileID: 0}
   savePanel: {fileID: 0}
@@ -1197,6 +1232,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8270a36aae3330143ab41e7235bd8d6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulationStatsRecorder
+--- !u!114 &967728097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967728091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 276456d5ea43e5b468a8fe0d2d55f135, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScenarioManager
+  scenarioSettings: {fileID: 11400000, guid: 817d0168a26d2314084dfdeb56ec8dce, type: 2}
+  useGameSessionScenario: 1
+--- !u!114 &967728098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967728091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e81ab6c153bcd3479d0e8fdd907e90a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrainingMode
+  speedLevel: 1
+  stepsPerLevel: 010000000200000004000000080000001000000020000000
+  isHeadless: 0
+  mainCamera: {fileID: 0}
+  speedText: {fileID: 0}
+  headlessText: {fileID: 0}
 --- !u!1 &1289209182
 GameObject:
   m_ObjectHideFlags: 0
@@ -1252,7 +1319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1311,6 +1378,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1289209183}
     m_Modifications:
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.b
+      value: 0.9647059
+      objectReference: {fileID: 0}
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.g
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.r
+      value: 0.22745098
+      objectReference: {fileID: 0}
     - target: {fileID: 2567814965813203656, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1394,6 +1473,10 @@ PrefabInstance:
     - target: {fileID: 3588938523409173744, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: statName
       value: stamina
+      objectReference: {fileID: 0}
+    - target: {fileID: 3900220673549828326, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_text
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4054125615145679442, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: m_Name
@@ -1560,6 +1643,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1289209183}
     m_Modifications:
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.b
+      value: 0.9647059
+      objectReference: {fileID: 0}
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.g
+      value: 0.98039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 321568148533479968, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_Color.r
+      value: 0.22745098
+      objectReference: {fileID: 0}
     - target: {fileID: 2567814965813203656, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1643,6 +1738,10 @@ PrefabInstance:
     - target: {fileID: 3588938523409173744, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: statName
       value: split
+      objectReference: {fileID: 0}
+    - target: {fileID: 3900220673549828326, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
+      propertyPath: m_text
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4054125615145679442, guid: e3bdce98d1aea5c4d9b9b0b1c8c59d28, type: 3}
       propertyPath: m_Name
