@@ -351,7 +351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_RenderShadows: 1
+  m_RenderShadows: 0
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
@@ -418,7 +418,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 34.12
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1051,7 +1051,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 64.84, y: 64.84, z: 64.84}
+  m_LocalScale: {x: 17.977001, y: 17.977001, z: 17.977001}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -1197,6 +1197,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8270a36aae3330143ab41e7235bd8d6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulationStatsRecorder
+--- !u!1001 &1073694458
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4211939789540372538, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_Name
+      value: hunter visual
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 10.395295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -11.24353
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7959584613766683010, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: faddbcf20e3171e43ad909c3b01eeebe, type: 3}
 --- !u!1 &1289209182
 GameObject:
   m_ObjectHideFlags: 0
@@ -1680,3 +1737,4 @@ SceneRoots:
   - {fileID: 905343914}
   - {fileID: 783953253}
   - {fileID: 967728093}
+  - {fileID: 1073694458}
